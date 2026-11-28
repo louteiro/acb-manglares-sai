@@ -19,3 +19,8 @@ Web: https://louteiro.github.io/acb-manglares-sai/
 ## Fase 5 — Valoración económica
 
 - Visor: `valoracion-f5.html` (página autocontenida de seguimiento de las actividades 5.1–5.4; el avance se guarda en el navegador y se puede exportar a JSON).
+
+## Consulta a expertos (AHP)
+
+- Encuesta: `encuesta/` (bloque D1; D2 y D3 se añadirán como `encuesta/bloques/d2.js`, `d3.js`).
+- Respuestas en Google Sheets mediante `encuesta/apps-script/Code.gs`; agregación con `python3 encuesta/agregar/agregar_ahp.py`. Detalles en `encuesta/README.md`.

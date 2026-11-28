@@ -1,0 +1,160 @@
+:root{
+  --bg:#f6f8f7;--ink:#14231f;--muted:#5b6b66;--line:#dfe6e3;--accent:#1f6f5c;--accent-2:#2f8f77;
+  --accent-soft:#e6f2ee;--card:#fff;--ref:#b9c6c1;--warn:#9a6a00;--warn-bg:#fff6df;--err:#a23b2a;--err-bg:#fdecea;--ok:#1f6f5c;
+  --radius:10px
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:var(--accent)}
+b,strong{font-weight:600}
+
+/* Cabecera */
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top-in{max-width:960px;margin:0 auto;padding:18px 24px 10px;display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 4px}
+h1{font-size:clamp(20px,3vw,26px);line-height:1.2;margin:0;font-weight:700}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.guardado{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:4px}
+.pasos{max-width:960px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.pasos button{flex:0 0 auto;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);padding:10px 10px 12px;border-bottom:3px solid transparent;cursor:pointer;display:flex;align-items:center;gap:8px}
+.pasos button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;font-weight:600}
+.pasos button.activo{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.pasos button.activo .n{background:var(--accent);color:#fff}
+.pasos button.hecho .n{background:var(--accent-soft);color:var(--accent)}
+
+main{max-width:960px;margin:0 auto;padding:28px 24px 40px}
+.paso{display:none}
+.paso.activo{display:block}
+h2{font-size:22px;margin:0 0 6px;font-weight:700}
+h3{font-size:17px;margin:0 0 4px;font-weight:600}
+.lead{color:var(--muted);margin:0 0 22px;max-width:70ch}
+p{margin:0 0 12px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;margin:0 0 18px}
+.card.suave{background:var(--accent-soft);border-color:#cfe4dc}
+.pregunta{font-size:16px;font-weight:500;margin:6px 0 14px;max-width:70ch}
+
+/* Tabla de criterios */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:500;white-space:nowrap}
+
+details{margin:10px 0 0}
+details summary{cursor:pointer;color:var(--accent);font-weight:500;font-size:14px}
+details img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+
+/* Formulario */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px}
+label.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+label.campo span.opc{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=number],select,textarea{font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:76px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0 0}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+.invalido{border-color:var(--err)!important;background:var(--err-bg)!important}
+
+/* Escala de Saaty */
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.escala div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.escala b{display:block;font-size:18px;color:var(--accent)}
+
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 18px}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);background:#fbfcfc}
+.item b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+
+.par{padding:14px 0;border-top:1px solid var(--line)}
+.par:first-of-type{border-top:0}
+.par-fila{display:grid;grid-template-columns:minmax(90px,170px) 1fr minmax(90px,170px);gap:14px;align-items:center}
+.par-fila .lado{font-weight:600;font-size:14px;line-height:1.25}
+.par-fila .lado.izq{text-align:right}
+.par-fila .lado.gana{color:var(--accent)}
+.slider{position:relative}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0;height:28px;cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 2px;font-variant-numeric:tabular-nums;user-select:none}
+.ticks span{width:14px;text-align:center}
+.lectura{text-align:center;font-size:14px;color:var(--ink);margin-top:6px;min-height:21px}
+.lectura em{font-style:normal;color:var(--muted)}
+.par.sugerido{background:var(--warn-bg);border-radius:8px;padding-left:10px;padding-right:10px}
+.par.sugerido .sug{display:block}
+.sug{display:none;text-align:center;font-size:13px;color:var(--warn);margin-top:6px}
+.sug button{font:inherit;font-size:13px;border:1px solid var(--warn);background:#fff;color:var(--warn);border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:6px}
+.desactivado{opacity:.4;pointer-events:none}
+
+/* Resultados del nivel */
+.res{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:start}
+.barras{display:grid;gap:8px}
+.barra{display:grid;grid-template-columns:minmax(110px,180px) 1fr 52px;gap:10px;align-items:center;font-size:13px}
+.barra .pista{position:relative;height:14px;background:#eef2f0;border-radius:4px}
+.barra .valor{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px}
+.barra .ref{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+.barra .pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.leyenda{font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.leyenda i{display:inline-block;width:12px;height:10px;background:var(--accent);border-radius:2px;margin-right:5px;vertical-align:-1px}
+.leyenda i.r{width:2px;height:12px;background:var(--ink);opacity:.55}
+.cr{font-size:13px;border-radius:8px;padding:8px 12px;text-align:center;min-width:120px}
+.cr b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.cr.ok{background:var(--accent-soft);color:var(--ok)}
+.cr.warn{background:var(--warn-bg);color:var(--warn)}
+.cr.err{background:var(--err-bg);color:var(--err)}
+
+.extra{display:grid;grid-template-columns:200px 1fr;gap:12px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);align-items:start}
+
+/* Puntuaciones */
+.clase{display:grid;grid-template-columns:minmax(150px,240px) 1fr 54px;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.clase:first-of-type{border-top:0}
+.clase .nom{font-size:14px;font-weight:500}
+.clase .nom small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.clase .v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Decisiones */
+.opciones{display:grid;gap:8px;margin-top:8px}
+.opciones label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:14px;background:#fff}
+.opciones label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opciones input{accent-color:var(--accent);margin-top:3px}
+.nota{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.prop{font-size:12px;color:var(--accent);font-weight:500;margin-left:6px;white-space:nowrap}
+.param{display:grid;grid-template-columns:1fr 150px;gap:6px 18px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.param:first-of-type{border-top:0}
+.param .unidad{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+
+/* Avisos y botones */
+.aviso{border-radius:8px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.aviso.warn{background:var(--warn-bg);color:#5c4100}
+.aviso.err{background:var(--err-bg);color:var(--err)}
+.aviso.ok{background:var(--accent-soft);color:var(--ok)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:8px;padding:11px 20px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn:hover{background:var(--accent-2)}
+.btn.sec{background:#fff;color:var(--accent)}
+.btn.sec:hover{background:var(--accent-soft)}
+.btn.peligro{background:#fff;color:var(--err);border-color:var(--err)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+.pie{max-width:960px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:var(--muted)}
+
+@media (max-width:640px){
+  main{padding:20px 14px 32px}
+  .top{position:static}
+  .pasos{position:sticky;top:0}
+  .top-in{padding:14px 16px 6px}
+  .guardado{display:none}
+  .card{padding:16px 14px 14px}
+  .par-fila{grid-template-columns:1fr 1fr;gap:6px 10px}
+  .par-fila .slider{grid-column:1 / -1;grid-row:2}
+  .par-fila .lado.izq{text-align:left}
+  .par-fila .lado.der{text-align:right}
+  .escala{grid-template-columns:repeat(2,1fr)}
+  .res{grid-template-columns:1fr}
+  .extra{grid-template-columns:1fr}
+  .clase{grid-template-columns:1fr 46px}
+  .clase input[type=range]{grid-column:1 / -1;grid-row:2}
+  .param{grid-template-columns:1fr}
+  .barra{grid-template-columns:110px 1fr 46px}
+}
+@media print{.top{position:static}.pasos,.nav,.acciones{display:none}.paso{display:block!important}}

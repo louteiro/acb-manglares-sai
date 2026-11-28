@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consulta a expertos — Pesos del análisis multicriterio · ACB Manglares San Andrés</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="encuesta.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <p class="eyebrow">Consulta a expertos · ACB Manglares San Andrés</p>
+      <h1 id="titulo">Cargando…</h1>
+      <p class="sub" id="subtitulo"></p>
+    </div>
+    <div class="guardado" id="guardado" aria-live="polite"></div>
+  </div>
+  <nav class="pasos" id="pasos" aria-label="Secciones"></nav>
+</header>
+
+<main id="app"></main>
+
+<footer class="pie">
+  <span id="pie-proyecto"></span>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  // Bloque a cargar: ?b=d1 (por defecto d1). Solo letras y números.
+  (function () {
+    var b = (new URLSearchParams(location.search).get("b") || "d1").toLowerCase().replace(/[^a-z0-9]/g, "");
+    var s = document.createElement("script");
+    s.src = "bloques/" + b + ".js";
+    s.onload = function () { var e = document.createElement("script"); e.src = "encuesta.js"; document.body.appendChild(e); };
+    s.onerror = function () { document.getElementById("app").innerHTML = "<p class='aviso err'>No se encontró el bloque «" + b + "».</p>"; };
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
