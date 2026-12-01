@@ -4,6 +4,19 @@
 (function () {
   "use strict";
   var B = window.BLOQUE, C = window.CONFIG || {};
+  // Textos que cambian de un bloque a otro; los valores por defecto son los de D1.
+  var T = Object.assign({
+    paso_entre: "Entre bloques", paso_dentro: "Dentro de los bloques",
+    grupo: "Bloque", capa: "Capa",
+    tabla_capas: "Las " + B.criterios.length + " capas de " + B.id,
+    mapa_resumen: "Ver el mapa preliminar de " + B.id + " calculado con los pesos propuestos",
+    mapa_alt: "Mapa preliminar del índice " + B.id,
+    titulo_entre: "Importancia de los bloques",
+    lead_entre: "Primero, el peso relativo de los cuatro bloques que forman D1. Hay 6 comparaciones; la posición inicial de cada deslizador es la propuesta del consultor.",
+    titulo_dentro: "Dentro de los bloques",
+    lead_dentro: "Ahora, el peso de cada capa dentro de su bloque. Vulnerabilidad e Impacto histórico tienen una sola capa cada uno, así que no requieren comparación.",
+    lead_decisiones: "Tres decisiones abiertas del análisis. La opción marcada como «propuesta» es la del consultor; elija la que considere mejor."
+  }, B.textos || {});
   var CLAVE = "encuesta_ahp_" + B.id + "_" + B.version;
   var RI = { 1: 0, 2: 0, 3: 0.58, 4: 0.90, 5: 1.12, 6: 1.24, 7: 1.32, 8: 1.41, 9: 1.45, 10: 1.49 };
   var VERBAL = { 1: "igual de importante que", 2: "entre igual y moderadamente más importante que",
@@ -13,8 +26,8 @@
     9: "extremadamente más importante que" };
   var PASOS = [
     { id: "inicio", txt: "Presentación" },
-    { id: "entre", txt: "Entre bloques" },
-    { id: "dentro", txt: "Dentro de los bloques" },
+    { id: "entre", txt: T.paso_entre },
+    { id: "dentro", txt: T.paso_dentro },
     { id: "intra", txt: "Dentro de las capas" },
     { id: "decisiones", txt: "Decisiones" },
     { id: "envio", txt: "Resumen y envío" }
@@ -118,6 +131,12 @@
     $("#subtitulo").textContent = B.subtitulo;
     $("#pie-proyecto").textContent = (C.PROYECTO || "") + (C.CONSULTOR ? " · Consultor: " + C.CONSULTOR : "");
     document.title = "Consulta a expertos — " + B.titulo;
+    if (C.BLOQUES && C.BLOQUES.length > 1) {
+      var ey = $(".eyebrow");
+      if (ey) ey.innerHTML = esc(ey.textContent) + " · " + C.BLOQUES.map(function (b) {
+        return b.id.toUpperCase() === B.id ? "<b>" + esc(b.txt) + "</b>" : "<a href='?b=" + esc(b.id) + "'>" + esc(b.txt) + "</a>";
+      }).join(" · ");
+    }
     $("#pasos").innerHTML = PASOS.map(function (p, i) {
       return "<button type='button' data-paso='" + i + "'><span class='n'>" + (i + 1) + "</span>" + esc(p.txt) + "</button>";
     }).join("");
@@ -137,8 +156,8 @@
     return "" +
       "<h2>Presentación</h2><p class='lead'>Tiempo estimado: " + esc(B.minutos) + " minutos. Sus respuestas se guardan en este navegador mientras avanza: puede cerrar la página y retomarla después.</p>" +
       "<div class='card'>" + B.intro.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
-      "<div class='card'><h3>Las 8 capas de D1</h3><p class='nota'>Peso propuesto por el consultor, sobre el total de D1.</p><div class='tw'><table><thead><tr><th>Capa</th><th>Bloque</th><th>Qué mide</th><th class='num'>Peso propuesto</th></tr></thead><tbody>" + filas + "</tbody></table></div>" +
-      (B.mapa ? "<details><summary>Ver el mapa preliminar de D1 calculado con los pesos propuestos</summary><img src='" + esc(B.mapa) + "' alt='Mapa preliminar del índice D1 en San Andrés y Providencia para tres escenarios de amenaza' loading='lazy'></details>" : "") +
+      "<div class='card'><h3>" + esc(T.tabla_capas) + "</h3><p class='nota'>Peso propuesto por el consultor, sobre el total de " + esc(B.id) + ".</p><div class='tw'><table><thead><tr><th>" + esc(T.capa) + "</th><th>" + esc(T.grupo) + "</th><th>Qué mide</th><th class='num'>Peso propuesto</th></tr></thead><tbody>" + filas + "</tbody></table></div>" +
+      (B.mapa ? "<details><summary>" + esc(T.mapa_resumen) + "</summary><img src='" + esc(B.mapa) + "' alt='" + esc(T.mapa_alt) + "' loading='lazy'></details>" : "") +
       "</div>" +
       "<div class='card suave'><h3>Cómo se responde</h3><p>La mayoría de las preguntas comparan dos elementos. Mueva el deslizador hacia el que considere más importante; cuanto más lejos del centro, más importante. En el centro, los dos pesan igual. Es la escala de Saaty (1980):</p>" +
       "<div class='escala'><div><b>1</b>Igual de importantes</div><div><b>3</b>Moderadamente más importante</div><div><b>5</b>Fuertemente más importante</div><div><b>7</b>Muy fuertemente más importante</div><div><b>9</b>Extremadamente más importante</div></div>" +
@@ -205,9 +224,12 @@
   }
 
   function htmlDecisiones() {
-    var h = "<h2>Decisiones metodológicas</h2><p class='lead'>Tres decisiones abiertas del análisis. La opción marcada como «propuesta» es la del consultor; elija la que considere mejor.</p>";
+    var h = "<h2>Decisiones metodológicas</h2><p class='lead'>" + T.lead_decisiones + "</p>";
+    var temaPrev = null;
     B.decisiones.forEach(function (d) {
-      h += "<div class='card'><h3>" + esc(d.pregunta) + "</h3>" + (d.nota ? "<p class='nota'>" + esc(d.nota) + "</p>" : "") + "<div class='opciones'>" +
+      if (d.tema && d.tema !== temaPrev) { h += "<h3 class='tema'>" + esc(d.tema) + "</h3>"; temaPrev = d.tema; }
+      var abierta = !d.opciones.some(function (o) { return o.propuesta; });
+      h += "<div class='card'><h3>" + esc(d.pregunta) + (abierta ? " <span class='tag'>abierta: sin propuesta</span>" : "") + "</h3>" + (d.nota ? "<p class='nota'>" + esc(d.nota) + "</p>" : "") + "<div class='opciones'>" +
         d.opciones.map(function (o) {
           return "<label><input type='radio' name='dec-" + d.id + "' value='" + o.id + "' data-dec='" + d.id + "'" + (E.decisiones[d.id] === o.id ? " checked" : "") + "><span>" + esc(o.txt) + (o.propuesta ? "<span class='prop'>propuesta</span>" : "") + "</span></label>";
         }).join("") + "</div></div>";
@@ -219,7 +241,7 @@
           "<label class='check' style='margin-top:4px'><input type='checkbox' data-parsin='" + p.id + "'" + (st.sin_opinion ? " checked" : "") + "><span>Sin opinión</span></label></div>" +
           "<div class='unidad'><input type='number' min='" + p.min + "' max='" + p.max + "' step='" + p.paso + "' value='" + st.v + "' data-par-v='" + p.id + "'" + (st.sin_opinion ? " disabled" : "") + " aria-label='" + esc(p.nombre) + "'>" + esc(p.unidad) + "</div></div>";
       }).join("") + "</div>" +
-      "<div class='card'><label class='campo'>¿Falta algún criterio o capa importante para D1? ¿Conoce datos mejores que los usados? <span class='opc'>(opcional)</span><textarea data-gen='criterio_faltante'>" + esc(E.criterio_faltante) + "</textarea></label>" +
+      "<div class='card'><label class='campo'>¿Falta algún criterio o capa importante para " + esc(B.id) + "? ¿Conoce datos mejores que los usados? <span class='opc'>(opcional)</span><textarea data-gen='criterio_faltante'>" + esc(E.criterio_faltante) + "</textarea></label>" +
       "<label class='campo' style='margin-top:14px'>Comentario general <span class='opc'>(opcional)</span><textarea data-gen='comentario_general'>" + esc(E.comentario_general) + "</textarea></label></div>";
     return h + navHtml(4);
   }
@@ -238,10 +260,8 @@
     var app = $("#app");
     app.innerHTML =
       "<section class='paso' data-paso='0'>" + htmlInicio() + "</section>" +
-      "<section class='paso' data-paso='1'>" + htmlSeccion("entre", "Importancia de los bloques",
-        "Primero, el peso relativo de los cuatro bloques que forman D1. Hay 6 comparaciones; la posición inicial de cada deslizador es la propuesta del consultor.") + navHtml(1) + "</section>" +
-      "<section class='paso' data-paso='2'>" + htmlSeccion("dentro", "Dentro de los bloques",
-        "Ahora, el peso de cada capa dentro de su bloque. Vulnerabilidad e Impacto histórico tienen una sola capa cada uno, así que no requieren comparación.") + navHtml(2) + "</section>" +
+      "<section class='paso' data-paso='1'>" + htmlSeccion("entre", T.titulo_entre, T.lead_entre) + navHtml(1) + "</section>" +
+      "<section class='paso' data-paso='2'>" + htmlSeccion("dentro", T.titulo_dentro, T.lead_dentro) + navHtml(2) + "</section>" +
       "<section class='paso' data-paso='3'>" + htmlIntra() + "</section>" +
       "<section class='paso' data-paso='4'>" + htmlDecisiones() + "</section>" +
       "<section class='paso' data-paso='5'>" + htmlEnvio() + "</section>";
@@ -305,7 +325,7 @@
     $("#resumen").innerHTML = envio +
       (faltan.length ? "<div class='aviso err'>Antes de enviar falta: " + faltan.map(esc).join("; ") + ".</div>" : "") +
       (mal ? "<div class='aviso warn'>Algún grupo de comparaciones tiene una razón de consistencia superior a 0,10. Puede enviar igualmente, pero le recomendamos revisar el par señalado en esa sección.</div>" : "") +
-      "<div class='card'><h3>Sus pesos finales de D1</h3><p class='nota'>Peso de cada capa sobre el total de D1 (suman 100 %). La marca vertical indica la propuesta del consultor.</p><div class='barras'>" + filas + "</div>" +
+      "<div class='card'><h3>Sus pesos finales de " + esc(B.id) + "</h3><p class='nota'>Peso de cada " + esc(T.capa.toLowerCase()) + " sobre el total de " + esc(B.id) + " (suman 100 %). La marca vertical indica la propuesta del consultor.</p><div class='barras'>" + filas + "</div>" +
       "<div class='leyenda'><span><i></i>Su peso</span><span><i class='r'></i>Propuesta del consultor</span></div></div>" +
       "<div class='card'><h3>Consistencia</h3><table><tbody>" + crs + "</tbody></table></div>" +
       "<div class='card'><h3>Enviar</h3><p>" + (C.ENDPOINT ? "Al pulsar «Enviar respuestas», sus respuestas se guardan en la hoja de cálculo de la consultoría." :

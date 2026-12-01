@@ -1,8 +1,24 @@
 # Consulta a expertos — pesos del AHP-WLC
 
-Encuesta web estática (GitHub Pages) para que los expertos de INVEMAR, CORALINA, la Gobernación, FORLIANCE y otros actores den sus pesos del análisis multicriterio. El primer bloque es **D1 · Exposición y riesgo socioeconómico**. Los bloques D2 y D3 se añadirán como `bloques/d2.js` y `bloques/d3.js` y se abrirán con `?b=d2`.
+Encuesta web estática (GitHub Pages) para que los expertos de INVEMAR, CORALINA, la Gobernación, FORLIANCE y otros actores den sus pesos del análisis multicriterio. Una sola página y un solo motor; cada dimensión es un bloque independiente (`bloques/<b>.js`), con su propio enlace, su borrador y su pestaña de respuestas:
 
-URL del bloque D1: `https://louteiro.github.io/acb-manglares-sai/encuesta/` (equivale a `?b=d1`).
+| Bloque | URL | Preguntas |
+|---|---|---|
+| D1 · Exposición y riesgo socioeconómico | `https://louteiro.github.io/acb-manglares-sai/encuesta/` (= `?b=d1`) | 15–20 min |
+| D2 · Viabilidad y potencial ecológico | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2` | 20–25 min |
+| D3 · Factibilidad de intervención | `?b=d3` (pendiente) | — |
+
+Cada experto responde solo los bloques de su especialidad. Los bloques publicados se enlazan entre sí en la cabecera (`BLOQUES` en `config.js`). Los textos que cambian de un bloque a otro (nombres de los pasos, «bloque» o «subcriterio», introducciones de sección) se fijan en `textos` dentro de cada bloque; si se omiten, se usan los de D1.
+
+## D2 en resumen
+
+Valores por defecto de `D2_sintesis_pesos.json` (01-12-2026), que recoge lo fijado en los nueve scripts `d2_*.py` / `d2_*.R`.
+
+- **Entre subcriterios (10 pares):** Estado actual, Conectividad, Potencial de recuperación, Presión antrópica (resta) y Respaldo normativo. Propuesta 0,25 / 0,20 / 0,25 / 0,20 / 0,10; con enteros de Saaty queda en 0,236 / 0,217 / 0,236 / 0,217 / 0,093 (RC 0,01).
+- **Dentro de los subcriterios:** estructura frente a tamaño de parche (2:1); pastos frente a arrecifes (1:1); espacio restaurable, manglar perdido 2008→2021 y pérdida reciente (2:1:1); figuras de protección frente a zona de recuperación de 2009 (2:1). Este reparto es una propuesta nueva de la encuesta.
+- **Dentro de las capas:** variables del índice estructural (4, iguales); fuentes de presión SIGMA (4, iguales); puntuaciones 0–1 de idoneidad geomorfológica, naturalidad de la cobertura 2008 y nivel de protección.
+- **13 decisiones** agrupadas por tema; las marcadas «abierta» no tienen propuesta (sentido de la pérdida reciente, fuente de presión, doble conteo de muelles y pesca con D1, escuelas, zonificación 2009, normalización por isla, Providencia).
+- **11 parámetros opcionales:** área basal de referencia, umbral de idoneidad, radio de la presión por cobertura y distancias y rangos de los hábitats de InVEST.
 
 ## Qué pregunta
 
@@ -22,7 +38,7 @@ Cada grupo de pares muestra los pesos y la razón de consistencia (RC) en tiempo
 1. Cree una hoja de cálculo de Google, abra **Extensiones → Apps Script** y pegue `apps-script/Code.gs`.
 2. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: *Yo*; acceso: *Cualquier usuario*. Copie la URL `/exec`.
 3. Pegue la URL en `config.js` → `ENDPOINT`. Opcionalmente, añada en `CORREO` una dirección de respaldo.
-4. Suba el cambio a GitHub. Haga un envío de prueba y compruebe que aparece la pestaña `respuestas_D1`. Borre esa fila de prueba.
+4. Suba el cambio a GitHub. Haga un envío de prueba y compruebe que aparece la pestaña `respuestas_D1` (los envíos de D2 crean `respuestas_D2` automáticamente). Borre esa fila de prueba.
 
 Sin `ENDPOINT`, la encuesta funciona igual, pero el botón «Enviar» descarga un JSON que el experto debe enviar por correo.
 
@@ -34,6 +50,7 @@ Descargue la hoja como CSV (Archivo → Descargar → CSV) y ejecute:
 
 ```
 python encuesta/agregar/agregar_ahp.py respuestas_D1.csv [carpeta_con_json/] --rc-max 0.2 --ponderar-confianza
+python encuesta/agregar/agregar_ahp.py respuestas_D2.csv [carpeta_con_json/] --bloque D2 --rc-max 0.2 --ponderar-confianza
 ```
 
 - Usa el último envío de cada experto. En cada grupo excluye a quien marcó «sin opinión» o supera la RC máxima.
@@ -48,6 +65,7 @@ encuesta/
   encuesta.js / .css    motor genérico AHP (sin dependencias)
   config.js             ENDPOINT y CORREO
   bloques/d1.js         criterios, textos, juicios precargados, clases, decisiones
+  bloques/d2.js         ídem para D2
   img/                  mapa preliminar de D1
   apps-script/Code.gs   receptor en Google Sheets
   agregar/agregar_ahp.py

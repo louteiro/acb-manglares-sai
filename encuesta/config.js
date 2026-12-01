@@ -8,6 +8,11 @@
 window.CONFIG = {
   ENDPOINT: "",
   CORREO: "",
+  // Bloques publicados: aparecen como enlaces en la cabecera (?b=<id>)
+  BLOQUES: [
+    { id: "d1", txt: "D1 · Exposición" },
+    { id: "d2", txt: "D2 · Viabilidad ecológica" }
+  ],
   CONSULTOR: "Luis Rodríguez Outeiro",
   PROYECTO: "Análisis Costo-Beneficio de la restauración de manglares en el Archipiélago de San Andrés, Providencia y Santa Catalina (FORLIANCE / IKI)"
 };

@@ -293,12 +293,14 @@ def main():
                 com.append(dict(experto=quien, seccion=k, comentario=r[k].strip()))
     escribir(os.path.join(sal, "comentarios.csv"), com, ["experto", "seccion", "comentario"])
 
-    # Bloque para d1_indice_wlc.py
+    # Bloque para el script del índice (d1_indice_wlc.py en D1)
     lineas = [f"# Pesos AIJ de la consulta a expertos ({len(resp)} respuestas, RC ≤ {a.rc_max}"
               + (", ponderado por confianza" if a.ponderar_confianza else "") + ")",
               "PESOS_EXPERTOS = {"]
     lineas += [f'    "{c}": {g_aij[c]:.4f},' for c in g_aij]
-    lineas += ["}", "# Para usarlos: PESOS = {k: (PESOS_EXPERTOS[k], v[1], v[2]) for k, v in PESOS.items()}"]
+    lineas += ["}"]
+    if a.bloque == "D1":
+        lineas += ["# Para usarlos: PESOS = {k: (PESOS_EXPERTOS[k], v[1], v[2]) for k, v in PESOS.items()}"]
     with open(os.path.join(sal, "PESOS_wlc.py"), "w", encoding="utf-8") as h:
         h.write("\n".join(lineas) + "\n")
 
