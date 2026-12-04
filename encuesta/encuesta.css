@@ -164,11 +164,19 @@ h3.tema{margin:28px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:up
 [hidden]{display:none!important}
 
 /* Pestañas de las partes de la consulta (dimensiones, D1, D2, D3) */
-.bloques{background:#eef4f1;border-bottom:1px solid var(--line)}
-.bloques-in{max-width:960px;margin:0 auto;padding:8px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
-.bq{flex:0 0 auto;font-size:13px;font-weight:500;padding:8px 14px;border-radius:8px 8px 0 0;color:var(--muted);text-decoration:none;border:1px solid transparent;border-bottom:0}
-.bq:hover{color:var(--ink);background:#e2ece7}
-.bq.activo{background:var(--card);color:var(--accent);font-weight:600;border-color:var(--line);margin-bottom:-1px}
-@media (max-width:640px){.bloques-in{padding:6px 10px 0}.bq{padding:7px 10px;font-size:12px}}
+.bloques{background:var(--accent);box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)}
+.bloques-in{max-width:960px;margin:0 auto;padding:10px 16px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;align-items:flex-end}
+.bq{flex:0 0 auto;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:11px 18px 12px;border-radius:10px 10px 0 0;color:#fff;text-decoration:none;background:rgba(255,255,255,.12);transition:background .15s}
+.bq .bn{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.22);font-size:12px;font-weight:700}
+.bq:hover{background:rgba(255,255,255,.24)}
+.bq:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.bq.activo{background:var(--card);color:var(--accent);box-shadow:0 -2px 6px rgba(0,0,0,.08)}
+.bq.activo .bn{background:var(--accent);color:#fff}
+@media (max-width:640px){
+  .bloques-in{flex-wrap:wrap;padding:8px;gap:6px;overflow:visible}
+  .bq{flex:1 1 calc(50% - 6px);font-size:13px;padding:9px 10px;gap:6px;border-radius:8px}
+  .bq .bn{min-width:20px;height:20px;font-size:11px}
+  .bq.activo{box-shadow:none}
+}
 .invalido-check{color:var(--err)}
 .invalido-check input{outline:2px solid var(--err);outline-offset:2px}

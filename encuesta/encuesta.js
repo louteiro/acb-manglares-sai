@@ -158,8 +158,9 @@
     if (C.BLOQUES && C.BLOQUES.length > 1 && !$(".bloques")) {
       var nb = document.createElement("nav");
       nb.className = "bloques"; nb.setAttribute("aria-label", "Partes de la consulta");
-      nb.innerHTML = "<div class='bloques-in'>" + C.BLOQUES.map(function (b) {
-        return b.id.toUpperCase() === B.id ? "<span class='bq activo' aria-current='page'>" + esc(b.txt) + "</span>" : "<a class='bq' href='?b=" + esc(b.id) + "'>" + esc(b.txt) + "</a>";
+      nb.innerHTML = "<div class='bloques-in'>" + C.BLOQUES.map(function (b, k) {
+        var t = "<span class='bn'>" + (k + 1) + "</span>" + esc(b.txt);
+        return b.id.toUpperCase() === B.id ? "<span class='bq activo' aria-current='page'>" + t + "</span>" : "<a class='bq' href='?b=" + esc(b.id) + "'>" + t + "</a>";
       }).join("") + "</div>";
       var top = $(".top"); top.insertBefore(nb, top.firstChild);
     }
