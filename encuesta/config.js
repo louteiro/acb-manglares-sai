@@ -8,6 +8,8 @@
 window.CONFIG = {
   ENDPOINT: "",
   CORREO: "",
+  // Pestaña donde se piden los datos del experto (una sola vez); las demás los toman de ahí
+  DATOS_EN: "dim",
   // Bloques publicados: aparecen como enlaces en la cabecera (?b=<id>)
   BLOQUES: [
     { id: "dim", txt: "Pesos de las dimensiones" },

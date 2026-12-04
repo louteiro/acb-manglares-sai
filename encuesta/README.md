@@ -19,7 +19,7 @@ Pestaña aparte (`bloques/dim.js`) en la que cada experto decide cuánto pesa ca
 - **3 comparaciones por pares** (D1–D2, D1–D3, D2–D3), con RC, confianza y comentario.
 - Solo dos pasos (presentación y pesos). El botón de envío va al final del paso de pesos (`pasos: ["inicio", "entre"]`; el motor muestra el envío compacto cuando un bloque no tiene paso `envio`).
 
-Los datos del experto se rellenan solos al pasar de una pestaña a otra en el mismo navegador. El motor admite en cada bloque `pasos` (pasos a mostrar), `sin_propuesta` y `tarjetas` (contexto en la presentación en lugar de la tabla de capas), además de los `textos` `nombre_corto`, `nota_resumen` y `pregunta_faltante`.
+Los datos del experto (nombre, institución, autorización…) se piden **una sola vez**, al principio de la pestaña de las dimensiones (`DATOS_EN: "dim"` en `config.js`), y no se puede pasar al paso de pesos sin completarlos. D1, D2 y D3 no muestran el formulario: indican «Responde como…» con un enlace para cambiarlos, o, si aún no hay datos en ese navegador, un aviso con el botón «Ir a registrar mis datos»; sin datos no se puede enviar. Los datos se guardan en el navegador, así que quien cambie de dispositivo tendrá que registrarlos otra vez. El motor admite en cada bloque `pasos` (pasos a mostrar), `sin_propuesta` y `tarjetas` (contexto en la presentación en lugar de la tabla de capas), además de los `textos` `nombre_corto`, `nota_resumen` y `pregunta_faltante`.
 
 ## D2 en resumen
 

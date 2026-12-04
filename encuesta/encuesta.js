@@ -110,17 +110,24 @@
   try { E = JSON.parse(localStorage.getItem(CLAVE)); } catch (err) { E = null; }
   if (!E || !E.niveles) E = estadoInicial();
   // Datos del experto compartidos entre pestañas (dimensiones, D1, D2, D3) del mismo navegador
+  // CONFIG.DATOS_EN: pestaña donde se piden los datos (una sola vez); las demás los leen de ahí.
   var CLAVE_R = "encuesta_ahp_respondente";
-  if (!E.respondente.nombre) {
+  var DATOS_AQUI = !C.DATOS_EN || C.DATOS_EN.toUpperCase() === B.id;
+  var PESTANA_DATOS = (C.BLOQUES || []).filter(function (b) { return C.DATOS_EN && b.id === C.DATOS_EN; })[0];
+  var NOMBRE_PESTANA_DATOS = PESTANA_DATOS ? PESTANA_DATOS.txt : "la primera pestaña";
+  if (!DATOS_AQUI || !E.respondente.nombre) {
     try {
       var rc = JSON.parse(localStorage.getItem(CLAVE_R));
-      if (rc && rc.respondente) { Object.assign(E.respondente, rc.respondente); E.consentimiento = E.consentimiento || !!rc.consentimiento; }
+      if (rc && rc.respondente) {
+        Object.assign(E.respondente, rc.respondente);
+        E.consentimiento = DATOS_AQUI ? (E.consentimiento || !!rc.consentimiento) : !!rc.consentimiento;
+      }
     } catch (err) { /* sin almacenamiento */ }
   }
   var tGuardado;
   function guardar() {
     try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (err) { /* sin almacenamiento */ }
-    if (E.respondente.nombre) try { localStorage.setItem(CLAVE_R, JSON.stringify({ respondente: E.respondente, consentimiento: E.consentimiento })); } catch (err) { /* sin almacenamiento */ }
+    if (DATOS_AQUI && E.respondente.nombre) try { localStorage.setItem(CLAVE_R, JSON.stringify({ respondente: E.respondente, consentimiento: E.consentimiento })); } catch (err) { /* sin almacenamiento */ }
     var g = $("#guardado"); if (!g) return;
     clearTimeout(tGuardado);
     g.textContent = "Borrador guardado en este navegador · " + new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
@@ -172,8 +179,16 @@
       return "<tr><td><b>" + esc(c.nombre) + "</b></td><td><span class='tag'>" + esc(nb.nombre) + "</span></td><td>" + esc(desc) + "</td><td class='num'>" + pct(g[c.id]) + "</td></tr>";
     }).join("");
     var inst = B.instituciones.map(function (i) { return "<option" + (r.institucion === i ? " selected" : "") + ">" + esc(i) + "</option>"; }).join("");
+    var datos;
+    if (DATOS_AQUI) datos = htmlDatos(r, inst);
+    else if (!validar().length) datos = "<div class='card suave'><p style='margin:0'>Responde como <b>" + esc(r.nombre) + "</b> · " + esc(r.institucion + (r.institucion_otra ? " — " + r.institucion_otra : "")) +
+      ". Sus datos se registran una sola vez, en la pestaña «" + esc(NOMBRE_PESTANA_DATOS) + "». <a href='?b=" + esc(C.DATOS_EN) + "&datos=1'>Cambiar mis datos</a></p></div>";
+    else datos = "<div class='aviso warn'><b>Antes de responder, registre sus datos</b> (nombre, institución y autorización) en la pestaña «" + esc(NOMBRE_PESTANA_DATOS) + "». Se piden una sola vez y valen para todas las pestañas. " +
+      "<a class='btn' style='display:block;width:fit-content;margin-top:10px;text-decoration:none' href='?b=" + esc(C.DATOS_EN) + "&datos=1'>Ir a registrar mis datos</a></div>";
     return "" +
-      "<h2>Presentación</h2><p class='lead'>Tiempo estimado: " + esc(B.minutos) + " minutos. Sus respuestas se guardan en este navegador mientras avanza: puede cerrar la página y retomarla después.</p>" +
+      "<h2>Presentación</h2><p class='lead'>Tiempo estimado: " + esc(B.minutos) + " minutos. Sus respuestas se guardan en este navegador mientras avanza: puede cerrar la página y retomarla después." +
+      (DATOS_AQUI && C.DATOS_EN ? " Empiece por sus datos: se piden solo aquí y valen para todas las pestañas." : "") + "</p>" +
+      datos +
       "<div class='card'>" + B.intro.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
       (B.tarjetas ? B.tarjetas.map(function (t) { return "<div class='card'><h3>" + esc(t.titulo) + "</h3>" + t.html + "</div>"; }).join("") :
       "<div class='card'><h3>" + esc(T.tabla_capas) + "</h3><p class='nota'>Peso propuesto por el consultor, sobre el total de " + esc(B.id) + ".</p><div class='tw'><table><thead><tr><th>" + esc(T.capa) + "</th><th>" + esc(T.grupo) + "</th><th>Qué mide</th><th class='num'>Peso propuesto</th></tr></thead><tbody>" + filas + "</tbody></table></div>" +
@@ -181,8 +196,11 @@
       "</div>") +
       "<div class='card suave'><h3>Cómo se responde</h3><p>La mayoría de las preguntas comparan dos elementos. Mueva el deslizador hacia el que considere más importante; cuanto más lejos del centro, más importante. En el centro, los dos pesan igual. Es la escala de Saaty (1980):</p>" +
       "<div class='escala'><div><b>1</b>Igual de importantes</div><div><b>3</b>Moderadamente más importante</div><div><b>5</b>Fuertemente más importante</div><div><b>7</b>Muy fuertemente más importante</div><div><b>9</b>Extremadamente más importante</div></div>" +
-      "<p style='margin-top:12px'>Los pesos resultantes y la <b>razón de consistencia</b> (RC) se calculan a medida que responde. Una RC de hasta 0,10 indica juicios coherentes entre sí; si la supera, la página le señala el par que más se aparta y le sugiere un valor. Puede aceptar la sugerencia o mantener su juicio.</p></div>" +
-      "<div class='card'><h3>Sus datos</h3><p class='nota'>Sirven para ponderar y documentar la consulta. En los informes los resultados se presentan agregados; solo se nombra a las instituciones participantes.</p><div class='grid2'>" +
+      "<p style='margin-top:12px'>Los pesos resultantes y la <b>razón de consistencia</b> (RC) se calculan a medida que responde. Una RC de hasta 0,10 indica juicios coherentes entre sí; si la supera, la página le señala el par que más se aparta y le sugiere un valor. Puede aceptar la sugerencia o mantener su juicio.</p></div>";
+  }
+
+  function htmlDatos(r, inst) {
+    return"<div class='card'><h3>Sus datos</h3><p class='nota'>Sirven para ponderar y documentar la consulta. En los informes los resultados se presentan agregados; solo se nombra a las instituciones participantes.</p><div class='grid2'>" +
       "<label class='campo'>Nombre y apellidos<input type='text' data-r='nombre' value='" + esc(r.nombre) + "' autocomplete='name'></label>" +
       "<label class='campo'>Institución<select data-r='institucion'><option value=''>Seleccione…</option>" + inst + "</select></label>" +
       "<label class='campo' id='campo-otra'" + (/Otra|Universidad/.test(r.institucion) ? "" : " hidden") + ">¿Cuál?<input type='text' data-r='institucion_otra' value='" + esc(r.institucion_otra) + "'></label>" +
@@ -190,7 +208,7 @@
       "<label class='campo'>Especialidad <span class='opc'>(opcional)</span><input type='text' data-r='especialidad' value='" + esc(r.especialidad) + "' placeholder='p. ej., manglares, riesgo costero, SIG…'></label>" +
       "<label class='campo'>Años de experiencia en el archipiélago <span class='opc'>(opcional)</span><input type='number' min='0' max='70' data-r='anios' value='" + esc(r.anios) + "'></label>" +
       "<label class='campo'>Correo electrónico <span class='opc'>(opcional, para enviarle los resultados)</span><input type='email' data-r='email' value='" + esc(r.email) + "' autocomplete='email'></label>" +
-      "</div><label class='check'><input type='checkbox' id='consent'" + (E.consentimiento ? " checked" : "") + "><span>Autorizo el tratamiento de mis datos personales con el único fin de esta consultoría, conforme a la Ley 1581 de 2012 de Colombia. Mis respuestas individuales no se publicarán con mi nombre.</span></label></div>";
+      "</div><label class='check'><input type='checkbox' id='consent'" + (E.consentimiento ? " checked" : "") + "><span>Autorizo el tratamiento de mis datos personales con el único fin de esta consultoría, conforme a la Ley 1581 de 2012 de Colombia. Mis respuestas individuales no se publicarán con mi nombre.</span></label><div id='aviso-datos'></div></div>";
   }
 
   function htmlNivel(n) {
@@ -289,7 +307,10 @@
     }).join("");
     B.niveles.forEach(function (n) { actualizarNivel(n.id); });
     enlazar();
-    ir(E.paso || 0, true);
+    // ?datos=1 (enlace «Cambiar mis datos» / «Ir a registrar mis datos»): abrir en el formulario de datos
+    var irDatos = DATOS_AQUI && new URLSearchParams(location.search).get("datos") === "1";
+    ir(irDatos ? 0 : (E.paso || 0), true);
+    if (irDatos) { var fd = $("[data-r='nombre']"); if (fd) { fd.scrollIntoView({ block: "center" }); fd.focus({ preventScroll: true }); } }
   }
 
   function actualizarNivel(id) {
@@ -367,6 +388,8 @@
 
   function validar() {
     var f = [], r = E.respondente;
+    if (!DATOS_AQUI && (!r.nombre.trim() || !r.institucion || !E.consentimiento))
+      return ["sus datos (nombre, institución y autorización), que se registran en la pestaña «" + NOMBRE_PESTANA_DATOS + "»"];
     if (!r.nombre.trim()) f.push("su nombre");
     if (!r.institucion) f.push("su institución");
     if (/Otra|Universidad/.test(r.institucion) && !r.institucion_otra.trim()) f.push("el nombre de su institución");
@@ -406,7 +429,7 @@
     });
     app.addEventListener("change", function (ev) {
       var t = ev.target, d = t.dataset;
-      if (t.id === "consent") E.consentimiento = t.checked;
+      if (t.id === "consent") { E.consentimiento = t.checked; t.parentNode.classList.remove("invalido-check"); }
       else if (d.conf) E.niveles[d.conf].confianza = t.value === "" ? "" : +t.value;
       else if (d.r === "institucion") { E.respondente.institucion = t.value; $("#campo-otra").hidden = !/Otra|Universidad/.test(t.value); }
       else if (d.sinop) {
@@ -426,7 +449,12 @@
       var t = ev.target.closest("button"); if (!t) return;
       if (t.dataset.ir != null) {
         var dest = +t.dataset.ir;
-        if (E.paso === 0 && dest === 1) marcarInvalidos();
+        if (DATOS_AQUI && E.paso === 0 && dest >= 1 && validar().length) {
+          marcarInvalidos();
+          var av = $("#aviso-datos");
+          if (av) { av.innerHTML = "<div class='aviso err' style='margin:12px 0 0'>Para continuar falta: " + validar().map(esc).join("; ") + ".</div>"; av.scrollIntoView({ block: "center", behavior: "smooth" }); }
+          return;
+        }
         ir(dest);
       } else if (t.dataset.aplicar) {
         var id = t.dataset.aplicar, k = t.dataset.par, v = +t.dataset.v;
@@ -440,6 +468,7 @@
     var r = E.respondente;
     if (!r.nombre.trim()) $("[data-r='nombre']").classList.add("invalido");
     if (!r.institucion) $("[data-r='institucion']").classList.add("invalido");
+    if (!E.consentimiento && $("#consent")) $("#consent").parentNode.classList.add("invalido-check");
   }
 
   // ── Envío ───────────────────────────────────────────────────────────────

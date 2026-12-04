@@ -170,3 +170,5 @@ h3.tema{margin:28px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:up
 .bq:hover{color:var(--ink);background:#e2ece7}
 .bq.activo{background:var(--card);color:var(--accent);font-weight:600;border-color:var(--line);margin-bottom:-1px}
 @media (max-width:640px){.bloques-in{padding:6px 10px 0}.bq{padding:7px 10px;font-size:12px}}
+.invalido-check{color:var(--err)}
+.invalido-check input{outline:2px solid var(--err);outline-offset:2px}
