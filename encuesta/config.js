@@ -10,6 +10,7 @@ window.CONFIG = {
   CORREO: "",
   // Bloques publicados: aparecen como enlaces en la cabecera (?b=<id>)
   BLOQUES: [
+    { id: "dim", txt: "Pesos de las dimensiones" },
     { id: "d1", txt: "D1 · Exposición" },
     { id: "d2", txt: "D2 · Viabilidad ecológica" },
     { id: "d3", txt: "D3 · Factibilidad" }

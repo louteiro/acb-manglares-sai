@@ -21,7 +21,7 @@ window.BLOQUE = {
   mapa: "img/D1_indice_mapa.png",
 
   intro: [
-    "D1 es una de las tres dimensiones del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde la pérdida de manglar causaría más daño a las personas, los bienes y los medios de vida?</b> Pesa alrededor del 45 % del índice final; D2 (viabilidad ecológica) y D3 (factibilidad de intervención) se consultarán en bloques posteriores.",
+    "D1 es una de las tres dimensiones del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde la pérdida de manglar causaría más daño a las personas, los bienes y los medios de vida?</b> D2 (viabilidad ecológica) y D3 (factibilidad de intervención) tienen sus propias pestañas. Cuánto pesa cada dimensión en el índice final lo deciden los expertos en la pestaña «Pesos de las dimensiones».",
     "D1 combina 8 capas en un índice de 0 a 1 sobre una rejilla de 10 m. Le pedimos su criterio experto sobre cuánto debe pesar cada capa. Las preguntas ya vienen respondidas con la propuesta del consultor: puede dejarlas como están o moverlas tanto como quiera. No hay respuestas correctas."
   ],
 

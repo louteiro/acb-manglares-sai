@@ -58,7 +58,7 @@ Las respuestas quedan en tu Google Drive, no en GitHub. El repositorio solo cont
 
 ## Agregación
 
-Descargue la hoja como CSV (Archivo → Descargar → CSV) y ejecute:
+Descargue la pestaña de la hoja como CSV (Archivo → Descargar → CSV) y ejecute, para cada bloque (`--bloque DIM`, `D1`, `D2` o `D3`):
 
 ```
 python encuesta/agregar/agregar_ahp.py respuestas_D1.csv [carpeta_con_json/] --rc-max 0.2 --ponderar-confianza

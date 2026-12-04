@@ -162,3 +162,11 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0;height:28px;cur
 .eyebrow a:hover{opacity:1}
 h3.tema{margin:28px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 [hidden]{display:none!important}
+
+/* Pestañas de las partes de la consulta (dimensiones, D1, D2, D3) */
+.bloques{background:#eef4f1;border-bottom:1px solid var(--line)}
+.bloques-in{max-width:960px;margin:0 auto;padding:8px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.bq{flex:0 0 auto;font-size:13px;font-weight:500;padding:8px 14px;border-radius:8px 8px 0 0;color:var(--muted);text-decoration:none;border:1px solid transparent;border-bottom:0}
+.bq:hover{color:var(--ink);background:#e2ece7}
+.bq.activo{background:var(--card);color:var(--accent);font-weight:600;border-color:var(--line);margin-bottom:-1px}
+@media (max-width:640px){.bloques-in{padding:6px 10px 0}.bq{padding:7px 10px;font-size:12px}}

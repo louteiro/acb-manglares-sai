@@ -23,7 +23,7 @@ window.BLOQUE = {
   minutos: "20–25",
 
   intro: [
-    "D2 es una de las tres dimensiones del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</b> Pesa alrededor del 35 % del índice final; D1 (exposición y riesgo socioeconómico) pesa el 45 % y D3 (factibilidad de intervención) el 20 %.",
+    "D2 es una de las tres dimensiones del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</b> D1 (exposición y riesgo socioeconómico) y D3 (factibilidad de intervención) tienen sus propias pestañas. Cuánto pesa cada dimensión en el índice final lo deciden los expertos en la pestaña «Pesos de las dimensiones».",
     "D2 combina 10 componentes, agrupados en 5 subcriterios, en un índice de 0 a 1 sobre una rejilla de 10 m. Las capas proceden de SIGMA 2021 (INVEMAR), las parcelas de monitoreo de INVEMAR, CLIMARES (cobertura de 2008 y geomorfología), los hábitats marinos de INVEMAR-SIAM y del Geoportal de San Andrés, y las áreas protegidas y la zonificación de manglar de 2009. Las parcelas de MangRes aún no se han recibido; mientras tanto, la estructura del bosque se estima con las parcelas de INVEMAR.",
     "Las preguntas ya vienen respondidas con la propuesta del consultor: puede dejarlas como están o moverlas tanto como quiera. No hay respuestas correctas. Algunas decisiones están <b>abiertas</b>: no tienen propuesta porque el consultor quiere conocer primero el criterio de los expertos."
   ],
