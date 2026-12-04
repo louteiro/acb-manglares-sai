@@ -4,7 +4,7 @@ Encuesta web estática (GitHub Pages) para que los expertos de INVEMAR, CORALINA
 
 | Bloque | URL | Preguntas |
 |---|---|---|
-| Pesos de las dimensiones (D1, D2, D3) | `https://louteiro.github.io/acb-manglares-sai/encuesta/` (= `?b=dim`) | 5–10 min |
+| Pesos de las dimensiones (D1, D2, D3) | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim` (también la portada, `encuesta/`) | 5–10 min |
 | D1 · Exposición y riesgo socioeconómico | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d1` | 15–20 min |
 | D2 · Viabilidad y potencial ecológico | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2` | 20–25 min |
 | D3 · Factibilidad de intervención | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d3` | 15–20 min |
@@ -17,7 +17,7 @@ Pestaña aparte (`bloques/dim.js`) en la que cada experto decide cuánto pesa ca
 
 - **Presentación:** tarjetas de contexto por dimensión, con la pregunta a la que responde, lo que combina, su relación con el ACB (daños evitados, éxito de la restauración y carbono, costos y ejecución) y qué pasa si se le da más peso, más tres preguntas para pensar el reparto.
 - **3 comparaciones por pares** (D1–D2, D1–D3, D2–D3), con RC, confianza y comentario.
-- **1 decisión:** suma ponderada compensatoria (método previsto) o exigir un mínimo en D3, en D2 o en ambas.
+- Solo dos pasos (presentación y pesos). El botón de envío va al final del paso de pesos (`pasos: ["inicio", "entre"]`; el motor muestra el envío compacto cuando un bloque no tiene paso `envio`).
 
 Los datos del experto se rellenan solos al pasar de una pestaña a otra en el mismo navegador. El motor admite en cada bloque `pasos` (pasos a mostrar), `sin_propuesta` y `tarjetas` (contexto en la presentación en lugar de la tabla de capas), además de los `textos` `nombre_corto`, `nota_resumen` y `pregunta_faltante`.
 

@@ -9,12 +9,13 @@
  */
 window.BLOQUE = {
   id: "DIM",
-  version: "2026-12-04",
+  version: "2026-12-04b",
   titulo: "Pesos de las tres dimensiones",
   subtitulo: "Cuánto debe pesar cada dimensión en el índice final con el que se seleccionan las Áreas Críticas de Intervención (ACI)",
   minutos: "5–10",
   sin_propuesta: true,
-  pasos: ["inicio", "entre", "decisiones", "envio"],
+  // Solo dos pasos; el botón de envío va al final del paso de pesos
+  pasos: ["inicio", "entre"],
 
   intro: [
     "Esta consulta ayuda a elegir las <b>Áreas Críticas de Intervención (ACI)</b>: los sitios de San Andrés y Providencia donde restaurar manglar. Para cada uno de esos sitios, el Análisis Costo-Beneficio (ACB) comparará después lo que cuesta restaurar con lo que se gana: daños evitados por inundación y erosión, carbono azul y otros servicios del manglar.",
@@ -28,7 +29,7 @@ window.BLOQUE = {
       html: "<p>En cada celda de 10 m, el índice final es la suma ponderada de las tres dimensiones:</p>" +
         "<p style='text-align:center;font-size:17px;margin:14px 0'><b>Índice = w<sub>1</sub>·D1 + w<sub>2</sub>·D2 + w<sub>3</sub>·D3</b>, con w<sub>1</sub> + w<sub>2</sub> + w<sub>3</sub> = 1</p>" +
         "<p>Los pesos w son los que usted propone aquí. Las zonas con el índice más alto pasan a la lista corta de ACI candidatas, que se contrastan con las prioridades de restauración de INVEMAR, con el modelo de vulnerabilidad costera (InVEST) y con los actores en el taller de validación.</p>" +
-        "<p class='nota' style='margin:0'>La suma ponderada es compensatoria: un valor alto en una dimensión puede compensar uno bajo en otra. Si cree que alguna dimensión debería exigir un mínimo, lo puede indicar en «Decisiones».</p>"
+        "<p class='nota' style='margin:0'>La suma ponderada es compensatoria: un valor alto en una dimensión puede compensar uno bajo en otra.</p>"
     },
     {
       titulo: "D1 · Exposición y riesgo socioeconómico",
@@ -66,11 +67,10 @@ window.BLOQUE = {
     grupo: "Dimensión",
     capa: "Dimensión",
     titulo_entre: "Peso de cada dimensión en el índice final",
-    lead_entre: "Tres comparaciones. Los deslizadores parten del centro (las tres dimensiones pesan igual). Muévalos hacia la dimensión que considere más importante para elegir dónde restaurar.",
+    lead_entre: "Tres comparaciones. Los deslizadores parten del centro (las tres dimensiones pesan igual). Muévalos hacia la dimensión que considere más importante para elegir dónde restaurar. Al terminar, envíe sus respuestas con el botón del final de la página.",
     nombre_corto: "las tres dimensiones",
     nota_resumen: "Peso de cada dimensión en el índice final de priorización (suman 100 %). El punto de partida eran pesos iguales (33,3 % cada una).",
-    pregunta_faltante: "¿Falta alguna dimensión o algún aspecto importante que la priorización no recoge?",
-    lead_decisiones: "Una pregunta sobre cómo combinar las dimensiones. Elija la opción que considere mejor o «No sé»."
+    pregunta_faltante: "¿Falta alguna dimensión o algún aspecto importante que la priorización no recoge?"
   },
 
   niveles: [
@@ -97,20 +97,7 @@ window.BLOQUE = {
   puntuaciones: [],
   parametros: [],
 
-  decisiones: [
-    {
-      id: "compensacion",
-      pregunta: "¿Deben poder compensarse las dimensiones entre sí?",
-      nota: "Con la suma ponderada, un sitio muy expuesto (D1 alto) puede quedar arriba aunque sea difícil de ejecutar (D3 bajo). Un mínimo excluye los sitios que no lo alcanzan, aunque puntúen alto en las demás.",
-      opciones: [
-        { id: "wlc", txt: "Sí: suma ponderada de las tres, sin mínimos (método previsto)", propuesta: true },
-        { id: "min_d3", txt: "Exigir un mínimo de factibilidad (D3) antes de sumar" },
-        { id: "min_d2", txt: "Exigir un mínimo de viabilidad ecológica (D2) antes de sumar" },
-        { id: "min_d2_d3", txt: "Exigir un mínimo en D2 y en D3" },
-        { id: "ns", txt: "No sé" }
-      ]
-    }
-  ],
+  decisiones: [],
 
   instituciones: ["INVEMAR", "CORALINA", "Gobernación de San Andrés", "FORLIANCE", "DIMAR / CIOH",
                   "Universidad (indique cuál)", "Organización comunitaria / raizal", "Sector turístico", "Sector pesquero", "Otra"]

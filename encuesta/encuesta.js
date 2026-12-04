@@ -22,6 +22,8 @@
   }, B.textos || {});
   // B.sin_propuesta: el bloque no trae pesos del consultor (parte de pesos iguales) y no se muestran marcas de referencia
   var SINPROP = !!B.sin_propuesta;
+  // Sin paso «envio» en B.pasos: el botón de envío se muestra al final del último paso, sin resumen aparte
+  var ENVIO_COMPACTO = !!(B.pasos && B.pasos.indexOf("envio") < 0);
   var LEYENDA = "<div class='leyenda'><span><i></i>Su peso</span>" + (SINPROP ? "" : "<span><i class='r'></i>Propuesta del consultor</span>") + "</div>";
   var CLAVE = "encuesta_ahp_" + B.id + "_" + B.version;
   var RI = { 1: 0, 2: 0, 3: 0.58, 4: 0.90, 5: 1.12, 6: 1.24, 7: 1.32, 8: 1.41, 9: 1.45, 10: 1.49 };
@@ -282,7 +284,8 @@
       intra: htmlIntra, decisiones: htmlDecisiones, envio: htmlEnvio
     };
     app.innerHTML = PASOS.map(function (p, i) {
-      return "<section class='paso' data-paso='" + i + "'>" + cons[p.id]() + navHtml(i) + "</section>";
+      var extra = (i === PASOS.length - 1 && ENVIO_COMPACTO) ? "<div id='resumen' style='margin-top:24px'></div>" : "";
+      return "<section class='paso' data-paso='" + i + "'>" + cons[p.id]() + extra + navHtml(i) + "</section>";
     }).join("");
     B.niveles.forEach(function (n) { actualizarNivel(n.id); });
     enlazar();
@@ -344,9 +347,10 @@
     $("#resumen").innerHTML = envio +
       (faltan.length ? "<div class='aviso err'>Antes de enviar falta: " + faltan.map(esc).join("; ") + ".</div>" : "") +
       (mal ? "<div class='aviso warn'>Algún grupo de comparaciones tiene una razón de consistencia superior a 0,10. Puede enviar igualmente, pero le recomendamos revisar el par señalado en esa sección.</div>" : "") +
+      (ENVIO_COMPACTO ? "" :
       "<div class='card'><h3>Sus pesos finales de " + esc(T.nombre_corto) + "</h3><p class='nota'>" + esc(T.nota_resumen) + (SINPROP ? "" : " La marca vertical indica la propuesta del consultor.") + "</p><div class='barras'>" + filas + "</div>" +
       LEYENDA + "</div>" +
-      "<div class='card'><h3>Consistencia</h3><table><tbody>" + crs + "</tbody></table></div>" +
+      "<div class='card'><h3>Consistencia</h3><table><tbody>" + crs + "</tbody></table></div>") +
       "<div class='card'><h3>Enviar</h3><p>" + (C.ENDPOINT ? "Al pulsar «Enviar respuestas», sus respuestas se guardan en la hoja de cálculo de la consultoría." :
         "Al pulsar «Enviar respuestas» se descargará un archivo con sus respuestas. Envíelo por correo" + (C.CORREO ? " a <a href='mailto:" + esc(C.CORREO) + "'>" + esc(C.CORREO) + "</a>" : " al consultor") + ".") + "</p>" +
       "<div class='acciones'><button type='button' class='btn' id='btn-enviar'" + (faltan.length ? " disabled" : "") + ">Enviar respuestas</button>" +
