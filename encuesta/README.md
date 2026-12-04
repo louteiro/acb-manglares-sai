@@ -22,10 +22,10 @@ Valores por defecto de `D2_sintesis_pesos.json` (01-12-2026), que recoge lo fija
 
 ## D3 en resumen
 
-Valores por defecto de `d3_config.json` (versión 2026-12-03b), la fuente única que leen `d3_rasterizar.py` y `d3_rasterizar.R`; las cifras de las notas salen de `D3_sintesis_pesos.json` (04-12-2026).
+Valores por defecto de `d3_config.json` (versión 2026-12-04), la fuente única que leen `d3_rasterizar.py` y `d3_rasterizar.R`; las cifras de las notas salen de `D3_sintesis_pesos.json` (04-12-2026).
 
 - **Entre subcriterios (6 pares):** Marco normativo, Tenencia, Costo y Accesibilidad. Propuesta 0,30 / 0,30 / 0,20 / 0,20; con enteros de Saaty queda en 0,333 / 0,333 / 0,167 / 0,167 (RC 0), porque la razón 1,5 no existe en la escala.
-- **Dentro de los subcriterios:** zonificación de manglar 2009 frente a suelo de protección del POT (2:1). Tenencia, Costo y Accesibilidad tienen un solo componente.
+- **Dentro de los subcriterios:** zonificación de manglar 2009 frente a suelo de protección del POT (1:1; hasta el 04-12-2026 era 2:1). El POT es una norma adoptada; la zonificación de 2009 es un estudio técnico sin acto de adopción del MADS identificado, así que parten iguales y la encuesta decide. Tenencia, Costo y Accesibilidad tienen un solo componente.
 - **Dentro de las capas:** puntuaciones 0–1 de las zonas de la zonificación, de las situaciones del suelo de protección y de las clases de tenencia. En la encuesta los identificadores van sin tildes (`recuperacion` = «Recuperación», etc.; equivalencia en la cabecera de `bloques/d3.js`).
 - **10 decisiones** agrupadas por tema, todas con propuesta: preservación, zonificación en D2 o D3 (enlazada con `pro_dimension` de D2), predios sin matrícula, tierra raizal, fuente del costo, accesibilidad frente a presión de D2, datos que faltan en Providencia, normalización por isla, actores del Taller 1 y construcciones.
 - **7 parámetros opcionales:** distancia y techo de la accesibilidad, margen de las construcciones, percentiles del avalúo y márgenes de la máscara y de la rejilla.
