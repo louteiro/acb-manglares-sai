@@ -30,12 +30,12 @@
 
 <script src="config.js"></script>
 <script>
-  // Bloque a cargar: ?b=dim | d1 | d2 | d3 (por defecto dim, la pestaña de pesos de las dimensiones). Solo letras y números.
+  // Bloque a cargar: ?b=dim | d1 | d2 | d3 | envio (por defecto dim, la pestaña de pesos de las dimensiones). Solo letras y números.
   (function () {
     var b = (new URLSearchParams(location.search).get("b") || "dim").toLowerCase().replace(/[^a-z0-9]/g, "");
     var s = document.createElement("script");
     s.src = "bloques/" + b + ".js";
-    s.onload = function () { var e = document.createElement("script"); e.src = "encuesta.js"; document.body.appendChild(e); };
+    s.onload = function () { var e = document.createElement("script"); e.src = (window.BLOQUE && window.BLOQUE.motor) || "encuesta.js"; document.body.appendChild(e); };
     s.onerror = function () { document.getElementById("app").innerHTML = "<p class='aviso err'>No se encontró el bloque «" + b + "».</p>"; };
     document.body.appendChild(s);
   })();

@@ -24,6 +24,10 @@
   var SINPROP = !!B.sin_propuesta;
   // Sin paso «envio» en B.pasos: el botón de envío se muestra al final del último paso, sin resumen aparte
   var ENVIO_COMPACTO = !!(B.pasos && B.pasos.indexOf("envio") < 0);
+  // CONFIG.ENVIO_EN: pestaña de envío centralizado. Cada parte guarda su respuesta en el navegador
+  // (clave encuesta_ahp_carga_<ID>) y se envían todas juntas desde esa pestaña.
+  var CENTRAL = !!C.ENVIO_EN;
+  var CLAVE_CARGA = "encuesta_ahp_carga_" + B.id;
   var LEYENDA = "<div class='leyenda'><span><i></i>Su peso</span>" + (SINPROP ? "" : "<span><i class='r'></i>Propuesta del consultor</span>") + "</div>";
   var CLAVE = "encuesta_ahp_" + B.id + "_" + B.version;
   var RI = { 1: 0, 2: 0, 3: 0.58, 4: 0.90, 5: 1.12, 6: 1.24, 7: 1.32, 8: 1.41, 9: 1.45, 10: 1.49 };
@@ -38,7 +42,7 @@
     { id: "dentro", txt: T.paso_dentro },
     { id: "intra", txt: "Dentro de las capas" },
     { id: "decisiones", txt: "Decisiones" },
-    { id: "envio", txt: "Resumen y envío" }
+    { id: "envio", txt: C.ENVIO_EN ? "Resumen" : "Resumen y envío" }
   ].filter(function (p) { return !B.pasos || B.pasos.indexOf(p.id) >= 0; });
 
   // ── Utilidades ──────────────────────────────────────────────────────────
@@ -127,7 +131,17 @@
   var tGuardado;
   function guardar() {
     try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (err) { /* sin almacenamiento */ }
-    if (DATOS_AQUI && E.respondente.nombre) try { localStorage.setItem(CLAVE_R, JSON.stringify({ respondente: E.respondente, consentimiento: E.consentimiento })); } catch (err) { /* sin almacenamiento */ }
+    if (DATOS_AQUI && E.respondente.nombre) try {
+      var prev = JSON.parse(localStorage.getItem(CLAVE_R) || "{}");
+      localStorage.setItem(CLAVE_R, JSON.stringify({ respondente: E.respondente, consentimiento: E.consentimiento, experto_id: prev.experto_id || uid() }));
+    } catch (err) { /* sin almacenamiento */ }
+    if (CENTRAL) try {
+      var mod = Object.keys(E.niveles).some(function (k) { return E.niveles[k].modificado; }) ||
+        Object.keys(E.puntuaciones).some(function (k) { return E.puntuaciones[k].modificado; }) ||
+        Object.keys(E.decisiones).length > 0 || !!E.comentario_general || !!E.criterio_faltante;
+      localStorage.setItem(CLAVE_CARGA, JSON.stringify({ carga: carga(), titulo: B.titulo, paso_max: E.paso_max || 0,
+        n_pasos: PASOS.length, modificado: mod, sin_propuesta: SINPROP, actualizado: new Date().toISOString() }));
+    } catch (err) { /* sin almacenamiento */ }
     var g = $("#guardado"); if (!g) return;
     clearTimeout(tGuardado);
     g.textContent = "Borrador guardado en este navegador · " + new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
@@ -285,7 +299,8 @@
   }
 
   function htmlEnvio() {
-    return "<h2>Resumen y envío</h2><p class='lead'>Revise sus pesos. Puede volver a cualquier sección antes de enviar. Si cambia de opinión después de enviar, puede corregir y volver a enviar: se conservará su última respuesta.</p>" +
+    return (CENTRAL ? "<h2>Resumen</h2><p class='lead'>Revise sus pesos. Puede volver a cualquier sección para cambiarlos. Las respuestas de todas las partes se envían juntas al final, desde la pestaña de envío.</p>" :
+      "<h2>Resumen y envío</h2><p class='lead'>Revise sus pesos. Puede volver a cualquier sección antes de enviar. Si cambia de opinión después de enviar, puede corregir y volver a enviar: se conservará su última respuesta.</p>") +
       "<div id='resumen'></div>";
   }
 
@@ -365,26 +380,39 @@
       return "<div class='barra'><span>" + esc(c.nombre) + " <small style='color:var(--muted)'>· " + esc(nb.nombre) + "</small></span><div class='pista'><div class='valor' style='width:" + (100 * g[c.id] / esc_).toFixed(1) + "%'></div>" +
         (SINPROP ? "" : "<div class='ref' style='left:" + (100 * gr[c.id] / esc_).toFixed(1) + "%'></div>") + "</div><span class='pct'>" + pct(g[c.id]) + "</span></div>";
     }).join("");
-    var envio = E.enviado ? "<div class='aviso ok'>Respuestas enviadas el " + new Date(E.enviado).toLocaleString("es-CO") + ". Gracias. Si modifica algo, puede volver a enviarlas.</div>" : "";
+    var envio = (E.enviado && !CENTRAL) ? "<div class='aviso ok'>Respuestas enviadas el " + new Date(E.enviado).toLocaleString("es-CO") + ". Gracias. Si modifica algo, puede volver a enviarlas.</div>" : "";
     $("#resumen").innerHTML = envio +
-      (faltan.length ? "<div class='aviso err'>Antes de enviar falta: " + faltan.map(esc).join("; ") + ".</div>" : "") +
+      (faltan.length ? "<div class='aviso " + (CENTRAL ? "warn" : "err") + "'>" + (CENTRAL ? "Recuerde que para enviar hará falta: " : "Antes de enviar falta: ") + faltan.map(esc).join("; ") + ".</div>" : "") +
       (mal ? "<div class='aviso warn'>Algún grupo de comparaciones tiene una razón de consistencia superior a 0,10. Puede enviar igualmente, pero le recomendamos revisar el par señalado en esa sección.</div>" : "") +
       (ENVIO_COMPACTO ? "" :
       "<div class='card'><h3>Sus pesos finales de " + esc(T.nombre_corto) + "</h3><p class='nota'>" + esc(T.nota_resumen) + (SINPROP ? "" : " La marca vertical indica la propuesta del consultor.") + "</p><div class='barras'>" + filas + "</div>" +
       LEYENDA + "</div>" +
       "<div class='card'><h3>Consistencia</h3><table><tbody>" + crs + "</tbody></table></div>") +
+      (CENTRAL ? htmlSiguiente() :
       "<div class='card'><h3>Enviar</h3><p>" + (C.ENDPOINT ? "Al pulsar «Enviar respuestas», sus respuestas se guardan en la hoja de cálculo de la consultoría." :
         "Al pulsar «Enviar respuestas» se descargará un archivo con sus respuestas. Envíelo por correo" + (C.CORREO ? " a <a href='mailto:" + esc(C.CORREO) + "'>" + esc(C.CORREO) + "</a>" : " al consultor") + ".") + "</p>" +
       "<div class='acciones'><button type='button' class='btn' id='btn-enviar'" + (faltan.length ? " disabled" : "") + ">Enviar respuestas</button>" +
       "<button type='button' class='btn sec' id='btn-json'>Descargar una copia</button>" +
-      "<button type='button' class='btn peligro' id='btn-reset'>Borrar y empezar de nuevo</button></div><div id='msg-envio' style='margin-top:12px'></div></div>";
-    $("#btn-enviar").addEventListener("click", enviar);
-    $("#btn-json").addEventListener("click", function () { descargar(carga()); });
+      "<button type='button' class='btn peligro' id='btn-reset'>Borrar y empezar de nuevo</button></div><div id='msg-envio' style='margin-top:12px'></div></div>");
+    if ($("#btn-enviar")) $("#btn-enviar").addEventListener("click", enviar);
+    if ($("#btn-json")) $("#btn-json").addEventListener("click", function () { descargar(carga()); });
     $("#btn-reset").addEventListener("click", function () {
       var b = this;
-      if (b.dataset.seguro) { try { localStorage.removeItem(CLAVE); } catch (err) {} E = estadoInicial(); renderTodo(); ir(0); return; }
+      if (b.dataset.seguro) { try { localStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE_CARGA); } catch (err) {} E = estadoInicial(); renderTodo(); ir(0); return; }
       b.dataset.seguro = "1"; b.textContent = "Pulse otra vez para confirmar";
     });
+  }
+
+  function htmlSiguiente() {
+    var bl = (C.BLOQUES || []).filter(function (b) { return b.id !== C.ENVIO_EN; });
+    var k = bl.map(function (b) { return b.id.toUpperCase(); }).indexOf(B.id), sig = bl[k + 1];
+    var envT = ((C.BLOQUES || []).filter(function (b) { return b.id === C.ENVIO_EN; })[0] || { txt: "Enviar" }).txt;
+    return "<div class='card suave'><h3>Respuestas de esta parte guardadas</h3>" +
+      "<p>Quedan guardadas en este navegador; puede volver a cambiarlas cuando quiera. No hace falta enviarlas ahora: " +
+      "cuando termine las partes que desee responder, las envía <b>todas juntas</b> desde la pestaña «" + esc(envT) + "».</p>" +
+      "<div class='acciones'>" + (sig ? "<a class='btn' style='text-decoration:none' href='?b=" + esc(sig.id) + "'>Continuar con " + esc(sig.txt) + " →</a>" : "") +
+      "<a class='btn " + (sig ? "sec" : "") + "' style='text-decoration:none' href='?b=" + esc(C.ENVIO_EN) + "'>Ir a «" + esc(envT) + "»</a>" +
+      "<button type='button' class='btn peligro' id='btn-reset'>Borrar esta parte y empezar de nuevo</button></div></div>";
   }
 
   function validar() {
@@ -401,7 +429,7 @@
   // ── Navegación y eventos ────────────────────────────────────────────────
   function ir(i, inicial) {
     i = Math.max(0, Math.min(PASOS.length - 1, i));
-    E.paso = i; guardar();
+    E.paso = i; E.paso_max = Math.max(E.paso_max || 0, i); guardar();
     $$(".paso").forEach(function (s) { s.classList.toggle("activo", +s.dataset.paso === i); });
     $$("#pasos button").forEach(function (b, k) { b.classList.toggle("activo", k === i); b.classList.toggle("hecho", k < i); });
     if (i === PASOS.length - 1) renderResumen();

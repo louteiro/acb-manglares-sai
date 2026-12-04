@@ -8,6 +8,9 @@ Encuesta web estática (GitHub Pages) para que los expertos de INVEMAR, CORALINA
 | D1 · Exposición y riesgo socioeconómico | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d1` | 15–20 min |
 | D2 · Viabilidad y potencial ecológico | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2` | 20–25 min |
 | D3 · Factibilidad de intervención | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d3` | 15–20 min |
+| Enviar (todas las partes juntas) | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=envio` | — |
+
+**Envío centralizado** (`ENVIO_EN: "envio"` en `config.js`). Las partes no tienen botón de envío propio: su último paso es un «Resumen» que guarda las respuestas en el navegador y lleva a la parte siguiente o a «Enviar». La pestaña «Enviar» (`envio.js`, motor propio) muestra cada parte con su estado (no empezada, en curso, revisada), avisa si no se ha cambiado nada respecto a la propuesta o si la RC supera 0,10, y envía con un solo botón las partes marcadas. Exige los datos del experto. Con `ENDPOINT`, manda una petición por parte, de modo que cada una llega a su pestaña de la hoja (`respuestas_DIM`, `respuestas_D1`…); todas llevan el mismo `experto_id` y `envio_id` y la columna `completada`. Sin `ENDPOINT`, descarga un único JSON `{"respuestas": [...]}` que `agregar_ahp.py` también lee. Reenviar es posible: el agregador se queda con el último envío de cada parte.
 
 Cada experto responde solo los bloques de su especialidad. Los bloques publicados se enlazan entre sí en la cabecera (`BLOQUES` en `config.js`). Los textos que cambian de un bloque a otro (nombres de los pasos, «bloque» o «subcriterio», introducciones de sección) se fijan en `textos` dentro de cada bloque; si se omiten, se usan los de D1.
 

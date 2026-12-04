@@ -10,12 +10,15 @@ window.CONFIG = {
   CORREO: "",
   // Pestaña donde se piden los datos del experto (una sola vez); las demás los toman de ahí
   DATOS_EN: "dim",
+  // Pestaña de envío centralizado: todas las partes se envían juntas desde aquí
+  ENVIO_EN: "envio",
   // Bloques publicados: aparecen como enlaces en la cabecera (?b=<id>)
   BLOQUES: [
     { id: "dim", txt: "Pesos de las dimensiones" },
     { id: "d1", txt: "D1 · Exposición" },
     { id: "d2", txt: "D2 · Viabilidad ecológica" },
-    { id: "d3", txt: "D3 · Factibilidad" }
+    { id: "d3", txt: "D3 · Factibilidad" },
+    { id: "envio", txt: "Enviar" }
   ],
   CONSULTOR: "Luis Rodríguez Outeiro",
   PROYECTO: "Análisis Costo-Beneficio de la restauración de manglares en el Archipiélago de San Andrés, Providencia y Santa Catalina (FORLIANCE / IKI)"

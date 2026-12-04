@@ -50,7 +50,14 @@ def leer_entradas(rutas):
     for f in archivos:
         if f.lower().endswith(".json"):
             with open(f, encoding="utf-8-sig") as h:
-                resp.append(json.load(h))
+                obj = json.load(h)
+            # Un JSON puede traer una parte o varias (envío centralizado: {"respuestas": [...]})
+            if isinstance(obj, dict) and isinstance(obj.get("respuestas"), list):
+                resp.extend(obj["respuestas"])
+            elif isinstance(obj, list):
+                resp.extend(obj)
+            else:
+                resp.append(obj)
         elif f.lower().endswith(".csv"):
             with open(f, encoding="utf-8-sig", newline="") as h:
                 for fila in csv.DictReader(h):
