@@ -6,7 +6,7 @@ Encuesta web estática (GitHub Pages) para que los expertos de INVEMAR, CORALINA
 |---|---|---|
 | D1 · Exposición y riesgo socioeconómico | `https://louteiro.github.io/acb-manglares-sai/encuesta/` (= `?b=d1`) | 15–20 min |
 | D2 · Viabilidad y potencial ecológico | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2` | 20–25 min |
-| D3 · Factibilidad de intervención | `?b=d3` (pendiente) | — |
+| D3 · Factibilidad de intervención | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d3` | 15–20 min |
 
 Cada experto responde solo los bloques de su especialidad. Los bloques publicados se enlazan entre sí en la cabecera (`BLOQUES` en `config.js`). Los textos que cambian de un bloque a otro (nombres de los pasos, «bloque» o «subcriterio», introducciones de sección) se fijan en `textos` dentro de cada bloque; si se omiten, se usan los de D1.
 
@@ -19,6 +19,18 @@ Valores por defecto de `D2_sintesis_pesos.json` (01-12-2026), que recoge lo fija
 - **Dentro de las capas:** variables del índice estructural (4, iguales); fuentes de presión SIGMA (4, iguales); puntuaciones 0–1 de idoneidad geomorfológica, naturalidad de la cobertura 2008 y nivel de protección.
 - **13 decisiones** agrupadas por tema; las marcadas «abierta» no tienen propuesta (sentido de la pérdida reciente, fuente de presión, doble conteo de muelles y pesca con D1, escuelas, zonificación 2009, normalización por isla, Providencia).
 - **11 parámetros opcionales:** área basal de referencia, umbral de idoneidad, radio de la presión por cobertura y distancias y rangos de los hábitats de InVEST.
+
+## D3 en resumen
+
+Valores por defecto de `d3_config.json` (versión 2026-12-03b), la fuente única que leen `d3_rasterizar.py` y `d3_rasterizar.R`; las cifras de las notas salen de `D3_sintesis_pesos.json` (04-12-2026).
+
+- **Entre subcriterios (6 pares):** Marco normativo, Tenencia, Costo y Accesibilidad. Propuesta 0,30 / 0,30 / 0,20 / 0,20; con enteros de Saaty queda en 0,333 / 0,333 / 0,167 / 0,167 (RC 0), porque la razón 1,5 no existe en la escala.
+- **Dentro de los subcriterios:** zonificación de manglar 2009 frente a suelo de protección del POT (2:1). Tenencia, Costo y Accesibilidad tienen un solo componente.
+- **Dentro de las capas:** puntuaciones 0–1 de las zonas de la zonificación, de las situaciones del suelo de protección y de las clases de tenencia. En la encuesta los identificadores van sin tildes (`recuperacion` = «Recuperación», etc.; equivalencia en la cabecera de `bloques/d3.js`).
+- **10 decisiones** agrupadas por tema, todas con propuesta: preservación, zonificación en D2 o D3 (enlazada con `pro_dimension` de D2), predios sin matrícula, tierra raizal, fuente del costo, accesibilidad frente a presión de D2, datos que faltan en Providencia, normalización por isla, actores del Taller 1 y construcciones.
+- **7 parámetros opcionales:** distancia y techo de la accesibilidad, margen de las construcciones, percentiles del avalúo y márgenes de la máscara y de la rejilla.
+
+Para que las respuestas cambien los rásteres, los pesos agregados se pasan a `d3_config.json` (`peso_propuesta`, `peso_dentro_propuesta`, juicios, `v` de cada clase) y las decisiones como `"elegida": "<id>"`.
 
 ## Qué pregunta
 
@@ -38,7 +50,7 @@ Cada grupo de pares muestra los pesos y la razón de consistencia (RC) en tiempo
 1. Cree una hoja de cálculo de Google, abra **Extensiones → Apps Script** y pegue `apps-script/Code.gs`.
 2. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: *Yo*; acceso: *Cualquier usuario*. Copie la URL `/exec`.
 3. Pegue la URL en `config.js` → `ENDPOINT`. Opcionalmente, añada en `CORREO` una dirección de respaldo.
-4. Suba el cambio a GitHub. Haga un envío de prueba y compruebe que aparece la pestaña `respuestas_D1` (los envíos de D2 crean `respuestas_D2` automáticamente). Borre esa fila de prueba.
+4. Suba el cambio a GitHub. Haga un envío de prueba y compruebe que aparece la pestaña `respuestas_D1` (los envíos de D2 y D3 crean `respuestas_D2` y `respuestas_D3` automáticamente). Borre esa fila de prueba.
 
 Sin `ENDPOINT`, la encuesta funciona igual, pero el botón «Enviar» descarga un JSON que el experto debe enviar por correo.
 
@@ -51,6 +63,7 @@ Descargue la hoja como CSV (Archivo → Descargar → CSV) y ejecute:
 ```
 python encuesta/agregar/agregar_ahp.py respuestas_D1.csv [carpeta_con_json/] --rc-max 0.2 --ponderar-confianza
 python encuesta/agregar/agregar_ahp.py respuestas_D2.csv [carpeta_con_json/] --bloque D2 --rc-max 0.2 --ponderar-confianza
+python encuesta/agregar/agregar_ahp.py respuestas_D3.csv [carpeta_con_json/] --bloque D3 --rc-max 0.2 --ponderar-confianza
 ```
 
 - Usa el último envío de cada experto. En cada grupo excluye a quien marcó «sin opinión» o supera la RC máxima.
@@ -66,6 +79,7 @@ encuesta/
   config.js             ENDPOINT y CORREO
   bloques/d1.js         criterios, textos, juicios precargados, clases, decisiones
   bloques/d2.js         ídem para D2
+  bloques/d3.js         ídem para D3
   img/                  mapa preliminar de D1
   apps-script/Code.gs   receptor en Google Sheets
   agregar/agregar_ahp.py
