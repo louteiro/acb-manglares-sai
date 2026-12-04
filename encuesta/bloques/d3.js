@@ -1,6 +1,6 @@
 /* Bloque D3 — Factibilidad de intervención (AHP-WLC, ACB Manglares San Andrés)
  *
- * Valores por defecto tomados de d3_config.json (versión 2026-12-03b), la fuente única que leen
+ * Valores por defecto tomados de d3_config.json (versión 2026-12-04), la fuente única que leen
  * d3_rasterizar.py y d3_rasterizar.R. Las cifras de las notas salen de D3_sintesis_pesos.json
  * (ejecución de d3_rasterizar.R del 04-12-2026).
  *
@@ -9,7 +9,10 @@
  *                 -> 0,333 / 0,333 / 0,167 / 0,167 (CR 0)
  *                 La razón 1,5 no existe en la escala: normativa = tenencia, y cada una 2 : 1
  *                 frente a costo y acceso, que son iguales entre sí.
- *   normativo     zonificación 2 : 1 suelo de protección del POT -> 0,667 / 0,333 (exacto)
+ *   normativo     zonificación 1 : 1 suelo de protección del POT -> 0,5 / 0,5 (exacto)
+ *                 (hasta 2026-12-04 era 2 : 1). El POT es un acto adoptado y determinante ambiental;
+ *                 la zonificación de 2009 es un estudio técnico sin acto de adopción del MADS
+ *                 identificado. Por eso parten iguales y el reparto lo decide la encuesta.
  *
  * Identificadores de clase: en la encuesta van sin tildes ni espacios. Equivalencia con
  * d3_config.json -> zonif_clase: recuperacion = "Recuperación", uso_sostenible = "Uso Sostenible",
@@ -17,7 +20,7 @@
  */
 window.BLOQUE = {
   id: "D3",
-  version: "2026-12-04",
+  version: "2026-12-04b",
   titulo: "D3 · Factibilidad de intervención",
   subtitulo: "Bloque 3 de 3 del análisis multicriterio (AHP-WLC) para seleccionar las Áreas Críticas de Intervención (ACI)",
   minutos: "15–20",
@@ -49,7 +52,7 @@ window.BLOQUE = {
       titulo: "Importancia de los cuatro subcriterios de D3",
       pregunta: "Para decidir dónde es realista intervenir en el manglar, ¿cuál de los dos subcriterios es más importante, y cuánto más?",
       items: [
-        { id: "normativo", nombre: "Marco normativo y planificación", desc: "Qué permite la norma en cada sitio: zonificación de manglar (Ley 2243 de 2022, Res. 1263 de 2018) y suelo de protección del POT." },
+        { id: "normativo", nombre: "Marco normativo y planificación", desc: "Qué permite la norma en cada sitio: suelo de protección del POT (determinante ambiental adoptado) y zonificación de manglar de 2009, usada como criterio técnico porque no consta adoptada por el Ministerio de Ambiente." },
         { id: "tenencia", nombre: "Tenencia del suelo", desc: "Quién es el titular y si hay conflicto con bienes de uso público; sin acuerdo con el titular no hay obra. Clases: bien de uso público, titulado, sin matrícula, titulado sobre playa, propiedad horizontal. El 14 % de los predios de San Andrés y el 22 % de los que tocan el manglar no tienen matrícula." },
         { id: "costo", nombre: "Costo relativo del suelo", desc: "Avalúo catastral por m² (escala logarítmica, invertida: el suelo más barato vale 1), como aproximación al costo de comprar o compensar el suelo. El costo de la obra se calcula aparte, en la Fase 3. Sin dato en Providencia." },
         { id: "acceso", nombre: "Accesibilidad operativa", desc: "Cercanía a la red vial, para la logística de personal, plántulas y materiales: vale 1 sobre la vía y 0 a 500 m. Vías de la Gobernación en San Andrés y de OpenStreetMap en Providencia." }
@@ -60,12 +63,12 @@ window.BLOQUE = {
     {
       id: "normativo", seccion: "dentro", padre: "normativo",
       titulo: "Dentro de Marco normativo y planificación",
-      pregunta: "Para valorar si la norma permite intervenir, ¿qué es más determinante, y cuánto más?",
+      pregunta: "Para valorar si la norma permite intervenir, ¿qué es más determinante, y cuánto más? La propuesta parte de que pesan igual; mueva el deslizador hacia el lado que considere más importante.",
       items: [
-        { id: "zonif", nombre: "Zonificación de manglar (2009)", desc: "Zonas de preservación, recuperación y uso sostenible de CORALINA-INVEMAR (SIGMA): 202 polígonos en San Andrés y 122 en Providencia. La Res. 1263 da a estos estudios una vigencia máxima de 10 años: está por confirmar si sigue vigente." },
-        { id: "pot", nombre: "Suelo de protección del POT", desc: "Predios marcados como protección en el POT de San Andrés (2023) y elemento de la ecoestructura que protegen (manglar, humedal, borde litoral…). Es determinante ambiental, pero subordinado a la zonificación. En Providencia se sustituye por las determinantes de CORALINA." }
+        { id: "zonif", nombre: "Zonificación de manglar (2009)", desc: "Zonas de preservación, recuperación y uso sostenible del estudio de CORALINA-INVEMAR (SIGMA): 202 polígonos en San Andrés y 122 en Providencia. Es un estudio técnico sin acto de adopción del Ministerio de Ambiente identificado (Res. 1263 de 2018, arts. 10, 11 y 20; Ley 2243 de 2022, art. 4): se usa como criterio técnico de priorización, no como restricción normativa. Si se hubiera adoptado, ya habría superado la vigencia máxima de 10 años." },
+        { id: "pot", nombre: "Suelo de protección del POT", desc: "Predios marcados como protección en el POT de San Andrés (2023) y elemento de la ecoestructura que protegen (manglar, humedal, borde litoral…). Es una norma adoptada y determinante ambiental (Ley 2243, art. 4; Res. 1263, art. 9). En Providencia se sustituye por las determinantes de CORALINA." }
       ],
-      juicios: { "zonif|pot": 2 }
+      juicios: { "zonif|pot": 1 }
     }
   ],
 
@@ -80,7 +83,7 @@ window.BLOQUE = {
       desc: "Vale 1 sobre la vía y llega a 0 a 500 m. Vías de la Gobernación en San Andrés y de OpenStreetMap en Providencia." }
   ],
   // Propuesta exacta del consultor (subcriterio × reparto interno propuesto)
-  pesos_script: { zonif: 0.20, pot: 0.10, tenencia: 0.30, costo: 0.20, acceso: 0.20 },
+  pesos_script: { zonif: 0.15, pot: 0.15, tenencia: 0.30, costo: 0.20, acceso: 0.20 },
 
   // ── Puntuaciones de clase (intracapa, 0–1) ────────────────────────────────
   puntuaciones: [
@@ -126,7 +129,7 @@ window.BLOQUE = {
     {
       id: "preservacion", tema: "Marco normativo",
       pregunta: "¿Cómo debe tratarse la zona de preservación de la zonificación de manglar?",
-      nota: "La Ley 2243 pide evitar su alteración, pero la zonificación es de 2009 y su vigencia está por confirmar con CORALINA. Pesa mucho en Providencia: 1.011 de las 1.264 ha del ámbito de manglar están en preservación, frente a 147 de 518 ha en San Andrés.",
+      nota: "La Ley 2243 pide evitar alterar la zona de preservación, pero solo obliga la zonificación adoptada por el Ministerio de Ambiente, y no se ha identificado acto de adopción del estudio de 2009. Las prohibiciones de la Res. 1263 (art. 8) rigen en todo el manglar, haya zonificación o no. Pesa mucho en Providencia: 1.011 de las 1.264 ha del ámbito de manglar están en preservación, frente a 147 de 518 ha en San Andrés.",
       opciones: [
         { id: "penalizar", txt: "Puntuación baja, sin excluir", propuesta: true },
         { id: "excluir", txt: "Excluirla del análisis" },

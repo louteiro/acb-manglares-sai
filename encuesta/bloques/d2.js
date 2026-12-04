@@ -288,7 +288,7 @@ window.BLOQUE = {
     {
       id: "pro_zonif2009", tema: "Respaldo normativo",
       pregunta: "¿La zonificación de manglar de CORALINA de 2009 sigue siendo una referencia válida?",
-      nota: "Su zona de recuperación deja poco espacio legal para restaurar: 5 ha en San Andrés y 4 ha en Providencia del espacio restaurable.",
+      nota: "No se ha identificado acto de adopción del Ministerio de Ambiente para este estudio (Res. 1263 de 2018, arts. 10, 11 y 20; Ley 2243 de 2022, art. 4): en D3 se usa como criterio técnico de priorización, no como restricción normativa. Su zona de recuperación cubre poco del espacio restaurable: 5 ha en San Andrés y 4 ha en Providencia.",
       opciones: [
         { id: "vigente", txt: "Sí, usarla" },
         { id: "referencia", txt: "Solo como referencia, sin peso" },
