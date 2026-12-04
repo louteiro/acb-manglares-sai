@@ -4,11 +4,22 @@ Encuesta web estática (GitHub Pages) para que los expertos de INVEMAR, CORALINA
 
 | Bloque | URL | Preguntas |
 |---|---|---|
-| D1 · Exposición y riesgo socioeconómico | `https://louteiro.github.io/acb-manglares-sai/encuesta/` (= `?b=d1`) | 15–20 min |
+| Pesos de las dimensiones (D1, D2, D3) | `https://louteiro.github.io/acb-manglares-sai/encuesta/` (= `?b=dim`) | 5–10 min |
+| D1 · Exposición y riesgo socioeconómico | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d1` | 15–20 min |
 | D2 · Viabilidad y potencial ecológico | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2` | 20–25 min |
 | D3 · Factibilidad de intervención | `https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d3` | 15–20 min |
 
 Cada experto responde solo los bloques de su especialidad. Los bloques publicados se enlazan entre sí en la cabecera (`BLOQUES` en `config.js`). Los textos que cambian de un bloque a otro (nombres de los pasos, «bloque» o «subcriterio», introducciones de sección) se fijan en `textos` dentro de cada bloque; si se omiten, se usan los de D1.
+
+## Pesos de las dimensiones en resumen
+
+Pestaña aparte (`bloques/dim.js`) en la que cada experto decide cuánto pesa cada dimensión en el índice final: `Índice = w₁·D1 + w₂·D2 + w₃·D3`. **No se da por supuesto el 45 / 35 / 20 del Plan de Trabajo**: los tres juicios parten de 1 (un tercio cada una) y no se muestra ninguna marca de «propuesta del consultor» (`sin_propuesta: true`), para no anclar la respuesta.
+
+- **Presentación:** tarjetas de contexto por dimensión, con la pregunta a la que responde, lo que combina, su relación con el ACB (daños evitados, éxito de la restauración y carbono, costos y ejecución) y qué pasa si se le da más peso, más tres preguntas para pensar el reparto.
+- **3 comparaciones por pares** (D1–D2, D1–D3, D2–D3), con RC, confianza y comentario.
+- **1 decisión:** suma ponderada compensatoria (método previsto) o exigir un mínimo en D3, en D2 o en ambas.
+
+Los datos del experto se rellenan solos al pasar de una pestaña a otra en el mismo navegador. El motor admite en cada bloque `pasos` (pasos a mostrar), `sin_propuesta` y `tarjetas` (contexto en la presentación en lugar de la tabla de capas), además de los `textos` `nombre_corto`, `nota_resumen` y `pregunta_faltante`.
 
 ## D2 en resumen
 
@@ -58,13 +69,16 @@ Las respuestas quedan en tu Google Drive, no en GitHub. El repositorio solo cont
 
 ## Agregación
 
-Descargue la hoja como CSV (Archivo → Descargar → CSV) y ejecute:
+Descargue la pestaña de la hoja como CSV (Archivo → Descargar → CSV) y ejecute, para cada bloque (`--bloque DIM`, `D1`, `D2` o `D3`):
 
 ```
+python encuesta/agregar/agregar_ahp.py respuestas_DIM.csv [carpeta_con_json/] --bloque DIM --rc-max 0.2 --ponderar-confianza
 python encuesta/agregar/agregar_ahp.py respuestas_D1.csv [carpeta_con_json/] --rc-max 0.2 --ponderar-confianza
 python encuesta/agregar/agregar_ahp.py respuestas_D2.csv [carpeta_con_json/] --bloque D2 --rc-max 0.2 --ponderar-confianza
 python encuesta/agregar/agregar_ahp.py respuestas_D3.csv [carpeta_con_json/] --bloque D3 --rc-max 0.2 --ponderar-confianza
 ```
+
+En el bloque `DIM`, la columna `propuesta_encuesta` de `pesos_globales.csv` es el punto de partida (pesos iguales), no una propuesta del consultor. Sus pesos AIJ son los w₁, w₂ y w₃ del índice final.
 
 - Usa el último envío de cada experto. En cada grupo excluye a quien marcó «sin opinión» o supera la RC máxima.
 - **AIJ**: media geométrica de los juicios y vector propio de la matriz agregada (Forman y Peniwati, 1998). **AIP**: media geométrica de los vectores individuales, como contraste.

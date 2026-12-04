@@ -15,8 +15,14 @@
     lead_entre: "Primero, el peso relativo de los cuatro bloques que forman D1. Hay 6 comparaciones; la posición inicial de cada deslizador es la propuesta del consultor.",
     titulo_dentro: "Dentro de los bloques",
     lead_dentro: "Ahora, el peso de cada capa dentro de su bloque. Vulnerabilidad e Impacto histórico tienen una sola capa cada uno, así que no requieren comparación.",
-    lead_decisiones: "Tres decisiones abiertas del análisis. La opción marcada como «propuesta» es la del consultor; elija la que considere mejor."
+    lead_decisiones: "Tres decisiones abiertas del análisis. La opción marcada como «propuesta» es la del consultor; elija la que considere mejor.",
+    nombre_corto: B.id,
+    nota_resumen: "Peso de cada " + (B.textos && B.textos.capa ? B.textos.capa : "capa").toLowerCase() + " sobre el total de " + B.id + " (suman 100 %).",
+    pregunta_faltante: "¿Falta algún criterio o capa importante para " + B.id + "? ¿Conoce datos mejores que los usados?"
   }, B.textos || {});
+  // B.sin_propuesta: el bloque no trae pesos del consultor (parte de pesos iguales) y no se muestran marcas de referencia
+  var SINPROP = !!B.sin_propuesta;
+  var LEYENDA = "<div class='leyenda'><span><i></i>Su peso</span>" + (SINPROP ? "" : "<span><i class='r'></i>Propuesta del consultor</span>") + "</div>";
   var CLAVE = "encuesta_ahp_" + B.id + "_" + B.version;
   var RI = { 1: 0, 2: 0, 3: 0.58, 4: 0.90, 5: 1.12, 6: 1.24, 7: 1.32, 8: 1.41, 9: 1.45, 10: 1.49 };
   var VERBAL = { 1: "igual de importante que", 2: "entre igual y moderadamente más importante que",
@@ -31,7 +37,7 @@
     { id: "intra", txt: "Dentro de las capas" },
     { id: "decisiones", txt: "Decisiones" },
     { id: "envio", txt: "Resumen y envío" }
-  ];
+  ].filter(function (p) { return !B.pasos || B.pasos.indexOf(p.id) >= 0; });
 
   // ── Utilidades ──────────────────────────────────────────────────────────
   function $(s, r) { return (r || document).querySelector(s); }
@@ -101,9 +107,18 @@
   var E;
   try { E = JSON.parse(localStorage.getItem(CLAVE)); } catch (err) { E = null; }
   if (!E || !E.niveles) E = estadoInicial();
+  // Datos del experto compartidos entre pestañas (dimensiones, D1, D2, D3) del mismo navegador
+  var CLAVE_R = "encuesta_ahp_respondente";
+  if (!E.respondente.nombre) {
+    try {
+      var rc = JSON.parse(localStorage.getItem(CLAVE_R));
+      if (rc && rc.respondente) { Object.assign(E.respondente, rc.respondente); E.consentimiento = E.consentimiento || !!rc.consentimiento; }
+    } catch (err) { /* sin almacenamiento */ }
+  }
   var tGuardado;
   function guardar() {
     try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (err) { /* sin almacenamiento */ }
+    if (E.respondente.nombre) try { localStorage.setItem(CLAVE_R, JSON.stringify({ respondente: E.respondente, consentimiento: E.consentimiento })); } catch (err) { /* sin almacenamiento */ }
     var g = $("#guardado"); if (!g) return;
     clearTimeout(tGuardado);
     g.textContent = "Borrador guardado en este navegador · " + new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
@@ -131,11 +146,13 @@
     $("#subtitulo").textContent = B.subtitulo;
     $("#pie-proyecto").textContent = (C.PROYECTO || "") + (C.CONSULTOR ? " · Consultor: " + C.CONSULTOR : "");
     document.title = "Consulta a expertos — " + B.titulo;
-    if (C.BLOQUES && C.BLOQUES.length > 1) {
-      var ey = $(".eyebrow");
-      if (ey) ey.innerHTML = esc(ey.textContent) + " · " + C.BLOQUES.map(function (b) {
-        return b.id.toUpperCase() === B.id ? "<b>" + esc(b.txt) + "</b>" : "<a href='?b=" + esc(b.id) + "'>" + esc(b.txt) + "</a>";
-      }).join(" · ");
+    if (C.BLOQUES && C.BLOQUES.length > 1 && !$(".bloques")) {
+      var nb = document.createElement("nav");
+      nb.className = "bloques"; nb.setAttribute("aria-label", "Partes de la consulta");
+      nb.innerHTML = "<div class='bloques-in'>" + C.BLOQUES.map(function (b) {
+        return b.id.toUpperCase() === B.id ? "<span class='bq activo' aria-current='page'>" + esc(b.txt) + "</span>" : "<a class='bq' href='?b=" + esc(b.id) + "'>" + esc(b.txt) + "</a>";
+      }).join("") + "</div>";
+      var top = $(".top"); top.insertBefore(nb, top.firstChild);
     }
     $("#pasos").innerHTML = PASOS.map(function (p, i) {
       return "<button type='button' data-paso='" + i + "'><span class='n'>" + (i + 1) + "</span>" + esc(p.txt) + "</button>";
@@ -156,9 +173,10 @@
     return "" +
       "<h2>Presentación</h2><p class='lead'>Tiempo estimado: " + esc(B.minutos) + " minutos. Sus respuestas se guardan en este navegador mientras avanza: puede cerrar la página y retomarla después.</p>" +
       "<div class='card'>" + B.intro.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
+      (B.tarjetas ? B.tarjetas.map(function (t) { return "<div class='card'><h3>" + esc(t.titulo) + "</h3>" + t.html + "</div>"; }).join("") :
       "<div class='card'><h3>" + esc(T.tabla_capas) + "</h3><p class='nota'>Peso propuesto por el consultor, sobre el total de " + esc(B.id) + ".</p><div class='tw'><table><thead><tr><th>" + esc(T.capa) + "</th><th>" + esc(T.grupo) + "</th><th>Qué mide</th><th class='num'>Peso propuesto</th></tr></thead><tbody>" + filas + "</tbody></table></div>" +
       (B.mapa ? "<details><summary>" + esc(T.mapa_resumen) + "</summary><img src='" + esc(B.mapa) + "' alt='" + esc(T.mapa_alt) + "' loading='lazy'></details>" : "") +
-      "</div>" +
+      "</div>") +
       "<div class='card suave'><h3>Cómo se responde</h3><p>La mayoría de las preguntas comparan dos elementos. Mueva el deslizador hacia el que considere más importante; cuanto más lejos del centro, más importante. En el centro, los dos pesan igual. Es la escala de Saaty (1980):</p>" +
       "<div class='escala'><div><b>1</b>Igual de importantes</div><div><b>3</b>Moderadamente más importante</div><div><b>5</b>Fuertemente más importante</div><div><b>7</b>Muy fuertemente más importante</div><div><b>9</b>Extremadamente más importante</div></div>" +
       "<p style='margin-top:12px'>Los pesos resultantes y la <b>razón de consistencia</b> (RC) se calculan a medida que responde. Una RC de hasta 0,10 indica juicios coherentes entre sí; si la supera, la página le señala el par que más se aparta y le sugiere un valor. Puede aceptar la sugerencia o mantener su juicio.</p></div>" +
@@ -170,8 +188,7 @@
       "<label class='campo'>Especialidad <span class='opc'>(opcional)</span><input type='text' data-r='especialidad' value='" + esc(r.especialidad) + "' placeholder='p. ej., manglares, riesgo costero, SIG…'></label>" +
       "<label class='campo'>Años de experiencia en el archipiélago <span class='opc'>(opcional)</span><input type='number' min='0' max='70' data-r='anios' value='" + esc(r.anios) + "'></label>" +
       "<label class='campo'>Correo electrónico <span class='opc'>(opcional, para enviarle los resultados)</span><input type='email' data-r='email' value='" + esc(r.email) + "' autocomplete='email'></label>" +
-      "</div><label class='check'><input type='checkbox' id='consent'" + (E.consentimiento ? " checked" : "") + "><span>Autorizo el tratamiento de mis datos personales con el único fin de esta consultoría, conforme a la Ley 1581 de 2012 de Colombia. Mis respuestas individuales no se publicarán con mi nombre.</span></label></div>" +
-      navHtml(0);
+      "</div><label class='check'><input type='checkbox' id='consent'" + (E.consentimiento ? " checked" : "") + "><span>Autorizo el tratamiento de mis datos personales con el único fin de esta consultoría, conforme a la Ley 1581 de 2012 de Colombia. Mis respuestas individuales no se publicarán con mi nombre.</span></label></div>";
   }
 
   function htmlNivel(n) {
@@ -190,7 +207,7 @@
     }).join("");
     return "<div class='card' id='nivel-" + n.id + "' data-nivel='" + n.id + "'><h3>" + esc(n.titulo) + "</h3><p class='pregunta'>" + esc(n.pregunta) + "</p>" + items +
       "<div class='pares" + (st.sin_opinion ? " desactivado" : "") + "'>" + filas + "</div>" +
-      "<div class='res'><div><div class='barras'></div><div class='leyenda'><span><i></i>Su peso</span><span><i class='r'></i>Propuesta del consultor</span></div></div>" +
+      "<div class='res'><div><div class='barras'></div>" + LEYENDA + "</div>" +
       (n.items.length > 2 ? "<div class='cr'></div>" : "<div></div>") + "</div>" +
       "<div class='extra'><label class='campo'>Su confianza en estos juicios<select data-conf='" + n.id + "'>" + conf + "</select></label>" +
       "<label class='campo'>Comentario <span class='opc'>(opcional: razones, matices, fuentes)</span><textarea data-com='" + n.id + "'>" + esc(st.comentario) + "</textarea></label></div>" +
@@ -220,7 +237,7 @@
     var h = htmlSeccion("intra", "Dentro de las capas",
       "Algunas capas combinan varios componentes, y otras asignan una puntuación de 0 a 1 a cada clase o categoría. Las preguntas marcadas como opcionales son técnicas: si no son de su especialidad, marque «prefiero no opinar».");
     B.puntuaciones.forEach(function (p) { h += htmlPuntuacion(p); });
-    return h + navHtml(3);
+    return h;
   }
 
   function htmlDecisiones() {
@@ -234,21 +251,21 @@
           return "<label><input type='radio' name='dec-" + d.id + "' value='" + o.id + "' data-dec='" + d.id + "'" + (E.decisiones[d.id] === o.id ? " checked" : "") + "><span>" + esc(o.txt) + (o.propuesta ? "<span class='prop'>propuesta</span>" : "") + "</span></label>";
         }).join("") + "</div></div>";
     });
-    h += "<div class='card'><h3>Parámetros espaciales <span class='tag'>opcional</span></h3><p class='nota'>Solo si tiene conocimiento local para proponer otro valor. Si no, deje marcado «sin opinión».</p>" +
+    if (B.parametros.length) h += "<div class='card'><h3>Parámetros espaciales <span class='tag'>opcional</span></h3><p class='nota'>Solo si tiene conocimiento local para proponer otro valor. Si no, deje marcado «sin opinión».</p>" +
       B.parametros.map(function (p) {
         var st = E.parametros[p.id];
         return "<div class='param'><div><b>" + esc(p.nombre) + "</b><div class='nota'>" + esc(p.desc) + " Propuesta: " + p.v + " " + esc(p.unidad) + ".</div>" +
           "<label class='check' style='margin-top:4px'><input type='checkbox' data-parsin='" + p.id + "'" + (st.sin_opinion ? " checked" : "") + "><span>Sin opinión</span></label></div>" +
           "<div class='unidad'><input type='number' min='" + p.min + "' max='" + p.max + "' step='" + p.paso + "' value='" + st.v + "' data-par-v='" + p.id + "'" + (st.sin_opinion ? " disabled" : "") + " aria-label='" + esc(p.nombre) + "'>" + esc(p.unidad) + "</div></div>";
-      }).join("") + "</div>" +
-      "<div class='card'><label class='campo'>¿Falta algún criterio o capa importante para " + esc(B.id) + "? ¿Conoce datos mejores que los usados? <span class='opc'>(opcional)</span><textarea data-gen='criterio_faltante'>" + esc(E.criterio_faltante) + "</textarea></label>" +
+      }).join("") + "</div>";
+    h += "<div class='card'><label class='campo'>" + esc(T.pregunta_faltante) + " <span class='opc'>(opcional)</span><textarea data-gen='criterio_faltante'>" + esc(E.criterio_faltante) + "</textarea></label>" +
       "<label class='campo' style='margin-top:14px'>Comentario general <span class='opc'>(opcional)</span><textarea data-gen='comentario_general'>" + esc(E.comentario_general) + "</textarea></label></div>";
-    return h + navHtml(4);
+    return h;
   }
 
   function htmlEnvio() {
     return "<h2>Resumen y envío</h2><p class='lead'>Revise sus pesos. Puede volver a cualquier sección antes de enviar. Si cambia de opinión después de enviar, puede corregir y volver a enviar: se conservará su última respuesta.</p>" +
-      "<div id='resumen'></div>" + navHtml(5);
+      "<div id='resumen'></div>";
   }
 
   function navHtml(i) {
@@ -258,13 +275,15 @@
 
   function renderTodo() {
     var app = $("#app");
-    app.innerHTML =
-      "<section class='paso' data-paso='0'>" + htmlInicio() + "</section>" +
-      "<section class='paso' data-paso='1'>" + htmlSeccion("entre", T.titulo_entre, T.lead_entre) + navHtml(1) + "</section>" +
-      "<section class='paso' data-paso='2'>" + htmlSeccion("dentro", T.titulo_dentro, T.lead_dentro) + navHtml(2) + "</section>" +
-      "<section class='paso' data-paso='3'>" + htmlIntra() + "</section>" +
-      "<section class='paso' data-paso='4'>" + htmlDecisiones() + "</section>" +
-      "<section class='paso' data-paso='5'>" + htmlEnvio() + "</section>";
+    var cons = {
+      inicio: htmlInicio,
+      entre: function () { return htmlSeccion("entre", T.titulo_entre, T.lead_entre); },
+      dentro: function () { return htmlSeccion("dentro", T.titulo_dentro, T.lead_dentro); },
+      intra: htmlIntra, decisiones: htmlDecisiones, envio: htmlEnvio
+    };
+    app.innerHTML = PASOS.map(function (p, i) {
+      return "<section class='paso' data-paso='" + i + "'>" + cons[p.id]() + navHtml(i) + "</section>";
+    }).join("");
     B.niveles.forEach(function (n) { actualizarNivel(n.id); });
     enlazar();
     ir(E.paso || 0, true);
@@ -297,7 +316,7 @@
     });
     $(".barras", card).innerHTML = n.items.map(function (x) {
       return "<div class='barra'><span>" + esc(x.nombre) + "</span><div class='pista'><div class='valor' style='width:" + (100 * r.pesos[x.id]).toFixed(1) + "%'></div>" +
-        "<div class='ref' style='left:" + (100 * ref.pesos[x.id]).toFixed(1) + "%' title='Propuesta: " + pct(ref.pesos[x.id]) + "'></div></div><span class='pct'>" + pct(r.pesos[x.id]) + "</span></div>";
+        (SINPROP ? "" : "<div class='ref' style='left:" + (100 * ref.pesos[x.id]).toFixed(1) + "%' title='Propuesta: " + pct(ref.pesos[x.id]) + "'></div>") + "</div><span class='pct'>" + pct(r.pesos[x.id]) + "</span></div>";
     }).join("");
     var crEl = $(".cr", card);
     if (crEl) {
@@ -319,14 +338,14 @@
     var filas = B.criterios.map(function (c) {
       var nb = nivel("bloques").items.filter(function (x) { return x.id === c.bloque; })[0];
       return "<div class='barra'><span>" + esc(c.nombre) + " <small style='color:var(--muted)'>· " + esc(nb.nombre) + "</small></span><div class='pista'><div class='valor' style='width:" + (100 * g[c.id] / esc_).toFixed(1) + "%'></div>" +
-        "<div class='ref' style='left:" + (100 * gr[c.id] / esc_).toFixed(1) + "%'></div></div><span class='pct'>" + pct(g[c.id]) + "</span></div>";
+        (SINPROP ? "" : "<div class='ref' style='left:" + (100 * gr[c.id] / esc_).toFixed(1) + "%'></div>") + "</div><span class='pct'>" + pct(g[c.id]) + "</span></div>";
     }).join("");
     var envio = E.enviado ? "<div class='aviso ok'>Respuestas enviadas el " + new Date(E.enviado).toLocaleString("es-CO") + ". Gracias. Si modifica algo, puede volver a enviarlas.</div>" : "";
     $("#resumen").innerHTML = envio +
       (faltan.length ? "<div class='aviso err'>Antes de enviar falta: " + faltan.map(esc).join("; ") + ".</div>" : "") +
       (mal ? "<div class='aviso warn'>Algún grupo de comparaciones tiene una razón de consistencia superior a 0,10. Puede enviar igualmente, pero le recomendamos revisar el par señalado en esa sección.</div>" : "") +
-      "<div class='card'><h3>Sus pesos finales de " + esc(B.id) + "</h3><p class='nota'>Peso de cada " + esc(T.capa.toLowerCase()) + " sobre el total de " + esc(B.id) + " (suman 100 %). La marca vertical indica la propuesta del consultor.</p><div class='barras'>" + filas + "</div>" +
-      "<div class='leyenda'><span><i></i>Su peso</span><span><i class='r'></i>Propuesta del consultor</span></div></div>" +
+      "<div class='card'><h3>Sus pesos finales de " + esc(T.nombre_corto) + "</h3><p class='nota'>" + esc(T.nota_resumen) + (SINPROP ? "" : " La marca vertical indica la propuesta del consultor.") + "</p><div class='barras'>" + filas + "</div>" +
+      LEYENDA + "</div>" +
       "<div class='card'><h3>Consistencia</h3><table><tbody>" + crs + "</tbody></table></div>" +
       "<div class='card'><h3>Enviar</h3><p>" + (C.ENDPOINT ? "Al pulsar «Enviar respuestas», sus respuestas se guardan en la hoja de cálculo de la consultoría." :
         "Al pulsar «Enviar respuestas» se descargará un archivo con sus respuestas. Envíelo por correo" + (C.CORREO ? " a <a href='mailto:" + esc(C.CORREO) + "'>" + esc(C.CORREO) + "</a>" : " al consultor") + ".") + "</p>" +
