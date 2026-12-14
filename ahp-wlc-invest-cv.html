@@ -1,5 +1,6 @@
 <!doctype html>
 <title>AHP-WLC &amp; InVEST CV — Datos y Escenarios</title>
+<meta name="claude:search" content="Tablero de trabajo con pestañas sobre un análisis costo-beneficio de restauración de manglares: criterios y pesos de un análisis multicriterio, capas de entrada y corridas del modelo InVEST de vulnerabilidad costera, escenarios, datos críticos, cartografía del manglar y una lista de comprobación. Tarjetas, tablas y gráficos de líneas en tema claro y oscuro; se parece a un panel técnico de seguimiento de datos.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -93,6 +94,13 @@ body{
 .carto-svg .m-hol{fill:none;stroke:var(--accent);stroke-width:2}
 .carto-svg .iota{stroke:var(--err);stroke-width:1.5;stroke-dasharray:5 4}
 .carto-svg .iota-t{fill:var(--err);font:700 11px var(--font-body)}
+.carto-svg .gl{stroke:var(--border);stroke-width:1}
+.carto-svg .ln-a{fill:none;stroke:var(--accent);stroke-width:2.5}
+.carto-svg .ln-p{fill:none;stroke:var(--ahp);stroke-width:2.5}
+.carto-svg .pt-a{fill:var(--accent);stroke:var(--bg-card);stroke-width:2}
+.carto-svg .pt-p{fill:var(--ahp);stroke:var(--bg-card);stroke-width:2}
+.carto-svg .dm-a{fill:var(--bg-card);stroke:var(--accent);stroke-width:2}
+.carto-svg .dm-p{fill:var(--bg-card);stroke:var(--ahp);stroke-width:2}
 .carto-svg .gap{fill:var(--err-soft);stroke:var(--err);stroke-dasharray:5 4}
 .carto-svg .gap-t{fill:var(--err);font:700 10.5px var(--font-body)}
 .carto-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--fg-muted);margin:6px 0 2px}
@@ -731,9 +739,9 @@ body::before{
       <div class="kpi-sub">4 cortes × 2 escenarios</div>
     </div>
     <div class="kpi-card" style="border-left:3px solid var(--warn)">
-      <div class="kpi-value" style="color:var(--warn)">3</div>
-      <div class="kpi-label">Capas críticas sin confirmar</div>
-      <div class="kpi-sub">Batimetría · MDT · MangRes</div>
+      <div class="kpi-value" style="color:var(--warn)">2</div>
+      <div class="kpi-label">Capas aún sin conseguir</div>
+      <div class="kpi-sub">MDT 2 m / LiDAR · ERA5 oleaje y viento</div>
     </div>
     <div class="kpi-card" style="border-left:3px solid var(--ok)">
       <div class="kpi-value" style="color:var(--ok)">5+</div>
@@ -771,7 +779,7 @@ body::before{
         <td>MDT costero ≤5 m (IGAC)</td>
         <td>Curvas de nivel Geoportal SAI (400) · FABDEM 30m provisional</td>
         <td><span class="tag tag-ahp">D1</span></td>
-        <td><span class="tag" style="background:var(--warn-soft);color:var(--warn);font-size:10px;padding:2px 6px">⚠ curvas SAI ≠ MDT · pedir IGAC</span></td>
+        <td><span class="tag" style="background:var(--warn-soft);color:var(--warn);font-size:10px;padding:2px 6px">⚠ MDE 5 m generado de las curvas · MDT 2 m / LiDAR por pedir</span></td>
       </tr>
       <tr>
         <td class="mono">3</td>
@@ -816,7 +824,7 @@ body::before{
         <td>Batimetría Geoportal SAI (88 entidades) · DIMAR-CIOH</td>
         <td>SDB Sentinel-2 + ICESat-2 (elaboración propia)</td>
         <td>—</td>
-        <td><span class="tag" style="background:var(--err-soft);color:var(--err);font-size:10px;padding:2px 6px">🔴 batimetría SAI · verificar resolución y geometría</span></td>
+        <td><span class="tag" style="background:var(--ok-soft);color:var(--ok);font-size:10px;padding:2px 6px">✅ recibida del CIOH (09-12) · por inventariar y fijar datums</span></td>
       </tr>
       <tr>
         <td class="mono">8</td>
@@ -832,9 +840,9 @@ body::before{
 
   <div style="margin-top:14px;padding:12px 14px;background:var(--bg-subtle);border-radius:var(--radius-sm);font-size:12px;color:var(--fg-muted);display:flex;flex-direction:column;gap:8px">
     <div><strong>✅ Capas 1, 3 ya disponibles</strong> — Geomorfología (CLIMARES20, 124 polígonos) y Natural Habitats (manglar SIGMA + pastos/arrecifes/comunidades Geoportal SAI) están descargadas y en formato vectorial válido. Hay que rasterizarlas a la resolución del CV antes de correr el modelo.</div>
-    <div><strong>⚠ Cap 2 (Relief):</strong> las curvas de nivel del Geoportal SAI (400 entidades) no sustituyen un MDT raster — hay que interpolarlas o esperar el MDT IGAC. FABDEM 30m como provisional para el CV; insuficiente para XBeach.</div>
-    <div><strong>⚠ Cap 7 (Coastal Slope):</strong> la batimetría del Geoportal SAI (88 entidades) existe pero hay que verificar si son puntos de sondeo, isolíneas o polígonos, y si la resolución cubre el nearshore ≤30m que necesita el CV.</div>
-    <div><strong>🔴 MangRes (parcelas):</strong> sigue siendo el dato más crítico — lo descargado no lo sustituye. Sin datos de dosel local, la altura de manglar para atenuación de oleaje usa Simard et al. 2019 (ORNL DAAC) como proxy.</div>
+    <div><strong>⚠ Cap 2 (Relief):</strong> el MDE de 5 m ya está generado a partir de las curvas de nivel del Geoportal SAI (400 entidades). Falta un MDT de 2 m (2020) o el LiDAR de 5 m del CIOH, que hay que pedir a CORALINA y a la Gobernación vía FORLIANCE; conviene comprobar si el envío del CIOH del 09-12 lo incluye. FABDEM 30 m queda como contraste; insuficiente para XBeach.</div>
+    <div><strong>✅ Batimetría (cap 7 y oleaje local):</strong> el 09-12 el CIOH (DIMAR) entregó la línea de costa y la batimetría de San Andrés y Providencia. Falta inventariarla, fijar los datums (nivel medio local) y leer la licencia, así que los datos no se publican en esta web. La del Geoportal SAI (88 entidades) y la derivada de satélite quedan como contraste y respaldo.</div>
+    <div><strong>✅ Parcelas de INVEMAR (BDD_SAI, 17-11):</strong> 2.993 árboles en 8 estaciones de San Andrés, con especie, DAP y altura (SIGMA 2023, DAMCRA 924 2023/2026 y De Raíces a Mareas 2025). Dan la estructura del dosel por sector para la atenuación del oleaje; la altura de las raíces sale de Ohira et al. (2013) y es un supuesto. Siguen pendientes los códigos de estado ME/PA/NE y las parcelas de MangRes; Simard et al. 2019 (ORNL DAAC) queda solo como contraste.</div>
     <div><strong>✅ Cap 6 (Sea Level Change):</strong> valores AR6 SSP2-4.5 calculados con interpolación bilineal en coords SAI (12.58°N / 81.70°W) + VLM GNSS estación SAN0 (hundimiento −1.9 ± 0.7 mm/año). Central: +7.8 / +16.7 / +25.7 cm (t=10/20/30). Las cifras del TdR (+10/+22/+38 cm) se conservan como prueba de estrés — equivalen al p83–cola alta de SSP2-4.5. Pendiente decidir si el E1 usa el central o mantiene TdR como valor único.</div>
     <div><strong>✅ Manglar de San Andrés reconciliado (09-11):</strong> no eran fuentes en conflicto sino una serie: CORALINA 168 ha (1996) → 149 ha (2009) → INVEMAR–CORALINA 140,0 ha (2013–16, Geoportal) → SIGMA ≈ 132 ha (2021, SeaFlower: 126,4 manglar + 8,5 deteriorado en CTM12, −2,1 %). Pérdida ≈ 0,8–1 %/año, coherente con la tasa provisional. Las 126 ha eran solo la clase «Manglar»; las ≈210 ha son área de sectores, no manglar de SAI. Calcular áreas en UTM 17N: EPSG:9377 infla +2,1 % y UTM 19N +4,8 % en la isla. La capa cambio_coberturamanglar (ráster ~10 m, sin fechas) da ganancia neta en SAI: solo para localizar la pérdida.</div>
   </div>
@@ -862,8 +870,8 @@ body::before{
       <div class="card-sub">Puntos equidistantes sobre la línea de costa. El CV calcula el IEC para cada punto.</div>
       <ul class="crit-list" style="gap:6px">
         <li class="crit-item"><div class="crit-dot" style="background:var(--cv)"></div><div>Espaciado: 250–500 m según resolución MDT<div class="crit-src">≈60–120 puntos en los 30 km de costa SAI</div></div></li>
-        <li class="crit-item"><div class="crit-dot" style="background:var(--cv)"></div><div>Fuente línea de costa: CartografiaBaseSAI id 3 (1:800) ✓<div class="crit-src">Gobernación SAI · verificado 19-10-2026</div></div></li>
-        <li class="crit-item"><div class="crit-dot" style="background:var(--cv)"></div><div>Depth contour (batimetría): 30 m isobata<div class="crit-src">⚠ pendiente DIMAR-CIOH / Gobernación id 4</div></div></li>
+        <li class="crit-item"><div class="crit-dot" style="background:var(--cv)"></div><div>Fuente línea de costa: CartografiaBaseSAI id 3 (1:800) ✓<div class="crit-src">Gobernación SAI · verificado 19-10-2026 · línea de costa del CIOH recibida el 09-12 para contrastar</div></div></li>
+        <li class="crit-item"><div class="crit-dot" style="background:var(--cv)"></div><div>Depth contour (batimetría): 30 m isobata<div class="crit-src">✅ batimetría del CIOH recibida (09-12) · derivar la isóbata de −30 m</div></div></li>
         <li class="crit-item"><div class="crit-dot" style="background:var(--cv)"></div><div>Output: raster IEC + CSV por punto + informe HTML<div class="crit-src">1 raster por corrida → 8 rasters totales</div></div></li>
       </ul>
     </div>
@@ -1068,10 +1076,10 @@ body::before{
               <td style="font-size:11px">INVEMAR SIGMA Caribe insular · ráster ~10 m sin fechas; en SAI da ganancia neta (+8,4 ha), en contra de la serie 1:5.000 → no usar para la tasa; sí para localizar la pérdida y para el impacto de Iota en Providencia (−76 %). Pedir fechas y método a INVEMAR.</td>
             </tr>
             <tr>
-              <td class="mono" style="font-size:11px">Serie histórica multitemporal<br><span style="color:var(--fg-faint)">SHP/raster 1985–2022</span></td>
+              <td class="mono" style="font-size:11px">Serie histórica multitemporal<br><span style="color:var(--fg-faint)">GMW v4.1 · 1996–2025</span></td>
               <td style="font-size:12px">Serie larga para calcular variabilidad interanual de la pérdida (no solo promedio). Permite detectar aceleraciones recientes.</td>
-              <td><span class="s-err">🔴 pendiente — pedir dic 26</span></td>
-              <td style="font-size:11px">INVEMAR SIGMA o CLIMARES20 · Si no disponible: calcular con Landsat en GEE (Hansen GFC como referencia)</td>
+              <td><span class="s-warn">⚠ parcial — GMW descargado 12-12</span></td>
+              <td style="font-size:11px">Global Mangrove Watch v4.1 (30 m) y 10 m 2020 descargados: San Andrés plana en 139–148 ha; Providencia cae un 86 % con Iota y recupera el 35 % en 2025 (pestaña «Cartografía manglar»). Falta la serie de INVEMAR o CLIMARES20 con más cortes</td>
             </tr>
             <tr>
               <td class="mono" style="font-size:11px">Tasa global TdR (Biomaps)<br><span style="color:var(--fg-faint)">−74,2 % desde 1985 · 149,6 ha en 2022</span></td>
@@ -1097,8 +1105,8 @@ body::before{
             <tr>
               <td class="mono" style="font-size:11px">MangRes parcelas SAI<br><span style="color:var(--fg-faint)">datos de campo</span></td>
               <td style="font-size:12px">Estado actual del dosel (altura, DAP, densidad) por sector. Permite ajustar la curva logística a condiciones locales.</td>
-              <td><span class="s-err">🔴 CRÍTICO — esperando INVEMAR</span></td>
-              <td style="font-size:11px">INVEMAR/CORALINA · Sin esto usar Simard et al. 2019 (ORNL DAAC) como proxy de altura de dosel</td>
+              <td><span class="s-warn">⚠ parcial — BDD INVEMAR 17-11</span></td>
+              <td style="font-size:11px">INVEMAR (BDD_SAI: 2.993 árboles, 8 estaciones de SAI) · parcelas de MangRes pendientes; Simard et al. 2019 solo como contraste</td>
             </tr>
             <tr>
               <td class="mono" style="font-size:11px">Extensión a restaurar por ACI<br><span style="color:var(--fg-faint)">ha por sector</span></td>
@@ -1368,14 +1376,14 @@ body::before{
         <div class="tl-title">🔴 Bloque de arranque — sin estos no hay AHP ni CV</div>
         <ul class="tl-list">
           <li><span class="tl-inv">INVEMAR:</span> Cobertura manglar SIGMA 1:5.000 (1.04)</li>
-          <li><span class="tl-inv">INVEMAR:</span> Parcelas MangRes — estado, especie, estructura (1.05) <span class="tl-crit">MÁS CRÍTICO</span></li>
-          <li><span class="tl-inv">INVEMAR:</span> Modelo priorización + pesos (1.09) — confirmar cobertura SAI</li>
+          <li><span class="tl-inv">INVEMAR:</span> Parcelas de estructura (1.05) — ✅ BDD recibida el 17-11 (8 estaciones de SAI) · <span class="tl-crit">MangRes pendiente</span></li>
+          <li><span class="tl-inv">INVEMAR:</span> Modelo de priorización (1.09) — ✅ descargado · faltan resultado final y pesos</li>
           <li>NASA AR6 Sea Level Tool — SLR projections (1.10) ✓ disponible</li>
           <li>Gobernación UrbanoSAI — huellas predios (1.18) ✓ sin avalúos</li>
-          <li><span class="tl-crit">⚠ Gobernación InfraestructuraSAI (1.19) — capas vacías al 19-10</span></li>
-          <li><span class="tl-crit">⚠ Batimetría nearshore DIMAR-CIOH (4.01) — solicitud formal urgente</span></li>
+          <li>✅ Infraestructura (1.19) — capas de la Gobernación vacías; sustituidas por OpenStreetMap en D1 (28-11)</li>
+          <li>✅ Batimetría y línea de costa DIMAR-CIOH (4.01) — recibidas el 09-12 · inventariar y fijar datums</li>
           <li>Cartas náuticas CIOH 201 San Andrés (4.02) — para CV Coastal Slope</li>
-          <li><span class="tl-crit">⚠ MDT costero IGAC 2025 (4.04) — DEM 30m insuficiente XBeach</span></li>
+          <li><span class="tl-crit">⚠ MDT costero (4.04) — MDE 5 m de curvas generado; falta MDT 2 m / LiDAR para XBeach</span></li>
           <li>Simard et al. 2019 ORNL DAAC — biomasa carbono (5.04) si no llega MangRes</li>
           <li>Sanderman et al. 2018 — carbono suelo (5.05) como contraste</li>
         </ul>
@@ -1388,11 +1396,11 @@ body::before{
       <div class="tl-body">
         <div class="tl-title">🟡 Completar F1 y preparar F2 para el taller</div>
         <ul class="tl-list">
-          <li><span class="tl-inv">INVEMAR CLIMARES20:</span> LULC 2–3 cortes temporales (1.07) — IDs 1-4</li>
-          <li><span class="tl-inv">INVEMAR / CORALINA:</span> Arrecifes, pastos marinos (1.08) — capa natural habitats CV</li>
-          <li><span class="tl-inv">INVEMAR CLIMARES20:</span> Amenaza inundación + geomorfología (1.13) — capa relief + geomorph CV</li>
+          <li><span class="tl-inv">INVEMAR CLIMARES20:</span> LULC 2–3 cortes temporales (1.07) — ✅ descargado el de 2008 (un solo corte) · pedir 2019–22</li>
+          <li><span class="tl-inv">INVEMAR / CORALINA:</span> Arrecifes, pastos marinos (1.08) — ✅ descargados · capa natural habitats CV</li>
+          <li><span class="tl-inv">INVEMAR CLIMARES20:</span> Amenaza inundación + geomorfología (1.13) — ✅ descargada · amenaza en D1, geomorfología en CV</li>
           <li><span class="tl-inv">INVEMAR CLIMARES20:</span> Proyecciones temp/precipitación (1.11)</li>
-          <li>DANE CNPV 2018 — población por manzana (1.16)</li>
+          <li>✅ DANE CNPV 2018 — población por manzana (1.16) · hecha en D1</li>
           <li>✅ UNOSAT SAI/Providencia — daños Iota 2020 (1.20) · descargado 09-11 · puntos</li>
           <li><span class="tl-inv">INVEMAR:</span> daño a manglar post-Iota (parcelas 2021 SAI + Cangrejo Negro PRO) y cotas de inundación observadas — mejora de 1.20</li>
           <li>COAST-RP — niveles extremos Tr 10/25/50/100 (4.07) ✓ 4TU disponible</li>
@@ -1478,39 +1486,104 @@ body::before{
 <div id="page-carto" class="page">
   <p class="section-label">Línea base F1 · insumo de F2</p>
   <h1 class="page-title">Cartografía del manglar: qué tenemos y qué falta</h1>
-  <p class="page-subtitle">Todas las fuentes de cobertura de manglar del Archipiélago reunidas hasta el 10-11-2026: origen, fecha de imagen, sensor, escala, clases, área por isla y uso en el ACB. Áreas de INVEMAR recalculadas en UTM 17N.</p>
+  <p class="page-subtitle">Todas las fuentes de cobertura de manglar del Archipiélago reunidas hasta el 14-12-2026, con las descargas del 12-12: origen, fecha de imagen, sensor, escala, clases, área por isla y uso en el ACB. Áreas de INVEMAR recalculadas en UTM 17N.</p>
 
   <div class="kpi-row">
     <div class="kpi-card" style="border-left:3px solid var(--ok)"><div class="kpi-value" style="color:var(--ok)">≈ 132 ha</div><div class="kpi-label">San Andrés · línea base 2021</div><div class="kpi-sub">SIGMA SeaFlower Plus, 1:5.000</div></div>
     <div class="kpi-card" style="border-left:3px solid var(--err)"><div class="kpi-value" style="color:var(--err)">≈ 14 ha</div><div class="kpi-label">Providencia · solo manglar vivo 2021</div><div class="kpi-sub">SIGMA BPIN; sin dañado ni muerto</div></div>
     <div class="kpi-card" style="border-left:3px solid var(--accent)"><div class="kpi-value" style="color:var(--accent)">6 fechas</div><div class="kpi-label">Serie de San Andrés</div><div class="kpi-sub">1996 · c. 2007 · 2013–16 · 2020 · 2021 · 2024</div></div>
     <div class="kpi-card" style="border-left:3px solid var(--warn)"><div class="kpi-value" style="color:var(--warn)">≈ −0,8 a −1 %/año</div><div class="kpi-label">Pérdida en San Andrés</div><div class="kpi-sub">Serie 1:5.000; sensibilidad ±20 %</div></div>
+    <div class="kpi-card" style="border-left:3px solid var(--accent)"><div class="kpi-value" style="color:var(--accent)">139–148 ha</div><div class="kpi-label">GMW v4.1 · San Andrés 1996–2025</div><div class="kpi-sub">Plana (±3 %): a 30 m no ve la tendencia</div></div>
+    <div class="kpi-card" style="border-left:3px solid var(--ahp)"><div class="kpi-value" style="color:var(--ahp)">50 → 7 → 17,6 ha</div><div class="kpi-label">GMW v4.1 · Providencia y Santa Catalina</div><div class="kpi-sub">2016 · 2020 (Iota) · 2025</div></div>
   </div>
 
   <div class="card" style="margin-bottom:24px">
     <div class="card-title">🗺 Serie espacio-temporal por isla</div>
     <div class="carto-legend"><span><i style="background:#6b7b76"></i>CORALINA</span><span><i style="background:var(--ok)"></i>INVEMAR o conjunto</span><span><i style="background:var(--accent)"></i>Universidad o global</span></div>
-    <svg class="carto-svg" viewBox="0 0 1100 250" role="img" aria-label="Serie temporal de cobertura de manglar por isla, 1996-2024"><line class="axis" x1="200" y1="80" x2="1080" y2="80"/><line class="axis" x1="200" y1="175" x2="1080" y2="175"/><text class="row-lbl" x="0" y="85">San Andrés</text><text class="row-lbl" x="0" y="172">Providencia y</text><text class="row-lbl" x="0" y="188">Santa Catalina</text><line class="axis" x1="214.2" y1="222" x2="214.2" y2="228"/><text class="tick" x="214.2" y="243" text-anchor="middle">1995</text><line class="axis" x1="356.1" y1="222" x2="356.1" y2="228"/><text class="tick" x="356.1" y="243" text-anchor="middle">2000</text><line class="axis" x1="498.1" y1="222" x2="498.1" y2="228"/><text class="tick" x="498.1" y="243" text-anchor="middle">2005</text><line class="axis" x1="640.0" y1="222" x2="640.0" y2="228"/><text class="tick" x="640.0" y="243" text-anchor="middle">2010</text><line class="axis" x1="781.9" y1="222" x2="781.9" y2="228"/><text class="tick" x="781.9" y="243" text-anchor="middle">2015</text><line class="axis" x1="923.9" y1="222" x2="923.9" y2="228"/><text class="tick" x="923.9" y="243" text-anchor="middle">2020</text><line class="axis" x1="1065.8" y1="222" x2="1065.8" y2="228"/><text class="tick" x="1065.8" y="243" text-anchor="middle">2025</text><line class="iota" x1="948.6" y1="30" x2="948.6" y2="224"/><text class="iota-t" x="942.6" y="26" text-anchor="end">Iota · nov 2020</text><rect class="gap" x="600.3" y="161" width="300.9" height="28" rx="6"/><text class="gap-t" x="750.7" y="179" text-anchor="middle">sin cartografía 1:5.000 entre c. 2007 e Iota</text><circle class="m-cor" cx="242.6" cy="80" r="8"/><text class="val" x="242.6" y="64" text-anchor="middle">168 ha</text><text class="sub" x="242.6" y="50" text-anchor="middle">CORALINA</text><circle class="m-inv" cx="569.0" cy="80" r="8"/><text class="val" x="569.0" y="64" text-anchor="middle">≈ 148 ha</text><text class="sub" x="569.0" y="50" text-anchor="middle">ULTRACAM</text><rect class="m-inv" x="725.2" y="73" width="85.2" height="14" rx="4"/><text class="val" x="767.7" y="64" text-anchor="middle">140 ha</text><text class="sub" x="767.7" y="50" text-anchor="middle">WorldView-2</text><circle class="m-glo" cx="932.4" cy="80" r="8"/><text class="val" x="919.4" y="84" text-anchor="end">140</text><circle class="m-inv" cx="959.4" cy="80" r="8"/><text class="val" x="959.4" y="64" text-anchor="middle">≈ 132 ha</text><text class="sub" x="959.4" y="50" text-anchor="middle">SIGMA</text><circle class="m-glo" cx="1037.4" cy="80" r="8"/><text class="val" x="1037.4" y="64" text-anchor="middle">151 ha</text><text class="sub" x="1037.4" y="50" text-anchor="middle">GMW</text><circle class="m-cor" cx="242.6" cy="175" r="8"/><text class="val" x="242.6" y="159" text-anchor="middle">54 ha</text><text class="sub" x="242.6" y="145" text-anchor="middle">CORALINA</text><circle class="m-inv" cx="569.0" cy="175" r="8"/><text class="val" x="569.0" y="159" text-anchor="middle">60 ha</text><text class="sub" x="569.0" y="145" text-anchor="middle">ULTRACAM</text><circle class="m-glo" cx="932.4" cy="175" r="8"/><text class="val" x="919.4" y="179" text-anchor="end">47</text><circle class="m-inv" cx="965.0" cy="175" r="8"/><text class="val" x="965.0" y="159" text-anchor="middle">≈ 14 ha vivo</text><text class="sub" x="965.0" y="145" text-anchor="middle">SIGMA BPIN</text></svg>
-    <p class="carto-note">Sentinel-2 (Univ. Nacional): 140 ha en SAI y 47 ha en Providencia en abril de 2020; 90 ha en SAI en 2021, cifra que sobrestima la pérdida. GMW 2024 es global y solo sirve como tendencia.</p>
+    <svg class="carto-svg" viewBox="0 0 1100 250" role="img" aria-label="Serie temporal de cobertura de manglar por isla, 1996-2025"><line class="axis" x1="200" y1="80" x2="1080" y2="80"/><line class="axis" x1="200" y1="175" x2="1080" y2="175"/><text class="row-lbl" x="0" y="85">San Andrés</text><text class="row-lbl" x="0" y="172">Providencia y</text><text class="row-lbl" x="0" y="188">Santa Catalina</text><line class="axis" x1="214.2" y1="222" x2="214.2" y2="228"/><text class="tick" x="214.2" y="243" text-anchor="middle">1995</text><line class="axis" x1="356.1" y1="222" x2="356.1" y2="228"/><text class="tick" x="356.1" y="243" text-anchor="middle">2000</text><line class="axis" x1="498.1" y1="222" x2="498.1" y2="228"/><text class="tick" x="498.1" y="243" text-anchor="middle">2005</text><line class="axis" x1="640.0" y1="222" x2="640.0" y2="228"/><text class="tick" x="640.0" y="243" text-anchor="middle">2010</text><line class="axis" x1="781.9" y1="222" x2="781.9" y2="228"/><text class="tick" x="781.9" y="243" text-anchor="middle">2015</text><line class="axis" x1="923.9" y1="222" x2="923.9" y2="228"/><text class="tick" x="923.9" y="243" text-anchor="middle">2020</text><line class="axis" x1="1065.8" y1="222" x2="1065.8" y2="228"/><text class="tick" x="1065.8" y="243" text-anchor="middle">2025</text><line class="iota" x1="948.6" y1="30" x2="948.6" y2="224"/><text class="iota-t" x="942.6" y="26" text-anchor="end">Iota · nov 2020</text><rect class="gap" x="600.3" y="161" width="300.9" height="28" rx="6"/><text class="gap-t" x="750.7" y="179" text-anchor="middle">sin cartografía 1:5.000 entre c. 2007 e Iota</text><circle class="m-cor" cx="242.6" cy="80" r="8"/><text class="val" x="242.6" y="64" text-anchor="middle">168 ha</text><text class="sub" x="242.6" y="50" text-anchor="middle">CORALINA</text><circle class="m-inv" cx="569.0" cy="80" r="8"/><text class="val" x="569.0" y="64" text-anchor="middle">≈ 148 ha</text><text class="sub" x="569.0" y="50" text-anchor="middle">ULTRACAM</text><rect class="m-inv" x="725.2" y="73" width="85.2" height="14" rx="4"/><text class="val" x="767.7" y="64" text-anchor="middle">140 ha</text><text class="sub" x="767.7" y="50" text-anchor="middle">WorldView-2</text><circle class="m-glo" cx="932.4" cy="80" r="8"/><text class="val" x="919.4" y="84" text-anchor="end">140</text><circle class="m-inv" cx="959.4" cy="80" r="8"/><text class="val" x="959.4" y="64" text-anchor="middle">≈ 132 ha</text><text class="sub" x="959.4" y="50" text-anchor="middle">SIGMA</text><circle class="m-glo" cx="1065.8" cy="80" r="8"/><text class="val" x="1065.8" y="64" text-anchor="middle">146 ha</text><text class="sub" x="1065.8" y="50" text-anchor="middle">GMW 2025</text><circle class="m-cor" cx="242.6" cy="175" r="8"/><text class="val" x="242.6" y="159" text-anchor="middle">54 ha</text><text class="sub" x="242.6" y="145" text-anchor="middle">CORALINA</text><circle class="m-inv" cx="569.0" cy="175" r="8"/><text class="val" x="569.0" y="159" text-anchor="middle">60 ha</text><text class="sub" x="569.0" y="145" text-anchor="middle">ULTRACAM</text><circle class="m-glo" cx="932.4" cy="175" r="8"/><text class="val" x="919.4" y="179" text-anchor="end">47</text><circle class="m-inv" cx="965.0" cy="175" r="8"/><text class="val" x="965.0" y="159" text-anchor="middle">≈ 14 ha vivo</text><text class="sub" x="965.0" y="145" text-anchor="middle">SIGMA BPIN</text><circle class="m-glo" cx="1065.8" cy="175" r="8"/><text class="val" x="1065.8" y="159" text-anchor="middle">≈ 18 ha</text><text class="sub" x="1065.8" y="145" text-anchor="middle">GMW 2025</text></svg>
+    <p class="carto-note">Sentinel-2 (Univ. Nacional): 140 ha en SAI y 47 ha en Providencia en abril de 2020; 90 ha en SAI en 2021, cifra que sobrestima la pérdida. La serie completa de GMW v4.1, descargada el 12-12, está en el gráfico de abajo; a 30 m solo sirve como tendencia.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🛰 Global Mangrove Watch v4.1 · serie 1996–2025 (descargada el 12-12)</div>
+    <div class="card-sub">Hectáreas por isla en recortes rectangulares; Providencia incluye Santa Catalina. Los rombos vacíos son GMW v4.0 a 10 m (2020).</div>
+    <div class="carto-legend"><span><i style="background:var(--accent)"></i>San Andrés</span><span><i style="background:var(--ahp)"></i>Providencia y Santa Catalina</span><span>◇ GMW v4.0, 10 m</span></div>
+    <svg class="carto-svg" viewBox="0 0 1100 300" role="img" aria-label="Hectáreas de manglar según Global Mangrove Watch v4.1 en San Andrés y en Providencia con Santa Catalina, 1996 a 2025">
+    <line class="gl" x1="80" y1="250.0" x2="1040" y2="250.0"/><text class="tick" x="70" y="254.0" text-anchor="end">0</text>
+    <line class="gl" x1="80" y1="195.0" x2="1040" y2="195.0"/><text class="tick" x="70" y="199.0" text-anchor="end">40</text>
+    <line class="gl" x1="80" y1="140.0" x2="1040" y2="140.0"/><text class="tick" x="70" y="144.0" text-anchor="end">80</text>
+    <line class="gl" x1="80" y1="85.0" x2="1040" y2="85.0"/><text class="tick" x="70" y="89.0" text-anchor="end">120</text>
+    <line class="gl" x1="80" y1="30.0" x2="1040" y2="30.0"/><text class="tick" x="70" y="34.0" text-anchor="end">160</text>
+    <text class="tick" x="80" y="18">ha</text>
+    <line class="axis" x1="80.0" y1="250" x2="80.0" y2="256"/><text class="tick" x="80.0" y="272" text-anchor="middle">1995</text>
+    <line class="axis" x1="234.8" y1="250" x2="234.8" y2="256"/><text class="tick" x="234.8" y="272" text-anchor="middle">2000</text>
+    <line class="axis" x1="389.7" y1="250" x2="389.7" y2="256"/><text class="tick" x="389.7" y="272" text-anchor="middle">2005</text>
+    <line class="axis" x1="544.5" y1="250" x2="544.5" y2="256"/><text class="tick" x="544.5" y="272" text-anchor="middle">2010</text>
+    <line class="axis" x1="699.4" y1="250" x2="699.4" y2="256"/><text class="tick" x="699.4" y="272" text-anchor="middle">2015</text>
+    <line class="axis" x1="854.2" y1="250" x2="854.2" y2="256"/><text class="tick" x="854.2" y="272" text-anchor="middle">2020</text>
+    <line class="axis" x1="1009.0" y1="250" x2="1009.0" y2="256"/><text class="tick" x="1009.0" y="272" text-anchor="middle">2025</text>
+    <line class="axis" x1="80" y1="250" x2="1040" y2="250"/>
+    <line class="iota" x1="881.4" y1="30" x2="881.4" y2="250"/><text class="iota-t" x="875.4" y="40" text-anchor="end">Iota · nov 2020</text>
+    <polyline class="ln-a" points="111.0,52.8 451.6,46.6 730.3,51.7 854.2,58.9 885.2,57.2 1009.0,49.1"/>
+    <polyline class="ln-p" points="111.0,189.4 451.6,182.6 730.3,181.2 854.2,240.4 885.2,241.2 1009.0,225.8"/>
+    <circle class="pt-a" cx="111.0" cy="52.8" r="5"><title>San Andrés 1996: 143,4 ha (GMW v4.1)</title></circle>
+    <circle class="pt-a" cx="451.6" cy="46.6" r="5"><title>San Andrés 2007: 147,9 ha (GMW v4.1)</title></circle>
+    <circle class="pt-a" cx="730.3" cy="51.7" r="5"><title>San Andrés 2016: 144,2 ha (GMW v4.1)</title></circle>
+    <circle class="pt-a" cx="854.2" cy="58.9" r="5"><title>San Andrés 2020: 139,0 ha (GMW v4.1)</title></circle>
+    <circle class="pt-a" cx="885.2" cy="57.2" r="5"><title>San Andrés 2021: 140,2 ha (GMW v4.1)</title></circle>
+    <circle class="pt-a" cx="1009.0" cy="49.1" r="5"><title>San Andrés 2025: 146,1 ha (GMW v4.1)</title></circle>
+    <circle class="pt-p" cx="111.0" cy="189.4" r="5"><title>Providencia y Santa Catalina 1996: 44,1 ha (GMW v4.1)</title></circle>
+    <circle class="pt-p" cx="451.6" cy="182.6" r="5"><title>Providencia y Santa Catalina 2007: 49,0 ha (GMW v4.1)</title></circle>
+    <circle class="pt-p" cx="730.3" cy="181.2" r="5"><title>Providencia y Santa Catalina 2016: 50,0 ha (GMW v4.1)</title></circle>
+    <circle class="pt-p" cx="854.2" cy="240.4" r="5"><title>Providencia y Santa Catalina 2020: 7,0 ha (GMW v4.1)</title></circle>
+    <circle class="pt-p" cx="885.2" cy="241.2" r="5"><title>Providencia y Santa Catalina 2021: 6,4 ha (GMW v4.1)</title></circle>
+    <circle class="pt-p" cx="1009.0" cy="225.8" r="5"><title>Providencia y Santa Catalina 2025: 17,6 ha (GMW v4.1)</title></circle>
+    <path class="dm-a" d="M854.2 47.8 l7 7 l-7 7 l-7 -7 z"><title>San Andrés 2020 a 10 m: 142,0 ha (GMW v4.0)</title></path>
+    <path class="dm-p" d="M854.2 184.6 l7 7 l-7 7 l-7 -7 z"><title>Providencia y Santa Catalina 2020 a 10 m: 42,5 ha (GMW v4.0)</title></path>
+    <text class="val" x="111.0" y="40.8" text-anchor="middle">143,4</text>
+    <text class="val" x="1009.0" y="37.1" text-anchor="middle">146,1</text>
+    <text class="val" x="111.0" y="177.4" text-anchor="middle">44,1</text>
+    <text class="val" x="730.3" y="169.2" text-anchor="middle">50,0</text>
+    <text class="val" x="846.2" y="262.4" text-anchor="end">7,0</text>
+    <text class="val" x="1009.0" y="213.8" text-anchor="middle">17,6</text>
+    <text class="row-lbl" x="1023.0" y="54.1">San Andrés</text>
+    <text class="row-lbl" x="1023.0" y="230.8">Providencia</text>
+    <text class="sub" x="1023.0" y="244.8">y Sta. Catalina</text>
+    </svg>
+    <div class="carto-callout" style="--dc:var(--accent);--dc-soft:var(--accent-soft);margin:12px 0 14px">
+      <b>San Andrés:</b> 139–148 ha de 1996 a 2025 (±3 %); con píxeles de 30 m no se detecta tendencia neta. SIGMA/GMW en 2020 es 0,91 con solo el manglar y 0,97 sumando el deteriorado. CORALINA, en cambio, da −22 ha entre 1996 y 2009 en los sitios comparables, que GMW no capta: es un conflicto abierto.<br>
+      <b>Providencia:</b> antes de Iota GMW da 44–50 ha, en línea con GMW 10 m (42,5 ha) y con CORALINA (82 % de sus 53,7 y 59,7 ha). Iota ya aparece en el mapa de 2020 (7,0 ha, −86 % frente a 2016) y en 2025 hay 17,6 ha, el 35 % de 2016, a ≈ 2,8 ha/año entre 2021 y 2025. En 2021 SIGMA vivo/GMW es 2,2: GMW infravalora el rebrote, así que no sirve de factor de calibración.<br>
+      <b>ESA WorldCover</b> queda descartado para medir cambios: en San Andrés pasa de 198,2 ha (2020) a 105,0 ha (2021), un salto que no es creíble y que se debe, con toda probabilidad, al cambio de versión del algoritmo.
+    </div>
+    <div class="carto-scroll"><table class="cv-table" style="min-width:420px"><thead><tr><th>Año</th><th>San Andrés (ha)</th><th>Providencia y Sta. Catalina (ha)</th></tr></thead><tbody><tr><td class='num'>1996</td><td class='num'>143,4</td><td class='num'>44,1</td></tr><tr><td class='num'>2007</td><td class='num'>147,9</td><td class='num'>49,0</td></tr><tr><td class='num'>2016</td><td class='num'>144,2</td><td class='num'>50,0</td></tr><tr><td class='num'>2020</td><td class='num'>139,0</td><td class='num'>7,0</td></tr><tr><td class='num'>2021</td><td class='num'>140,2</td><td class='num'>6,4</td></tr><tr><td class='num'>2025</td><td class='num'>146,1</td><td class='num'>17,6</td></tr><tr><td class='num'>2020 · 10 m (v4.0)</td><td class='num'>142,0</td><td class='num'>42,5</td></tr></tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">📦 Qué hay descargado (revisión del 12-12)</div>
+    <ul class="tl-list">
+      <li><b>Ya estaba:</b> SIGMA manglares 2019–2021 (también procesado para D2), SIGMA Caribe insular (cambio, inundación y carbono), zonificación 2009, CLIMARES20 LULC 2008, capa 11 del Geoportal (manglar 2016), modelo de priorización de restauración y sectores SIGMA.</li>
+      <li><b>Descargado el 12-12:</b> GMW v4.1 (1996–2025), GMW 10 m de 2020, ESA WorldCover 2020 y 2021 y las fichas de metadatos de las capas anteriores. Las capas se guardan en EPSG:9377 y las hectáreas se calculan en UTM 17N.</li>
+      <li><b>Por bajar a mano:</b> el PDF de CORALINA 1996–2009, porque su servidor corta la conexión con R.</li>
+    </ul>
   </div>
 
   <h2 class="carto-h2">Inventario completo de fuentes</h2>
   <p class="carto-p">Una fila por fuente, de la más antigua a la más reciente. Área en hectáreas; «P / G / E» = pérdida, ganancia, estable.</p>
   <div class="carto-scroll"><table class="cv-table">
     <thead><tr><th>#</th><th>Capa o fuente</th><th>Institución y autoría</th><th>Fecha de imagen</th><th>Sensor y método</th><th>Escala</th><th>Clases y atributos</th><th>Área SAI (ha)</th><th>Área PRO+SC (ha)</th><th>Limitaciones</th><th>Acceso</th><th>Uso en el ACB</th></tr></thead>
-    <tbody><tr><td class='num'>1</td><td><b>Coberturas de manglar 1996</b></td><td>CORALINA (2010), García Escobar (ed.); tablas de Mitchell Chui, Machacón, García y Lasso</td><td>1996</td><td>No descrito en el documento</td><td>—</td><td>Manglar por sitio (7 sitios SAI, 7 PRO+SC)</td><td class='num' style='min-width:120px'>167,99 (suma de sitios)</td><td class='num' style='min-width:110px'>53,68</td><td>Sin capa: solo tablas (pp. 6 y 8) y mapas en PDF</td><td>Observatorio CORALINA (PDF abierto)</td><td>Tasa histórica. Parte del cambio 1996–2009 es mejora de resolución</td></tr><tr><td class='num'>2</td><td><b>Inventario y zonificación de manglar 2009</b></td><td>CORALINA–INVEMAR (2009); Atlas Seaflower 2012 (Machacón, Lasso y Ward)</td><td>c. 2007 (vuelo ULTRACAM del IGAC)</td><td>Interpretación sobre ortofoto Vexcel ULTRACAM 2007; SIG CORALINA 2009–2010</td><td>1:10.000 (zonificación)</td><td>19 unidades; preservación, recuperación, uso sostenible; estado de conservación</td><td class='num' style='min-width:120px'>149,44 (CORALINA 2010) / 147,7 (Atlas)</td><td class='num' style='min-width:110px'>59,70</td><td>Diferencias texto–tabla en el Atlas; capa del inventario no disponible</td><td>Zonificación en SIGMA/ZONIFICACION; capa del inventario a pedir</td><td>Línea base c. 2007; techo de restauración (≈ 22 ha en recuperación)</td></tr><tr><td class='num'>3</td><td><b>Coberturas de la tierra CLIMARES20</b></td><td>INVEMAR–CORALINA, Convenio 003/2013</td><td>Ortofoto ULTRACAM IGAC (2007/2008, ¿mismo vuelo que 2?)</td><td>Corine Land Cover adaptado, interpretación visual</td><td>1:5.000</td><td>884 polígonos en SAI; leyenda Corine</td><td class='num' style='min-width:120px'>Por calcular</td><td class='num' style='min-width:110px'>Por calcular</td><td>Una sola fecha; manglar sin tabular</td><td>CLIMARES20_TM_Caso_SAI_Providencia (ids 1–4)</td><td>LULC de partida (clases no manglar C4–C6)</td></tr><tr><td class='num'>4</td><td><b>Sectores de manglar Ar1–Ar30</b></td><td>Portafolio de restauración INVEMAR–MADS (Gómez-Cubillos et al., 2015)</td><td>Cartografía c. 2007–2009</td><td>Unidades de manejo; priorización con estado, potencial de restauración y servicios</td><td>Nacional</td><td>30 sectores; 9 evaluados y priorizados (Alta/Media/Baja)</td><td class='num' style='min-width:120px'>209,72 = archipiélago (no SAI)</td><td class='num' style='min-width:110px'>—</td><td>area_ha_ no cuadra con el área calculada; 21 de 30 sectores sin evaluar; anterior a Iota</td><td>SIGMA (zonificación); informe técnico 2014 a pedir</td><td>Unidades para proyectar la tasa; antecedente de priorización</td></tr><tr><td class='num'>5</td><td><b>Manglar 2016 (Geoportal SAI, AmbientalSAI/11)</b></td><td>INVEMAR–CORALINA; intérprete S. Rifaterra (Labsis)</td><td>2013–2016</td><td>WorldView-2, interpretación visual; verificación de especie en campo donde fue posible</td><td>1:5.000</td><td>Manglar (108), deteriorado (1), otra cobertura (13), agua (6); especie; incertidumbre (43 baja, 71 media, 14 alta); 16 subsectores</td><td class='num' style='min-width:120px'>140,0 (AREA_HAS) · manglar 140,0 + deteriorado 0,1</td><td class='num' style='min-width:110px'>— (solo SAI)</td><td>AREA_HA = 146,7 calculado en UTM 19N (×1,048); ficha con errores: Providencia en el resumen, «Málaga», CRS contradictorio</td><td>Geoportal SAI (REST)</td><td>Corte anterior de la serie; especies por polígono</td></tr><tr><td class='num'>6</td><td><b>Cambio de coberturas Eta/Iota</b></td><td>Álvarez-Echeverry et al. (2025), DYNA 92(235), Universidad Nacional</td><td>abr–may 2020 y abr–may 2021</td><td>Sentinel-2, SVM con 9 clases; Kappa 0,89 / 0,93; validación con puntos de imagen, sin campo</td><td>10–20 m</td><td>Manglar, áreas degradadas y 7 clases más</td><td class='num' style='min-width:120px'>140,33 → 89,57* (−56,7 %); 21,3 ha degradadas</td><td class='num' style='min-width:110px'>46,6 → 0*</td><td>*Sobrestima la pérdida: manglar defoliado clasificado como otra cobertura</td><td>Artículo abierto; clasificaciones a pedir</td><td>Único punto pre-Iota en ambas islas; localizar el daño</td></tr><tr><td class='num'>7</td><td><b>SIGMA 2021 · SeaFlower Plus</b></td><td>INVEMAR · Minambiente (MANGLARES_COLOMBIA/0 = SIGMA_Insular/0)</td><td>12/12/2020 y 4/06/2021 (el campo FECHA_IMAG dice «2019–2020»)</td><td>WorldView-3 + WorldView-2, interpretación visual</td><td>1:5.000</td><td>Manglar (105 pol.) y manglar deteriorado (85 pol.)</td><td class='num' style='min-width:120px'>≈ 132,2 (126,39 + 8,54 en CTM12 ÷ 1,021)</td><td class='num' style='min-width:110px'>—</td><td>AREA_HA calculado en CTM12 (+2,1 % en la isla)</td><td>SIGMA (REST, descargado)</td><td>Línea base LULC t0 de San Andrés</td></tr><tr><td class='num'>8</td><td><b>SIGMA 2021 · BPIN Restauración</b></td><td>INVEMAR · Minambiente</td><td>15/06/2021</td><td>GeoEye, interpretación visual</td><td>1:5.000</td><td>Solo «manglar vivo» (368 pol., media 0,04 ha)</td><td class='num' style='min-width:120px'>—</td><td class='num' style='min-width:110px'>≈ 13,8 (14,02 ÷ 1,019)</td><td>No mapea manglar dañado ni muerto</td><td>SIGMA (REST, descargado)</td><td>Manglar vivo post-Iota en Providencia; t0 incompleto</td></tr><tr><td class='num'>9</td><td><b>Cambio de cobertura (SIGMA_Caribe_insular/12)</b></td><td>INVEMAR; criterio del modelo de priorización</td><td>Sin fechas ni metadatos (fecha 2 posterior a Iota)</td><td>Ráster de ~10 m vectorizado (píxel ≈ 99 m²)</td><td>~10 m</td><td>Pérdida, estable, ganancia; prior_rest y calificaci (puntuación del criterio)</td><td class='num' style='min-width:120px'>P 13,7 · G 22,1 · E 140,0 (153,7 → 162,0)</td><td class='num' style='min-width:110px'>P 31,2 · G 4,1 · E 4,6 (35,7 → 8,6)</td><td>Islas separadas por tamaño de píxel (inferencia); en SAI da ganancia neta, en contra de la serie 1:5.000</td><td>SIGMA (REST, descargado)</td><td>Dónde se pierde; impacto de Iota en Providencia (−76 %)</td></tr><tr><td class='num'>10</td><td><b>Modelo de priorización de restauración</b></td><td>INVEMAR (Hub «Modelos priorización restauración manglar»); ¿Conv. 924/2023?</td><td>Base: SIGMA 2021</td><td>Multicriterio con ~22 criterios biofísicos y socioambientales y criterio experto</td><td>1:5.000 (insular)</td><td>Muy Alta, Alta, Moderada, Baja</td><td class='num' style='min-width:120px'>—</td><td class='num' style='min-width:110px'>—</td><td>En el servicio están los criterios, no el resultado final ni los pesos</td><td>GDB en el Hub (descargar); servicio SIGMA_Caribe_insular 0–25</td><td>Referencia y contraste para el AHP (D2)</td></tr><tr><td class='num'>11</td><td><b>Stock de carbono SAI y PROV (capas 24 y 25)</b></td><td>INVEMAR · Minambiente</td><td>Base SIGMA 2021</td><td>Carbono orgánico total por polígono</td><td>1:5.000</td><td>Clases 0–317, 317–539 y 539–760 Mg/ha</td><td class='num' style='min-width:120px'>Por polígono</td><td class='num' style='min-width:110px'>Por polígono</td><td>Origen por confirmar (¿parcelas de carbono azul 2021–2022?)</td><td>SIGMA (REST)</td><td>Stocks por clase en InVEST CBC</td></tr><tr><td class='num'>12</td><td><b>Global Mangrove Watch 2024</b></td><td>GMW (citado por Echeverry Hernández et al., 2025)</td><td>2024</td><td>Satélite, global</td><td>Resolución media</td><td>Manglar</td><td class='num' style='min-width:120px'>151</td><td class='num' style='min-width:110px'>—</td><td>Resolución gruesa para islas pequeñas</td><td>Abierto</td><td>Solo tendencia</td></tr><tr><td class='num'>13</td><td><b>BIOMAPS / MapBiomas</b></td><td>MapBiomas</td><td>1985–2022</td><td>Landsat, global</td><td>30 m</td><td>Manglar</td><td class='num' style='min-width:120px'>149,6 (departamento, 2022)</td><td class='num' style='min-width:110px'>—</td><td>El −74,2 % desde 1985 implica ≈ 580 ha en 1985: inverosímil</td><td>Abierto</td><td>Descartado (E1 §11.4)</td></tr></tbody>
+    <tbody><tr><td class='num'>1</td><td><b>Coberturas de manglar 1996</b></td><td>CORALINA (2010), García Escobar (ed.); tablas de Mitchell Chui, Machacón, García y Lasso</td><td>1996</td><td>No descrito en el documento</td><td>—</td><td>Manglar por sitio (7 sitios SAI, 7 PRO+SC)</td><td class='num' style='min-width:120px'>167,99 (suma de sitios)</td><td class='num' style='min-width:110px'>53,68</td><td>Sin capa: solo tablas (pp. 6 y 8) y mapas en PDF</td><td>Observatorio CORALINA (PDF abierto)</td><td>Tasa histórica. Parte del cambio 1996–2009 es mejora de resolución</td></tr><tr><td class='num'>2</td><td><b>Inventario y zonificación de manglar 2009</b></td><td>CORALINA–INVEMAR (2009); Atlas Seaflower 2012 (Machacón, Lasso y Ward)</td><td>c. 2007 (vuelo ULTRACAM del IGAC)</td><td>Interpretación sobre ortofoto Vexcel ULTRACAM 2007; SIG CORALINA 2009–2010</td><td>1:10.000 (zonificación)</td><td>19 unidades; preservación, recuperación, uso sostenible; estado de conservación</td><td class='num' style='min-width:120px'>149,44 (CORALINA 2010) / 147,7 (Atlas)</td><td class='num' style='min-width:110px'>59,70</td><td>Diferencias texto–tabla en el Atlas; capa del inventario no disponible</td><td>Zonificación en SIGMA/ZONIFICACION; capa del inventario a pedir</td><td>Línea base c. 2007; techo de restauración (≈ 22 ha en recuperación)</td></tr><tr><td class='num'>3</td><td><b>Coberturas de la tierra CLIMARES20</b></td><td>INVEMAR–CORALINA, Convenio 003/2013</td><td>Ortofoto ULTRACAM IGAC (2007/2008, ¿mismo vuelo que 2?)</td><td>Corine Land Cover adaptado, interpretación visual</td><td>1:5.000</td><td>884 polígonos en SAI; leyenda Corine</td><td class='num' style='min-width:120px'>Por calcular</td><td class='num' style='min-width:110px'>Por calcular</td><td>Una sola fecha; manglar sin tabular</td><td>CLIMARES20_TM_Caso_SAI_Providencia (ids 1–4)</td><td>LULC de partida (clases no manglar C4–C6)</td></tr><tr><td class='num'>4</td><td><b>Sectores de manglar Ar1–Ar30</b></td><td>Portafolio de restauración INVEMAR–MADS (Gómez-Cubillos et al., 2015)</td><td>Cartografía c. 2007–2009</td><td>Unidades de manejo; priorización con estado, potencial de restauración y servicios</td><td>Nacional</td><td>30 sectores; 9 evaluados y priorizados (Alta/Media/Baja)</td><td class='num' style='min-width:120px'>209,72 = archipiélago (no SAI)</td><td class='num' style='min-width:110px'>—</td><td>area_ha_ no cuadra con el área calculada; 21 de 30 sectores sin evaluar; anterior a Iota</td><td>SIGMA (zonificación); informe técnico 2014 a pedir</td><td>Unidades para proyectar la tasa; antecedente de priorización</td></tr><tr><td class='num'>5</td><td><b>Manglar 2016 (Geoportal SAI, AmbientalSAI/11)</b></td><td>INVEMAR–CORALINA; intérprete S. Rifaterra (Labsis)</td><td>2013–2016</td><td>WorldView-2, interpretación visual; verificación de especie en campo donde fue posible</td><td>1:5.000</td><td>Manglar (108), deteriorado (1), otra cobertura (13), agua (6); especie; incertidumbre (43 baja, 71 media, 14 alta); 16 subsectores</td><td class='num' style='min-width:120px'>140,0 (AREA_HAS) · manglar 140,0 + deteriorado 0,1</td><td class='num' style='min-width:110px'>— (solo SAI)</td><td>AREA_HA = 146,7 calculado en UTM 19N (×1,048); ficha con errores: Providencia en el resumen, «Málaga», CRS contradictorio</td><td>Geoportal SAI (REST)</td><td>Corte anterior de la serie; especies por polígono</td></tr><tr><td class='num'>6</td><td><b>Cambio de coberturas Eta/Iota</b></td><td>Álvarez-Echeverry et al. (2025), DYNA 92(235), Universidad Nacional</td><td>abr–may 2020 y abr–may 2021</td><td>Sentinel-2, SVM con 9 clases; Kappa 0,89 / 0,93; validación con puntos de imagen, sin campo</td><td>10–20 m</td><td>Manglar, áreas degradadas y 7 clases más</td><td class='num' style='min-width:120px'>140,33 → 89,57* (−56,7 %); 21,3 ha degradadas</td><td class='num' style='min-width:110px'>46,6 → 0*</td><td>*Sobrestima la pérdida: manglar defoliado clasificado como otra cobertura</td><td>Artículo abierto; clasificaciones a pedir</td><td>Único punto pre-Iota en ambas islas; localizar el daño</td></tr><tr><td class='num'>7</td><td><b>SIGMA 2021 · SeaFlower Plus</b></td><td>INVEMAR · Minambiente (MANGLARES_COLOMBIA/0 = SIGMA_Insular/0)</td><td>12/12/2020 y 4/06/2021 (el campo FECHA_IMAG dice «2019–2020»)</td><td>WorldView-3 + WorldView-2, interpretación visual</td><td>1:5.000</td><td>Manglar (105 pol.) y manglar deteriorado (85 pol.)</td><td class='num' style='min-width:120px'>≈ 132,2 (126,39 + 8,54 en CTM12 ÷ 1,021)</td><td class='num' style='min-width:110px'>—</td><td>AREA_HA calculado en CTM12 (+2,1 % en la isla)</td><td>SIGMA (REST, descargado)</td><td>Línea base LULC t0 de San Andrés</td></tr><tr><td class='num'>8</td><td><b>SIGMA 2021 · BPIN Restauración</b></td><td>INVEMAR · Minambiente</td><td>15/06/2021</td><td>GeoEye, interpretación visual</td><td>1:5.000</td><td>Solo «manglar vivo» (368 pol., media 0,04 ha)</td><td class='num' style='min-width:120px'>—</td><td class='num' style='min-width:110px'>≈ 13,8 (14,02 ÷ 1,019)</td><td>No mapea manglar dañado ni muerto</td><td>SIGMA (REST, descargado)</td><td>Manglar vivo post-Iota en Providencia; t0 incompleto</td></tr><tr><td class='num'>9</td><td><b>Cambio de cobertura (SIGMA_Caribe_insular/12)</b></td><td>INVEMAR; criterio del modelo de priorización</td><td>Sin fechas ni metadatos (fecha 2 posterior a Iota)</td><td>Ráster de ~10 m vectorizado (píxel ≈ 99 m²)</td><td>~10 m</td><td>Pérdida, estable, ganancia; prior_rest y calificaci (puntuación del criterio)</td><td class='num' style='min-width:120px'>P 13,7 · G 22,1 · E 140,0 (153,7 → 162,0)</td><td class='num' style='min-width:110px'>P 31,2 · G 4,1 · E 4,6 (35,7 → 8,6)</td><td>Islas separadas por tamaño de píxel (inferencia); en SAI da ganancia neta, en contra de la serie 1:5.000</td><td>SIGMA (REST, descargado)</td><td>Dónde se pierde; impacto de Iota en Providencia (−76 %)</td></tr><tr><td class='num'>10</td><td><b>Modelo de priorización de restauración</b></td><td>INVEMAR (Hub «Modelos priorización restauración manglar»); ¿Conv. 924/2023?</td><td>Base: SIGMA 2021</td><td>Multicriterio con ~22 criterios biofísicos y socioambientales y criterio experto</td><td>1:5.000 (insular)</td><td>Muy Alta, Alta, Moderada, Baja</td><td class='num' style='min-width:120px'>—</td><td class='num' style='min-width:110px'>—</td><td>En el servicio están los criterios, no el resultado final ni los pesos</td><td>GDB en el Hub (descargar); servicio SIGMA_Caribe_insular 0–25</td><td>Referencia y contraste para el AHP (D2)</td></tr><tr><td class='num'>11</td><td><b>Stock de carbono SAI y PROV (capas 24 y 25)</b></td><td>INVEMAR · Minambiente</td><td>Base SIGMA 2021</td><td>Carbono orgánico total por polígono</td><td>1:5.000</td><td>Clases 0–317, 317–539 y 539–760 Mg/ha</td><td class='num' style='min-width:120px'>Por polígono</td><td class='num' style='min-width:110px'>Por polígono</td><td>Origen por confirmar (¿parcelas de carbono azul 2021–2022?)</td><td>SIGMA (REST)</td><td>Stocks por clase en InVEST CBC</td></tr><tr><td class='num'>12</td><td><b>Global Mangrove Watch v4.1.12 (1996–2025)</b></td><td>GMW</td><td>1996, 2007, 2016, 2020, 2021, 2025</td><td>Satélite, global; recorte por isla</td><td>30 m</td><td>Manglar</td><td class='num' style='min-width:120px'>143,4 · 147,9 · 144,2 · 139,0 · 140,2 · 146,1</td><td class='num' style='min-width:110px'>44,1 · 49,0 · 50,0 · 7,0 · 6,4 · 17,6</td><td>A 30 m es plana en SAI; en Providencia infravalora el rebrote (SIGMA vivo/GMW = 2,2 en 2021)</td><td>Descargado el 12-12</td><td>Tendencia en SAI; trayectoria de Providencia (pérdida por Iota y recuperación)</td></tr><tr><td class='num'>13</td><td><b>Global Mangrove Watch v4.0.19 a 10 m (2020)</b></td><td>GMW</td><td>2020</td><td>Satélite, global</td><td>10 m</td><td>Manglar</td><td class='num' style='min-width:120px'>142,0</td><td class='num' style='min-width:110px'>42,5</td><td>Un solo año; Providencia ya con Iota por detalle</td><td>Descargado el 12-12</td><td>Ancla de escala antes de Iota</td></tr><tr><td class='num'>14</td><td><b>ESA WorldCover v100 y v200</b></td><td>ESA</td><td>2020 (v100) y 2021 (v200)</td><td>Satélite, global</td><td>10 m</td><td>Cobertura global; clase manglar</td><td class='num' style='min-width:120px'>198,2 (2020) → 105,0 (2021)</td><td class='num' style='min-width:110px'>44,4 (2020) → 29,6 (2021)</td><td>Cambio de versión del algoritmo: la caída en SAI no es creíble</td><td>Descargado el 12-12</td><td>Descartado para cambios</td></tr><tr><td class='num'>15</td><td><b>BIOMAPS / MapBiomas</b></td><td>MapBiomas</td><td>1985–2022</td><td>Landsat, global</td><td>30 m</td><td>Manglar</td><td class='num' style='min-width:120px'>149,6 (departamento, 2022)</td><td class='num' style='min-width:110px'>—</td><td>El −74,2 % desde 1985 implica ≈ 580 ha en 1985: inverosímil</td><td>Abierto</td><td>Descartado (E1 §11.4)</td></tr></tbody>
   </table></div>
 
   <div class="two-col" style="margin-top:24px">
     <div class="card">
       <div class="card-title">📈 Serie consolidada · San Andrés</div>
       <div class="card-sub">Tasas como cambio logarítmico anual entre puntos a 1:5.000. Las cifras de CORALINA no están corregidas por proyección (desconocida).</div>
-      <table class="cv-table"><thead><tr><th>Fecha</th><th>Área (ha)</th><th>Fuente</th><th>Tasa</th><th>Nota</th></tr></thead><tbody><tr><td class='num'>1996</td><td class='num'><b>168,0</b></td><td>CORALINA 2010 (suma de sitios)</td><td class='num'>—</td><td>Imagen y método desconocidos</td></tr><tr><td class='num'>c. 2007</td><td class='num'><b>≈ 148 (147,7–149,4)</b></td><td>Inventario CORALINA–INVEMAR, ULTRACAM</td><td class='num'>-1.1 %/año (1996–2007)</td><td>Parte del cambio es mejora de resolución</td></tr><tr><td class='num'>2013–2016</td><td class='num'><b>140,0</b></td><td>INVEMAR–CORALINA, WorldView-2</td><td class='num'>-0.8 %/año (2007–2014,5)</td><td>1:5.000 visual</td></tr><tr><td class='num'>abr 2020</td><td class='num'><b>140,3</b></td><td>Sentinel-2 (UNAL)</td><td class='num'>—</td><td>Otro método (10–20 m); solo contraste</td></tr><tr><td class='num'>dic 2020 – jun 2021</td><td class='num'><b>≈ 132,2</b></td><td>SIGMA SeaFlower Plus</td><td class='num'>-0.9 %/año (2014,5–2021,1)</td><td>Incluye el efecto de Iota</td></tr><tr><td class='num'>2024</td><td class='num'><b>151</b></td><td>GMW</td><td class='num'>—</td><td>Global; no comparable en área</td></tr></tbody></table>
+      <table class="cv-table"><thead><tr><th>Fecha</th><th>Área (ha)</th><th>Fuente</th><th>Tasa</th><th>Nota</th></tr></thead><tbody><tr><td class='num'>1996</td><td class='num'><b>168,0</b></td><td>CORALINA 2010 (suma de sitios)</td><td class='num'>—</td><td>Imagen y método desconocidos</td></tr><tr><td class='num'>c. 2007</td><td class='num'><b>≈ 148 (147,7–149,4)</b></td><td>Inventario CORALINA–INVEMAR, ULTRACAM</td><td class='num'>-1.1 %/año (1996–2007)</td><td>Parte del cambio es mejora de resolución</td></tr><tr><td class='num'>2013–2016</td><td class='num'><b>140,0</b></td><td>INVEMAR–CORALINA, WorldView-2</td><td class='num'>-0.8 %/año (2007–2014,5)</td><td>1:5.000 visual</td></tr><tr><td class='num'>abr 2020</td><td class='num'><b>140,3</b></td><td>Sentinel-2 (UNAL)</td><td class='num'>—</td><td>Otro método (10–20 m); solo contraste</td></tr><tr><td class='num'>dic 2020 – jun 2021</td><td class='num'><b>≈ 132,2</b></td><td>SIGMA SeaFlower Plus</td><td class='num'>-0.9 %/año (2014,5–2021,1)</td><td>Incluye el efecto de Iota</td></tr><tr><td class='num'>1996–2025</td><td class='num'><b>139–148</b></td><td>GMW v4.1 (30 m, descargado el 12-12)</td><td class='num'>sin tendencia neta</td><td>Plana (±3 %): no capta la pérdida de CORALINA (−22 ha entre 1996 y 2009); conflicto abierto</td></tr></tbody></table>
     </div>
     <div class="card">
       <div class="card-title">📉 Serie consolidada · Providencia y Santa Catalina</div>
       <div class="card-sub">La isla con el mayor hueco: no hay cartografía a 1:5.000 entre c. 2007 e Iota, y en 2021 solo está mapeado lo vivo.</div>
-      <table class="cv-table"><thead><tr><th>Fecha</th><th>Área (ha)</th><th>Fuente</th><th>Nota</th></tr></thead><tbody><tr><td class='num'>1996</td><td class='num'><b>53,7</b></td><td>CORALINA 2010</td><td>Imagen y método desconocidos</td></tr><tr><td class='num'>c. 2007</td><td class='num'><b>59,7</b></td><td>Inventario CORALINA–INVEMAR</td><td>+10 % frente a 1996, en parte por resolución</td></tr><tr><td class='num'>2013–2019</td><td class='num'><b>—</b></td><td>Sin cartografía 1:5.000</td><td>Hueco crítico</td></tr><tr><td class='num'>abr 2020</td><td class='num'><b>46,6</b></td><td>Sentinel-2 (UNAL)</td><td>Único dato pre-Iota; otro método</td></tr><tr><td class='num'>2021</td><td class='num'><b>≈ 13,8 vivo · 8,6 (capa de cambio) · 0* (UNAL)</b></td><td>SIGMA BPIN · INVEMAR · UNAL</td><td>Tres métodos, tres cifras: falta el manglar dañado y muerto</td></tr></tbody></table>
+      <table class="cv-table"><thead><tr><th>Fecha</th><th>Área (ha)</th><th>Fuente</th><th>Nota</th></tr></thead><tbody><tr><td class='num'>1996</td><td class='num'><b>53,7</b></td><td>CORALINA 2010</td><td>Imagen y método desconocidos</td></tr><tr><td class='num'>c. 2007</td><td class='num'><b>59,7</b></td><td>Inventario CORALINA–INVEMAR</td><td>+10 % frente a 1996, en parte por resolución</td></tr><tr><td class='num'>2013–2019</td><td class='num'><b>—</b></td><td>Sin cartografía 1:5.000</td><td>Hueco crítico</td></tr><tr><td class='num'>2016</td><td class='num'><b>50,0</b></td><td>GMW v4.1 (30 m)</td><td>Referencia antes de Iota; coherente con GMW 10 m de 2020 (42,5 ha)</td></tr><tr><td class='num'>abr 2020</td><td class='num'><b>46,6</b></td><td>Sentinel-2 (UNAL)</td><td>Único dato pre-Iota; otro método</td></tr><tr><td class='num'>2020 (mapa anual)</td><td class='num'><b>7,0</b></td><td>GMW v4.1</td><td>Iota ya aparece: −86 % frente a 2016</td></tr><tr><td class='num'>2021</td><td class='num'><b>≈ 13,8 vivo · 8,6 (capa de cambio) · 0* (UNAL)</b></td><td>SIGMA BPIN · INVEMAR · UNAL</td><td>Tres métodos, tres cifras: falta el manglar dañado y muerto</td></tr><tr><td class='num'>2025</td><td class='num'><b>17,6</b></td><td>GMW v4.1</td><td>Recuperación de ≈ 2,8 ha/año entre 2021 y 2025: el 35 % del nivel de 2016</td></tr></tbody></table>
     </div>
   </div>
 
@@ -1529,7 +1602,7 @@ body::before{
   <p class="carto-p">Ordenado por prioridad. «Alta» = afecta la línea base o el LULC de partida de la Fase 2; «Media» = afecta la tasa o la tendencia; «Baja» = trazabilidad.</p>
   <div class="carto-scroll"><table class="cv-table" style="min-width:900px">
     <thead><tr><th>Hueco</th><th>Por qué importa</th><th>A quién</th><th>Prioridad</th><th>Estado</th></tr></thead>
-    <tbody><tr><td><b>Manglar dañado y muerto en Providencia 2021 (clases de BPIN o evaluación post-Iota)</b></td><td>LULC t0 y fracción perturbada de CBC; sin esto Providencia queda incompleta</td><td>INVEMAR</td><td class='prio-a'>Alta</td><td>Pedido en el correo del 10-11 (parcelas)</td></tr><tr><td><b>Providencia antes de Iota a 1:5.000 (2013–2020)</b></td><td>Línea base pre-Iota y magnitud del daño</td><td>INVEMAR · CORALINA</td><td class='prio-a'>Alta</td><td>Pendiente de pedir</td></tr><tr><td><b>Resultado final y pesos del modelo de priorización</b></td><td>Referencia para los pesos del AHP y contraste del mapa preliminar</td><td>INVEMAR (GDB del Hub)</td><td class='prio-a'>Alta</td><td>Descargar del Hub; pedir método y pesos si no vienen</td></tr><tr><td><b>Criterio de clases «deteriorado» y «vivo»</b></td><td>Llevar SIGMA 2021 a las 6 clases LULC comunes a los modelos</td><td>INVEMAR</td><td class='prio-a'>Alta</td><td>Pendiente</td></tr><tr><td><b>Origen de los stocks de carbono por polígono</b></td><td>Usarlos en InVEST CBC con trazabilidad</td><td>INVEMAR</td><td class='prio-a'>Alta</td><td>Pendiente</td></tr><tr><td><b>Zonificación de manglar vigente tras la Res. 1263/2018</b></td><td>Techo de la intervención (≈ 22 ha en recuperación en 2009) y D3</td><td>CORALINA</td><td class='prio-a'>Alta</td><td>Reunión solicitada</td></tr><tr><td><b>Fechas, sensor y método de la capa de cambio</b></td><td>Interpretar la ganancia neta en SAI y usarla para localizar pérdida</td><td>INVEMAR</td><td class='prio-m'>Media</td><td>Pendiente</td></tr><tr><td><b>Capa del inventario 2009 y método de 1996</b></td><td>Tasa del Escenario Base con métodos comparables</td><td>CORALINA · INVEMAR</td><td class='prio-m'>Media</td><td>Pendiente</td></tr><tr><td><b>Corte reciente 2023–2025</b></td><td>Tendencia post-Iota (recuperación en Providencia, presión urbana en SAI)</td><td>Propio (Sentinel-2) · INVEMAR</td><td class='prio-m'>Media</td><td>Por planificar</td></tr><tr><td><b>Series de parcelas CARICOMP y de crecimiento desde 1998</b></td><td>Curva de recuperación y madurez por sitio</td><td>CORALINA</td><td class='prio-m'>Media</td><td>Reunión solicitada</td></tr><tr><td><b>Confirmar vuelo ULTRACAM 2007 o 2008</b></td><td>Fecha exacta del punto c. 2007</td><td>IGAC · INVEMAR</td><td class='prio-b'>Baja</td><td>Pendiente</td></tr><tr><td><b>Corrección de la ficha de la capa 2016</b></td><td>Trazabilidad (CRS, extensión, resumen)</td><td>INVEMAR</td><td class='prio-b'>Baja</td><td>Pendiente</td></tr><tr><td><b>Clasificaciones de Álvarez-Echeverry et al.</b></td><td>Contraste del daño por Iota</td><td>Universidad Nacional</td><td class='prio-b'>Baja</td><td>Pendiente</td></tr></tbody>
+    <tbody><tr><td><b>Manglar dañado y muerto en Providencia 2021 (clases de BPIN o evaluación post-Iota)</b></td><td>LULC t0 y fracción perturbada de CBC; sin esto Providencia queda incompleta</td><td>INVEMAR</td><td class='prio-a'>Alta</td><td>Pedido en el correo del 10-11 (parcelas)</td></tr><tr><td><b>Providencia antes de Iota a 1:5.000 (2013–2020)</b></td><td>Línea base pre-Iota y magnitud del daño</td><td>INVEMAR · CORALINA</td><td class='prio-a'>Alta</td><td>Pendiente de pedir</td></tr><tr><td><b>Resultado final y pesos del modelo de priorización</b></td><td>Referencia para los pesos del AHP y contraste del mapa preliminar</td><td>INVEMAR (GDB del Hub)</td><td class='prio-a'>Alta</td><td>Descargar del Hub; pedir método y pesos si no vienen</td></tr><tr><td><b>Criterio de clases «deteriorado» y «vivo»</b></td><td>Llevar SIGMA 2021 a las 6 clases LULC comunes a los modelos</td><td>INVEMAR</td><td class='prio-a'>Alta</td><td>Pendiente</td></tr><tr><td><b>Origen de los stocks de carbono por polígono</b></td><td>Usarlos en InVEST CBC con trazabilidad</td><td>INVEMAR</td><td class='prio-a'>Alta</td><td>Pendiente</td></tr><tr><td><b>Zonificación de manglar vigente tras la Res. 1263/2018</b></td><td>Techo de la intervención (≈ 22 ha en recuperación en 2009) y D3</td><td>CORALINA</td><td class='prio-a'>Alta</td><td>Reunión solicitada</td></tr><tr><td><b>Fechas, sensor y método de la capa de cambio</b></td><td>Interpretar la ganancia neta en SAI y usarla para localizar pérdida</td><td>INVEMAR</td><td class='prio-m'>Media</td><td>Pendiente</td></tr><tr><td><b>Capa del inventario 2009 y método de 1996</b></td><td>Tasa del Escenario Base con métodos comparables</td><td>CORALINA · INVEMAR</td><td class='prio-m'>Media</td><td>Pendiente</td></tr><tr><td><b>Corte reciente 2023–2025</b></td><td>Tendencia post-Iota (recuperación en Providencia, presión urbana en SAI)</td><td>Propio (Sentinel-2) · INVEMAR</td><td class='prio-m'>Media</td><td>GMW 2025 ya descargado (30 m); falta un corte a 1:5.000</td></tr><tr><td><b>PDF de CORALINA 1996–2009</b></td><td>Fuente de la serie de 1996 y de la pérdida de 22 ha entre 1996 y 2009, en conflicto con GMW</td><td>Propio (descarga manual)</td><td class='prio-m'>Media</td><td>Por bajar a mano desde el navegador</td></tr><tr><td><b>Series de parcelas CARICOMP y de crecimiento desde 1998</b></td><td>Curva de recuperación y madurez por sitio</td><td>CORALINA</td><td class='prio-m'>Media</td><td>Reunión solicitada</td></tr><tr><td><b>Confirmar vuelo ULTRACAM 2007 o 2008</b></td><td>Fecha exacta del punto c. 2007</td><td>IGAC · INVEMAR</td><td class='prio-b'>Baja</td><td>Pendiente</td></tr><tr><td><b>Corrección de la ficha de la capa 2016</b></td><td>Trazabilidad (CRS, extensión, resumen)</td><td>INVEMAR</td><td class='prio-b'>Baja</td><td>Pendiente</td></tr><tr><td><b>Clasificaciones de Álvarez-Echeverry et al.</b></td><td>Contraste del daño por Iota</td><td>Universidad Nacional</td><td class='prio-b'>Baja</td><td>Pendiente</td></tr></tbody>
   </table></div>
 
   <h2 class="carto-h2">Decisiones de trabajo adoptadas</h2>
@@ -1539,7 +1612,7 @@ body::before{
       <li><b>Tasa del Escenario Base:</b> serie 1:5.000 (c. 2007 → 2016 → 2021) con 1996 como contraste; sensibilidad de ±20 %.</li>
       <li><b>Capa de cambio de INVEMAR:</b> solo para localizar dónde se pierde y para el impacto de Iota en Providencia; no para áreas absolutas.</li>
       <li><b>Sentinel-2 (UNAL):</b> único punto pre-Iota en Providencia; sus cifras de 2021 no se usan como pérdida.</li>
-      <li><b>BIOMAPS:</b> descartado. <b>GMW:</b> solo tendencia.</li>
+      <li><b>BIOMAPS y ESA WorldCover:</b> descartados (WorldCover cambia de versión entre 2020 y 2021). <b>GMW v4.1:</b> tendencia en San Andrés y, en Providencia, trayectoria antes de Iota, pérdida y recuperación, con la escala anclada a GMW 10 m y CORALINA antes de Iota y a SIGMA después (propuesta del 12-12).</li><li><b>Conflicto abierto en San Andrés:</b> CORALINA da −22 ha entre 1996 y 2009 en los sitios comparables y GMW (±3 %) no lo capta; hay que documentarlo.</li>
       <li><b>Providencia:</b> se trata aparte; su línea base queda abierta hasta tener el manglar dañado y muerto de 2021.</li>
       <li><b>Áreas y stocks:</b> siempre en UTM 17N.</li>
     </ul>
@@ -1585,36 +1658,36 @@ body::before{
     <!-- INVEMAR DATA -->
     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-faint);margin:8px 0 4px">Datos de INVEMAR (pedir en nov 2026)</div>
 
-    <div class="check-item" data-status="err">
-      <div class="check-box cb-err">✗</div>
+    <div class="check-item" data-status="warn">
+      <div class="check-box cb-warn">⟳</div>
       <div class="check-body">
-        <div class="check-title">Parcelas MangRes — estado, especie, densidad, DAP, altura</div>
-        <div class="check-detail">Input D2 AHP + capa Natural Habitats InVEST CV. Sin esto no hay parámetro de dosel local para atenuación de oleaje.</div>
-        <div class="check-badges"><span class="pill pill-ahp">AHP D2</span><span class="pill pill-cv">InVEST CV</span><span class="pill pill-err">🔴 CRÍTICO</span></div>
+        <div class="check-title">Parcelas de manglar — BDD de INVEMAR recibida (17-11); MangRes pendiente</div>
+        <div class="check-detail">2.993 árboles en 8 estaciones de San Andrés, con especie, DAP y altura. Alimentan D2 y el dosel local para la atenuación del oleaje. Faltan los códigos de estado ME/PA/NE y las parcelas de MangRes (INVEMAR dijo el 20-11 que la ACB de su fase 1 está disponible).</div>
+        <div class="check-badges"><span class="pill pill-ahp">AHP D2</span><span class="pill pill-cv">InVEST CV</span><span class="pill pill-warn">parcial</span></div>
       </div>
     </div>
-    <div class="check-item" data-status="err">
-      <div class="check-box cb-err">✗</div>
+    <div class="check-item" data-status="warn">
+      <div class="check-box cb-warn">⟳</div>
       <div class="check-body">
-        <div class="check-title">Modelo priorización INVEMAR + pesos explícitos — confirmar cobertura SAI</div>
-        <div class="check-detail">Si cubre SAI: usar como referencia del AHP. Si no: reconstrucción propia. Actualización 10-11: INVEMAR indicó el Hub «Modelos priorización restauración manglar» (GDB multicriterio, Muy Alta–Baja). El servicio SIGMA_Caribe_insular publica sus criterios; faltan el resultado final y los pesos. Ver pestaña «Cartografía manglar».</div>
-        <div class="check-badges"><span class="pill pill-ahp">AHP D2</span><span class="pill pill-err">🔴 CRÍTICO</span></div>
+        <div class="check-title">Modelo de priorización INVEMAR — GDB descargada; faltan resultado final y pesos</div>
+        <div class="check-detail">Hub «Modelos priorización restauración manglar» (GDB multicriterio, Muy Alta–Baja). El servicio SIGMA_Caribe_insular publica sus criterios; siguen sin llegar el resultado final y los pesos. Sirve como referencia de contraste del AHP. Ver pestaña «Cartografía manglar».</div>
+        <div class="check-badges"><span class="pill pill-ahp">AHP D2</span><span class="pill pill-warn">parcial</span></div>
       </div>
     </div>
     <div class="check-item" data-status="warn">
       <div class="check-box cb-warn">⟳</div>
       <div class="check-body">
         <div class="check-title">LULC multi-temporal CLIMARES20 (ids 1-4) — descargar y verificar leyenda</div>
-        <div class="check-detail">Servicio verificado. Comprobar que la leyenda es compatible con las 6 clases unificadas del ACB antes del taller.</div>
+        <div class="check-detail">Descargado el corte de 2008 (vector, una sola fecha). Falta comprobar que la leyenda es compatible con las 6 clases unificadas del ACB y pedir una actualización 2019–22.</div>
         <div class="check-badges"><span class="pill pill-ahp">AHP D1+D2</span><span class="pill pill-cv">InVEST CV</span><span class="pill pill-warn">en gestión</span></div>
       </div>
     </div>
-    <div class="check-item" data-status="warn">
-      <div class="check-box cb-warn">⟳</div>
+    <div class="check-item" data-status="ok">
+      <div class="check-box cb-ok">✓</div>
       <div class="check-body">
-        <div class="check-title">Amenaza inundación + geomorfología costera CLIMARES20 SAI</div>
-        <div class="check-detail">Capa Geomorphology y Relief de InVEST CV. Servicio verificado; descargar GeoTIFF y verificar cobertura exacta de SAI (no solo Providencia).</div>
-        <div class="check-badges"><span class="pill pill-cv">InVEST CV cap 1+2</span><span class="pill pill-warn">pedir dic 26</span></div>
+        <div class="check-title">Amenaza de inundación y geomorfología costera CLIMARES20 SAI</div>
+        <div class="check-detail">Descargadas (geomorfología: 124 polígonos). La inundación actual y futura 2040 ya entra en D1; la geomorfología es la capa 1 de InVEST CV.</div>
+        <div class="check-badges"><span class="pill pill-ahp">AHP D1</span><span class="pill pill-cv">InVEST CV cap 1</span><span class="pill pill-ok">✓ descargado</span></div>
       </div>
     </div>
     <div class="check-item" data-status="ok">
@@ -1637,19 +1710,19 @@ body::before{
     <!-- DATOS FÍSICOS -->
     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-faint);margin:16px 0 4px">Datos físicos (batimetría, MDT, oleaje)</div>
 
-    <div class="check-item" data-status="err">
-      <div class="check-box cb-err">✗</div>
+    <div class="check-item" data-status="ok">
+      <div class="check-box cb-ok">✓</div>
       <div class="check-body">
-        <div class="check-title">Batimetría nearshore ≤10 m — DIMAR-CIOH + Gobernación id 4</div>
-        <div class="check-detail">Input obligatorio: Coastal Slope (CV) y malla XBeach (F4). Solicitud formal a DIMAR urgente. Alt: SDB Sentinel-2 + ICESat-2 como provisional.</div>
-        <div class="check-badges"><span class="pill pill-cv">InVEST CV cap 7</span><span class="pill pill-err">🔴 nov 26</span></div>
+        <div class="check-title">Batimetría y línea de costa — recibidas del CIOH (09-12)</div>
+        <div class="check-detail">Entrega de DIMAR-CIOH para San Andrés y Providencia. Pendiente inventariarla, fijar los datums y leer la licencia (no se publica en esta web). Alimenta el oleaje local de InVEST CV y la malla de la F4; la batimetría derivada de satélite queda como respaldo.</div>
+        <div class="check-badges"><span class="pill pill-cv">InVEST CV</span><span class="pill pill-ok">✓ recibida</span></div>
       </div>
     </div>
     <div class="check-item" data-status="err">
       <div class="check-box cb-err">✗</div>
       <div class="check-body">
         <div class="check-title">MDT costero ≤5 m (IGAC 2025 fotogramétrico)</div>
-        <div class="check-detail">Capa Relief CV + malla XBeach. DEM 30m FABDEM/Copernicus insuficiente para zona urbana SAI. Pedir GeoTIFF en misma solicitud que ortofoto IGAC.</div>
+        <div class="check-detail">Capa Relief CV + malla XBeach. Hecho: MDE de 5 m a partir de las curvas del Geoportal. Falta el MDT de 2 m (2020) o el LiDAR de 5 m; comprobar si viene en el envío del CIOH. FABDEM 30 m es insuficiente para la zona urbana de SAI.</div>
         <div class="check-badges"><span class="pill pill-cv">InVEST CV cap 2</span><span class="pill pill-err">🔴 nov 26</span></div>
       </div>
     </div>
@@ -1673,12 +1746,12 @@ body::before{
     <!-- SOCIOECÓNOMICO -->
     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-faint);margin:16px 0 4px">Socioeconómico y activos (D1 AHP)</div>
 
-    <div class="check-item" data-status="warn">
-      <div class="check-box cb-warn">⟳</div>
+    <div class="check-item" data-status="ok">
+      <div class="check-box cb-ok">✓</div>
       <div class="check-body">
-        <div class="check-title">Infraestructura crítica — capas vacías al 19-10-2026</div>
-        <div class="check-detail">Gobernación InfraestructuraSAI sin datos. Solicitar por carta vía FORLIANCE. Alt: OSM Geofabrik Colombia.</div>
-        <div class="check-badges"><span class="pill pill-ahp">AHP D1</span><span class="pill pill-err">🔴 nov 26</span></div>
+        <div class="check-title">Infraestructura crítica — OpenStreetMap en lugar de la capa vacía</div>
+        <div class="check-detail">Las capas de la Gobernación (InfraestructuraSAI) siguen vacías; D1 usa OpenStreetMap (Geofabrik, nov 2026) ponderado por criticidad del tipo. Pendiente repetir el cálculo con la rejilla común.</div>
+        <div class="check-badges"><span class="pill pill-ahp">AHP D1</span><span class="pill pill-ok">✓ hecho</span></div>
       </div>
     </div>
     <div class="check-item" data-status="warn">
