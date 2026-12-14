@@ -363,7 +363,7 @@ body::before{
 <div id="page-ahp" class="page active">
   <p class="section-label">Fase 2 · Diagnóstico Integrado</p>
   <h1 class="page-title">Arquitectura AHP-WLC</h1>
-  <p class="page-subtitle">Análisis jerárquico multicriterio para seleccionar las 3 Áreas Críticas de Intervención (ACI). Tres dimensiones, pesos acordados en el Taller 1 (ene 2027). CR &lt; 0.10.</p>
+  <p class="page-subtitle">Análisis jerárquico multicriterio para seleccionar las 3 Áreas Críticas de Intervención (ACI). Tres dimensiones sobre una rejilla común de 10 m (EPSG:9377). Pesos propuestos por el consultor, ajustados con la encuesta a expertos (dic 2026 – ene 2027) y revisados en el Taller 1 (feb 2027). CR &lt; 0.10.</p>
 
   <div class="kpi-row">
     <div class="kpi-card" style="border-left:3px solid var(--ahp)">
@@ -397,79 +397,92 @@ body::before{
       <div class="dim-weight">45%</div>
       <div class="dim-badge">D1</div>
       <div class="dim-title">Exposición y riesgo socioeconómico</div>
-      <div class="dim-desc">Qué tan expuestos están los asentamientos, la infraestructura y los medios de vida a las amenazas costeras. Peso propuesto: <strong>45 %</strong>.</div>
+      <div class="dim-desc">Dónde la pérdida de manglar causaría más daño a personas, bienes y medios de vida. Peso propuesto: <strong>45 %</strong>. <strong>8 capas en 4 bloques</strong>, todas calculadas como ráster de 10 m (28-11-2026); el peso de cada capa dentro de D1 va a su derecha.</div>
       <ul class="crit-list">
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Exposición · 0,55</div></li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Población por manzana/sector (DANE CNPV 2018)</div>
-            <div class="crit-src">✅ DESCARGADO · microdatos.dane.gov.co · MGN manzanas 88001 · 722 manzanas · 42.236 hab · 15.989 viv · gpkg EPSG:4326</div>
+            <div>Población por manzana <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,20</span></div>
+            <div class="crit-src">DANE MGN–CNPV 2018, manzanas de San Andrés y Providencia · personas/km², log(1+d), min–max · ráster 10 m · sin población turística flotante</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
+          <span class="status-badge s-ok">✅ hecho</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Edificaciones y predios (huellas)</div>
-            <div class="crit-src">Gobernación UrbanoSAI ✓ — sin avalúos</div>
+            <div>Infraestructura crítica <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,15</span></div>
+            <div class="crit-src">OpenStreetMap (Geofabrik, nov 2026; 24 capas) en lugar de la capa vacía de la Gobernación · criticidad por tipo (aeropuerto, energía, agua, salud = 1 … gobierno 0,5) y vías por clase · núcleo gaussiano σ 50 m, tope p99 · ⚠ repetir con la rejilla común (cortaba Santa Catalina)</div>
           </div>
-          <span class="status-badge s-warn">nov 26</span>
+          <span class="status-badge s-ok">✅ hecho</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Infraestructura crítica (vías, muelles, hoteles)</div>
-            <div class="crit-src">Gobernación InfraestructuraSAI — vacía 19-10</div>
+            <div>Edificaciones <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,10</span></div>
+            <div class="crit-src">Huellas OSM (building=*) · fracción construida suavizada σ 30 m · UrbanoSAI no usado · sin avalúos</div>
           </div>
-          <span class="status-badge s-err">🔴 nov 26</span>
+          <span class="status-badge s-ok">✅ hecho</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Amenaza inundación actual + futura SAI — polígono</div>
-            <div class="crit-src">✅ DESCARGADO · CLIMARES20 · 10+11+11 polígonos SAI · formato SHP/GeoJSON válido</div>
+            <div>Medios de vida (pesca + turismo) <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,10</span></div>
+            <div class="crit-src">Pesca: muelles OSM (1 → 0 a 3 km) + zonas de pesca media-alta SIGMA (capa 23); turismo: alojamientos OSM (90 SAI, 29 PRO; radio 300 m) + playas CLIMARES (1 → 0 a 500 m) · 0,5/0,5 · proxy espacial, sin GEIH ni SEPEC</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
+          <span class="status-badge s-warn">proxy</span>
+        </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Amenaza · 0,30</div></li>
+        <li class="crit-item">
+          <div class="crit-dot"></div>
+          <div>
+            <div>Inundación actual y futura 2040 <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,20</span></div>
+            <div class="crit-src">CLIMARES20 · celda = peso de la causa (oleaje y ANM 1; pluvial y susceptible 0,8; humedal intervenido 0,6; natural 0,3) · SAI 236 → 245 ha; PRO 61 → 80 ha · propuesta: futura 2040</div>
+          </div>
+          <span class="status-badge s-ok">✅ hecho</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Erosión costera actual SAI — línea</div>
-            <div class="crit-src">✅ DESCARGADO · CLIMARES20 · 51 líneas SAI · formato válido · normalizar a MultiLineString</div>
+            <div>Erosión costera <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,10</span></div>
+            <div class="crit-src">CLIMARES20 · franja de tierra de 50 m junto al tramo · alta 1, media 0,6, baja 0,3, con obra 0,3, sedimentación 0 · Providencia sin escenario futuro (copia de la actual)</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
+          <span class="status-badge s-ok">✅ hecho</span>
+        </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Vulnerabilidad · 0,10</div></li>
+        <li class="crit-item">
+          <div class="crit-dot"></div>
+          <div>
+            <div>Sensibilidad socioeconómica <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,10</span></div>
+            <div class="crit-src">CLIMARES20 (SENSEC) por unidad MGN, clase INVEMAR → 0–1 · la exposición socioeconómica (Exp_T) queda solo como contraste: ya incluye la inundación</div>
+          </div>
+          <span class="status-badge s-ok">✅ hecho</span>
+        </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Impacto histórico · 0,05</div></li>
+        <li class="crit-item">
+          <div class="crit-dot"></div>
+          <div>
+            <div>Daños del huracán Iota <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,05</span></div>
+            <div class="crit-src">UNOSAT TC20201123COL · dañada 1, potencialmente dañada 0,5 · núcleo cuártico 150 m, tope p99 · Providencia: 65 % sin analizar por nubes (1.571 ha) · propuesta: peso bajo</div>
+          </div>
+          <span class="status-badge s-ok">✅ hecho</span>
+        </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Contraste · no suma</div></li>
+        <li class="crit-item">
+          <div class="crit-dot"></div>
+          <div>
+            <div>Ascenso del nivel del mar AR6 (bañera)</div>
+            <div class="crit-src">AR6 SSP2-4.5 p50 y SSP5-8.5 p83 + hundimiento GNSS · año en que la celda queda bajo el mar (2036 = 1 … 2126 = 0,2) · SAI 80,5 ha a 2056 (p50) · usar esta o la ANM de CLIMARES 2040, no ambas</div>
+          </div>
+          <span class="status-badge s-warn">contraste</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Exposición socioeconómica por manzana (MGN)</div>
-            <div class="crit-src">✅ DESCARGADO · CLIMARES20 · MGN_SocioEcono_SAI_v3 · 577 manzanas · deduplicar (aparece 4 veces)</div>
+            <div>Modelo digital del terreno 10 m</div>
+            <div class="crit-src">SAI: curvas IGAC 2000 + costa; PRO: GEDTM30 (30 m) · insumo de la bañera; su precisión vertical supera los incrementos de ANM → indicador relativo</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
-        </li>
-        <li class="crit-item">
-          <div class="crit-dot"></div>
-          <div>
-            <div>Proyecciones SLR — AR6 SSP2-4.5 + VLM GNSS SAN0</div>
-            <div class="crit-src">Garner et al. 2021 · Zenodo doi:10.5281/zenodo.5914710 · +7.8 / +16.7 / +25.7 cm (t=10/20/30) · mediana · interpolado 12.58°N 81.70°W</div>
-          </div>
-          <span class="status-badge s-ok">calculado</span>
-        </li>
-        <li class="crit-item">
-          <div class="crit-dot"></div>
-          <div>
-            <div>Daños Iota 2020 SAI — puntos por estructura</div>
-            <div class="crit-src">✅ DESCARGADO 09-11 · UNOSAT TC20201123COL (vía HDX; ficha AmeriGEOSS sin recursos) · WV-2 18-11-2020 · SAI: 31 dañadas + 221 potencialmente dañadas · <strong>PUNTOS, no polígono</strong> · solo zonas sin nubes (sin máscara de nubes para SAI) → conteo mínimo · GPKG EPSG:9377 · ver mejoras INVEMAR abajo</div>
-          </div>
-          <span class="status-badge s-ok">✅ en mano</span>
-        </li>
-        <li class="crit-item">
-          <div class="crit-dot"></div>
-          <div>
-            <div>Medios de vida: pesca, turismo</div>
-            <div class="crit-src">DANE GEIH + AUNAP SEPEC · Proximidad muelles/zonas pesca: ✅ SIGMA Caribe insular descargado</div>
-          </div>
-          <span class="status-badge s-warn">parcial</span>
+          <span class="status-badge s-warn">insumo</span>
         </li>
       </ul>
     </div>
@@ -479,79 +492,101 @@ body::before{
       <div class="dim-weight">35%</div>
       <div class="dim-badge">D2</div>
       <div class="dim-title">Viabilidad y potencial ecológico</div>
-      <div class="dim-desc">Qué áreas tienen más capacidad de recuperación del manglar y albergan hábitats de mayor valor. Peso propuesto: <strong>35 %</strong>. Comparte datos con InVEST CV.</div>
+      <div class="dim-desc">Dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema. Peso propuesto: <strong>35 %</strong>. <strong>10 componentes en 5 subcriterios</strong>, calculados como ráster de 10 m (01-12-2026); el peso de cada componente dentro de D2 va a su derecha.</div>
       <ul class="crit-list">
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Estado actual · 0,25</div></li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Extensión manglar actual — polígono 1:5.000</div>
-            <div class="crit-src">✅ DESCARGADO · SIGMA 2021 (1:5.000, imágenes dic 2020–jun 2021) · proyecto SeaFlower = San Andrés: 105 manglar (126,4 ha) + 85 deteriorado (8,5 ha) · proyecto BPIN = Providencia: 368 «manglar vivo» (14,0 ha) · áreas en CTM12 (+2,1 %) → SAI ≈ 132 ha reales · Geoportal SAI = capa INVEMAR–CORALINA 2016 (128 pol., 140,0 ha) · reconciliado 09-11 · islas confirmadas 10-11</div>
+            <div>Estructura del bosque <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,167</span></div>
+            <div class="crit-src">Parcelas INVEMAR (BDD, 17-11) · índice de área basal (frente a 61 m²/ha, Smith Channel), DAP, altura y árboles vivos, asignado por sector · cubre el 97 % del manglar de SAI y el 98 % de PRO · MangRes no recibido</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
+          <span class="status-badge s-warn">provisional</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Estado y estructura: densidad, DAP, altura (parcelas)</div>
-            <div class="crit-src">MangRes — NO RECIBIDO · no sustituible con lo descargado · más crítico del ACB</div>
+            <div>Tamaño del parche <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,083</span></div>
+            <div class="crit-src">SIGMA 2021 (1:5.000) · ha en escala logarítmica · SAI 78 parches, 132 ha; PRO 114 parches, 14 ha</div>
           </div>
-          <span class="status-badge s-err">🔴 CRÍTICO</span>
+          <span class="status-badge s-ok">✅ hecho</span>
+        </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Conectividad · 0,20</div></li>
+        <li class="crit-item">
+          <div class="crit-dot"></div>
+          <div>
+            <div>Cercanía a pastos marinos <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,10</span></div>
+            <div class="crit-src">INVEMAR DRM 2025, Seaflower 2022 y Geoportal SAI · 1 junto a la pradera → 0 a 500 m</div>
+          </div>
+          <span class="status-badge s-ok">✅ hecho</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Cambio de cobertura manglar — polígono (serie histórica espacial)</div>
-            <div class="crit-src">✅ DESCARGADO · SIGMA Caribe insular · cambio_coberturamanglar · 242 pol. · ráster ~10 m vectorizado, sin fechas ni metadatos · SAI: pérdida 13,7 / ganancia 22,1 / estable 140,0 ha (neto +8,4, contradice la serie 1:5.000) · Providencia: −76 % (Iota) · usar para localizar la pérdida, no para áreas · pedir fechas y método a INVEMAR</div>
+            <div>Cercanía a arrecifes <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,10</span></div>
+            <div class="crit-src">Coral estructural en geoformas someras (INVEMAR, CORALINA) · 1 → 0 a 2 km · el resto pasa a «coral disperso»</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
+          <span class="status-badge s-ok">✅ hecho</span>
+        </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Potencial de recuperación · 0,25</div></li>
+        <li class="crit-item">
+          <div class="crit-dot"></div>
+          <div>
+            <div>Espacio restaurable <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,125</span></div>
+            <div class="crit-src">Geomorfología CLIMARES apta (pantano de manglar 1; laguna y playón 0,9) sin manglar hoy y junto a los parches · SAI 63 ha; PRO 72 ha</div>
+          </div>
+          <span class="status-badge s-ok">✅ hecho</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>LULC cobertura/uso suelo SAI — polígono 1:5.000</div>
-            <div class="crit-src">✅ DESCARGADO · CLIMARES20 · Cobrt_SAI 884 polígonos · Corine LC · ortofoto IGAC 2008 · ⚠ una sola fecha (2008) — pedir corte 2019-22 a INVEMAR</div>
+            <div>Manglar perdido 2008 → 2021 <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,0625</span></div>
+            <div class="crit-src">Manglar de la cobertura CLIMARES 2008 que no está en SIGMA 2021 · SAI 45 ha; PRO ≈ 40 ha, sobre todo por Iota</div>
           </div>
-          <span class="status-badge s-warn">✅ parcial — 1 fecha</span>
+          <span class="status-badge s-ok">✅ hecho</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Pastos marinos, áreas coralinas, comunidades marinas</div>
-            <div class="crit-src">✅ DESCARGADO · Geoportal SAI · pastos (30) + coralinas (14) + comunidades (19) · formato válido para capa Natural Habitats CV</div>
+            <div>Pérdida reciente <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,0625</span></div>
+            <div class="crit-src">Capa de cambio de cobertura SIGMA (sin fechas ni método; en SAI 13,6 ha de pérdida y 22,1 de ganancia) · sentido abierto: suma, resta o no se usa</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
+          <span class="status-badge s-warn">decisión abierta</span>
+        </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Presión antrópica · 0,20 · resta</div></li>
+        <li class="crit-item">
+          <div class="crit-dot"></div>
+          <div>
+            <div>Presión antrópica <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,20</span></div>
+            <div class="crit-src">Cobertura CLIMARES 2008: 1 − naturalidad media en 250 m; y/o SIGMA: bandas a poblados, muelles, zonas de pesca y escuelas · se parecen poco en SAI (r = 0,12) y mucho en PRO (r = 0,84) · fuente abierta; muelles y pesca ya están en D1</div>
+          </div>
+          <span class="status-badge s-warn">decisión abierta</span>
+        </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Respaldo normativo · 0,10</div></li>
+        <li class="crit-item">
+          <div class="crit-dot"></div>
+          <div>
+            <div>Figuras de protección <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,067</span></div>
+            <div class="crit-src">PNR Old Point y Johnny Cay, PNN McBean, AMP Seaflower, Reserva de Biósfera · nivel 0–1 · el 95 % del manglar de SAI y el 34 % del de PRO tienen 0,7 o más</div>
+          </div>
+          <span class="status-badge s-ok">✅ hecho</span>
         </li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Geomorfología costera SAI — polígono</div>
-            <div class="crit-src">✅ DESCARGADO · CLIMARES20 · 124 polígonos · directo a capa Geomorphology de InVEST CV</div>
+            <div>Zona de recuperación (zonificación 2009) <span class="mono" style="color:var(--fg-muted);font-size:11.5px">· 0,033</span></div>
+            <div class="crit-src">Zonificación de manglar de CORALINA de 2009 · solo 5 ha del espacio restaurable en SAI y 4 ha en PRO · vigencia por confirmar con CORALINA</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
+          <span class="status-badge s-warn">por confirmar</span>
         </li>
+        <li class="crit-item" style="padding-top:10px"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-muted)">Referencia · no suma</div></li>
         <li class="crit-item">
           <div class="crit-dot"></div>
           <div>
-            <div>Áreas protegidas (AMP Seaflower, PNR Old Point, PNR Johnny Cay)</div>
-            <div class="crit-src">✅ DESCARGADO · Geoportal SAI · AMP (34) + PNR Old Point (15) + PNR Johnny Cay (4) + Reserva Biósfera (3)</div>
+            <div>Priorización de restauración de INVEMAR</div>
+            <div class="crit-src">30 sectores Ar1–Ar30, 22 criterios · pesos no publicados: con pesos iguales no reproduce sus clases · propuesta: solo para contrastar el resultado</div>
           </div>
-          <span class="status-badge s-ok">✅ en mano</span>
-        </li>
-        <li class="crit-item">
-          <div class="crit-dot"></div>
-          <div>
-            <div>Priorización de restauración por sector — polígono</div>
-            <div class="crit-src">✅ DESCARGADO · SIGMA · 30 sectores Ar1–Ar30 · atributos Alta/Media/Baja · 9 priorizados · ⚠ area_ha_ vs area_calc no cuadran — revisar · las ≈210 ha son área de sector o del archipiélago, no manglar de SAI · el modelo de priorización de INVEMAR (Hub, 10-11) usa capas como cambio_coberturamanglar como criterios (prior_rest y calificaci = puntuación del criterio): pedir resultado final y pesos</div>
-          </div>
-          <span class="status-badge s-ok">✅ en mano</span>
-        </li>
-        <li class="crit-item">
-          <div class="crit-dot"></div>
-          <div>
-            <div>Presiones sobre el manglar (proximidad centros poblados, muelles)</div>
-            <div class="crit-src">✅ DESCARGADO · SIGMA Caribe insular · proximidad a centros poblados, escuelas, muelles, zonas pesca · proxy de presión antrópica</div>
-          </div>
-          <span class="status-badge s-ok">✅ en mano</span>
+          <span class="status-badge s-warn">contraste</span>
         </li>
       </ul>
     </div>
@@ -611,7 +646,27 @@ body::before{
   <!-- WLC FORMULA -->
   <div class="delta-box" style="margin-bottom:24px">
     <div class="delta-formula">Score_WLC(píxel) = 0.45 × D1_norm + 0.35 × D2_norm + 0.20 × D3_norm</div>
-    <div class="delta-label">Pesos propuestos · se validan en el Taller 1 · 15–20 combinaciones de sensibilidad · CR &lt; 0.10 exigido</div>
+    <div class="delta-label">Pesos de partida · los definitivos, entre y dentro de dimensiones, salen de la encuesta a expertos (agregación AIJ, Forman y Peniwati 1998) · 15–20 combinaciones de sensibilidad · CR &lt; 0.10 exigido</div>
+  </div>
+
+  <!-- ENCUESTA Y AVISOS D1-D2 -->
+  <div class="card" style="margin-bottom:24px;border-left:3px solid var(--ahp)">
+    <div class="card-title">🗳 Encuesta AHP a expertos y decisiones abiertas de D1 y D2</div>
+    <div class="card-sub">Bloques publicados: <a href="https://louteiro.github.io/acb-manglares-sai/encuesta/" target="_blank" rel="noopener">D1</a> (28-11, 15–20 min) y <a href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2" target="_blank" rel="noopener">D2</a> (01-12, 20–25 min); D3 pendiente. Todo viene precargado con la propuesta del consultor; las respuestas se agregan con <span class="mono">agregar_ahp.py</span>.</div>
+    <table class="cv-table">
+      <thead><tr><th>Tema</th><th>Decisión</th><th>Propuesta</th></tr></thead>
+      <tbody>
+        <tr><td>D1 · Inundación</td><td>Actual, futura 2040 (CLIMARES) o AR6 a 2056; AR6 y CLIMARES 2040 miden lo mismo</td><td>Futura 2040</td></tr>
+        <tr><td>D1 · Exposición</td><td>La exposición de CLIMARES ya incluye la inundación: se usa la sensibilidad</td><td>Exposición solo como contraste</td></tr>
+        <tr><td>D1 · Iota</td><td>Criterio con peso bajo, solo validación o peso normal</td><td>Peso bajo (0,05)</td></tr>
+        <tr><td>D1–D2 · Muelles y pesca</td><td>Suman riesgo en D1 y restarían viabilidad en D2</td><td><span class="pill pill-warn">Abierta</span></td></tr>
+        <tr><td>D2 · Pérdida reciente</td><td>Suma, resta o no se usa hasta conocer fechas y método</td><td><span class="pill pill-warn">Abierta</span></td></tr>
+        <tr><td>D2 · Presión</td><td>Cobertura 2008, bandas SIGMA o la media de las dos</td><td><span class="pill pill-warn">Abierta</span></td></tr>
+        <tr><td>D2 · Respaldo normativo</td><td>En D2 o en D3; vigencia de la zonificación de 2009</td><td>D2; vigencia abierta</td></tr>
+        <tr><td>D2 · Priorización INVEMAR</td><td>Contraste, su parte ecológica o su prioridad por sector como componente</td><td>Solo contraste</td></tr>
+        <tr><td>D1 y D2 · Islas</td><td>Normalizar y priorizar San Andrés y Providencia juntas o por separado</td><td>D1: por separado · D2: abierta</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <!-- IOTA UNOSAT + MEJORAS INVEMAR -->
@@ -628,7 +683,7 @@ body::before{
         <tr><td>CloudMask</td><td>Providencia · 21-11-2020</td><td class="mono">1</td><td>Multipolígono</td><td>Excluir zona no analizada</td></tr>
       </tbody>
     </table>
-    <div style="font-size:12.5px;margin-bottom:14px"><strong>Cómo entra al AHP (D1):</strong> puntos → densidad kernel (dañada = 1, potencialmente dañada = 0,5; radio 100–150 m) o conteo por manzana MGN (577) → normalización 0–1. Peso bajo dentro de D1: es un conteo mínimo (solo zonas sin nubes) y solo mide edificaciones, no ecosistema. <strong>Limitaciones:</strong> (1) no hay máscara de nubes de SAI → no se sabe qué zonas no se analizaron (pedirla a UNOSAT, no a INVEMAR); (2) n = 31 dañadas en SAI es poco para validar el modelo hidrodinámico → la calibración fuerte sigue siendo Providencia.</div>
+    <div style="font-size:12.5px;margin-bottom:14px"><strong>Cómo entra al AHP (D1), calculado el 28-11:</strong> densidad con núcleo cuártico de 150 m (dañada = 1, potencialmente dañada = 0,5), tope en el percentil 99 (conjunto 8,05/ha; por isla, SAI 1,05 y PRO 9,67) y normalización 0–1. Peso propuesto 0,05 dentro de D1: es un conteo mínimo y solo mide edificaciones. <strong>Limitaciones:</strong> (1) en Providencia el 65 % de la isla (1.571 ha) quedó sin analizar por nubes, así que 0 no significa sin daño; en SAI no hay máscara de nubes; (2) con la normalización conjunta SAI queda casi en 0: hay que elegir entre la conjunta y la de cada isla; (3) n = 31 dañadas en SAI es poco para validar el modelo hidrodinámico → la calibración fuerte sigue siendo Providencia.</div>
     <div class="card-title" style="font-size:13.5px">Mejoras que puede aportar INVEMAR (llevar a la reunión del 10-11)</div>
     <table class="cv-table">
       <thead><tr><th>Mejora</th><th>Dato INVEMAR</th><th>Isla</th><th>Qué resuelve</th><th>Prior.</th></tr></thead>
@@ -1405,7 +1460,7 @@ body::before{
   </div>
 
   <div class="lg-dimh"><h2 style="color:var(--err)">D1 · Exposición y riesgo socioeconómico</h2><span>≈ 45 % · dónde la pérdida de manglar haría más daño</span></div>
-  <div class='lg-grid'><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Población por manzana (DANE 2018)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Personas expuestas que el manglar protege.</span></div><div class='lg-row'><span>Entra</span><span>Densidad hab/ha por manzana, rasterizada.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más población = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Censo 2018 sin población turística flotante.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Edificaciones y predios (UrbanoSAI)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Activos construidos expuestos.</span></div><div class='lg-row'><span>Entra</span><span>Densidad de huellas o % de área construida en una ventana.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más edificación = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Sin avalúos: es un proxy de valor por superficie.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Infraestructura crítica</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Servicios cuya pérdida tiene efecto en cadena (salud, vías, muelles, energía).</span></div><div class='lg-row'><span>Entra</span><span>Distancia o densidad, ponderada por tipo de activo.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más cerca = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Capas de la Gobernación vacías: OSM provisional.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Amenaza de inundación actual y futura</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Dónde llega el agua hoy y con nivel del mar más alto.</span></div><div class='lg-row'><span>Entra</span><span>Manchas reclasificadas en clases (fuera, futura, actual).</span></div><div class='lg-row'><span>Sentido</span><span>↑ dentro de la mancha = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Se solapa con el índice de InVEST CV: usar uno como criterio y el otro como contraste.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Erosión costera</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Franjas donde la costa ya retrocede y pierde protección.</span></div><div class='lg-row'><span>Entra</span><span>Distancia a tramos erosivos, clasificados por intensidad.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más cerca de erosión alta = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Capa de una sola fecha.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Exposición socioeconómica por manzana (MGN)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Índice compuesto de exposición social por manzana.</span></div><div class='lg-row'><span>Entra</span><span>Valor del índice normalizado.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más exposición = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Ya mezcla población y vivienda: usar este índice o las dos capas anteriores, no ambos.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Proyecciones del nivel del mar (AR6)</div><span class='chip chip-x'>Escenarios</span></div><div class='lg-row'><span>Aporta</span><span>Cuánto sube el mar a 10, 20 y 30 años.</span></div><div class='lg-row'><span>Entra</span><span>No entra al AHP: es casi uniforme en la isla y se usa en los escenarios de CV y F4.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Como criterio daría diferencias artificiales entre sitios.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Daños del huracán Iota (UNOSAT)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Daño observado en un evento real.</span></div><div class='lg-row'><span>Entra</span><span>Densidad kernel (dañada = 1, potencialmente dañada = 0,5).</span></div><div class='lg-row'><span>Sentido</span><span>↑ más daño = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Conteo mínimo (zonas con nubes sin analizar): peso bajo o solo validación.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Medios de vida (pesca, turismo)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Dependencia económica directa del ecosistema.</span></div><div class='lg-row'><span>Entra</span><span>Distancia a muelles, zonas de pesca y frentes turísticos.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más cerca = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Proxy espacial; no mide ingresos.</span></div></div></div>
+  <div class='lg-grid'><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Población por manzana (DANE 2018)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Personas expuestas que el manglar protege.</span></div><div class='lg-row'><span>Entra</span><span>Densidad hab/ha por manzana, rasterizada.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más población = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Censo 2018 sin población turística flotante.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Edificaciones (huellas OSM)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Activos construidos expuestos.</span></div><div class='lg-row'><span>Entra</span><span>Fracción de celda construida, suavizada σ 30 m (UrbanoSAI no usado).</span></div><div class='lg-row'><span>Sentido</span><span>↑ más edificación = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Sin avalúos: es un proxy de valor por superficie.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Infraestructura crítica</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Servicios cuya pérdida tiene efecto en cadena (salud, vías, muelles, energía).</span></div><div class='lg-row'><span>Entra</span><span>Densidad de OpenStreetMap ponderada por criticidad del tipo (aeropuerto, energía, agua, salud = 1 … gobierno 0,5), suavizada σ 50 m.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más infraestructura = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Capas de la Gobernación vacías: se usa OSM, más completo en SAI que en PRO.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Amenaza de inundación actual y futura</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Dónde llega el agua hoy y con nivel del mar más alto.</span></div><div class='lg-row'><span>Entra</span><span>Manchas reclasificadas en clases (fuera, futura, actual).</span></div><div class='lg-row'><span>Sentido</span><span>↑ dentro de la mancha = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Se solapa con el índice de InVEST CV: usar uno como criterio y el otro como contraste.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Erosión costera</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Franjas donde la costa ya retrocede y pierde protección.</span></div><div class='lg-row'><span>Entra</span><span>Distancia a tramos erosivos, clasificados por intensidad.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más cerca de erosión alta = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Capa de una sola fecha.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Exposición socioeconómica por manzana (MGN)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Índice compuesto de exposición social por manzana.</span></div><div class='lg-row'><span>Entra</span><span>Valor del índice normalizado.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más exposición = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Ya mezcla población y vivienda: usar este índice o las dos capas anteriores, no ambos.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Ascenso del nivel del mar AR6 (bañera)</div><span class='chip chip-r'>Referencia</span></div><div class='lg-row'><span>Aporta</span><span>Qué celdas quedan bajo el mar y en qué año (2036 a 2126).</span></div><div class='lg-row'><span>Entra</span><span>Versión espacial (28-11): año de inundación sobre el MDT, puntuado de 1 (2036) a 0,2 (2126). Hoy como contraste.</span></div><div class='lg-row'><span>Sentido</span><span>↑ se inunda antes = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Mide lo mismo que la inundación futura 2040 de CLIMARES: usar una de las dos. El MDT es poco preciso: indicador relativo.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Daños del huracán Iota (UNOSAT)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Daño observado en un evento real.</span></div><div class='lg-row'><span>Entra</span><span>Densidad kernel (dañada = 1, potencialmente dañada = 0,5).</span></div><div class='lg-row'><span>Sentido</span><span>↑ más daño = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Conteo mínimo (zonas con nubes sin analizar): peso bajo o solo validación.</span></div></div><div class='lg-card' style='--dc:var(--err)'><div class='lg-head'><div class='lg-name'>Medios de vida (pesca, turismo)</div><span class='chip chip-c'>Criterio ponderado</span></div><div class='lg-row'><span>Aporta</span><span>Dependencia económica directa del ecosistema.</span></div><div class='lg-row'><span>Entra</span><span>Distancia a muelles, zonas de pesca y frentes turísticos.</span></div><div class='lg-row'><span>Sentido</span><span>↑ más cerca = más prioridad.</span></div><div class='lg-row warn'><span>Cuidado</span><span>Proxy espacial; no mide ingresos.</span></div></div></div>
   <p class="carto-note">El índice de exposición de InVEST CV (por punto de costa) entra aquí como criterio de amenaza, agregado por sector; su diferencia entre escenarios (habitat_role) indica dónde el manglar reduce más la exposición.</p>
 
   <div class="lg-dimh"><h2 style="color:var(--ok)">D2 · Viabilidad y potencial ecológico</h2><span>≈ 35 % · dónde cabe restaurar y dónde funcionará</span></div>
@@ -1756,4 +1811,5 @@ function updateCounters(){
 }
 updateCounters();
 </script>
+
 
