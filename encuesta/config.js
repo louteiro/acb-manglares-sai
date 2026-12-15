@@ -6,7 +6,7 @@
  * CORREO: dirección a la que el experto envía el JSON si no hay ENDPOINT o si el envío falla.
  */
 window.CONFIG = {
-  ENDPOINT: "",
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbxHbmTLctdNgD5YJXSRmr21FkQybxAmC_c2Ei5LPrDgPHo-G00DyS2dO2xpO6LFC4836w/exec",
   CORREO: "luis.outeiro.ext@forliance.com",
   // Pestaña donde se piden los datos del experto (una sola vez); las demás los toman de ahí
   DATOS_EN: "dim",
