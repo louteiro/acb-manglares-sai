@@ -35,7 +35,7 @@ Valores por defecto de `D2_sintesis_pesos.json` (01-12-2026), que recoge lo fija
 - **Entre subcriterios (10 pares):** Estado actual, Conectividad, Potencial de recuperación, Presión antrópica (resta) y Respaldo normativo. Propuesta 0,25 / 0,20 / 0,25 / 0,20 / 0,10; con enteros de Saaty queda en 0,236 / 0,217 / 0,236 / 0,217 / 0,093 (RC 0,01).
 - **Dentro de los subcriterios:** estructura frente a tamaño de parche (2:1); pastos frente a arrecifes (1:1); espacio restaurable, manglar perdido 2008→2021 y pérdida reciente (2:1:1); figuras de protección frente a zona de recuperación de 2009 (2:1). Este reparto es una propuesta nueva de la encuesta.
 - **Dentro de las capas:** variables del índice estructural (4, iguales); fuentes de presión SIGMA (4, iguales); puntuaciones 0–1 de idoneidad geomorfológica, naturalidad de la cobertura 2008 y nivel de protección.
-- **13 decisiones** agrupadas por tema; las marcadas «abierta» no tienen propuesta (sentido de la pérdida reciente, fuente de presión, doble conteo de muelles y pesca con D1, escuelas, zonificación 2009, normalización por isla, Providencia).
+- **12 decisiones** agrupadas por tema; las marcadas «abierta» no tienen propuesta (sentido de la pérdida reciente, fuente de presión, doble conteo de muelles y pesca con D1, escuelas, zonificación 2009, normalización por isla, Providencia).
 - **11 parámetros opcionales:** área basal de referencia, umbral de idoneidad, radio de la presión por cobertura y distancias y rangos de los hábitats de InVEST.
 
 ## D3 en resumen

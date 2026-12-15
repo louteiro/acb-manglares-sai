@@ -214,16 +214,6 @@ window.BLOQUE = {
       ]
     },
     {
-      id: "mangres", tema: "Estado actual",
-      pregunta: "Cuando lleguen las parcelas de MangRes, ¿qué hacer con las de INVEMAR?",
-      opciones: [
-        { id: "sustituir", txt: "Sustituirlas por MangRes", propuesta: true },
-        { id: "combinar", txt: "Combinar las dos fuentes" },
-        { id: "invemar", txt: "Mantener INVEMAR" },
-        { id: "ns", txt: "No sé" }
-      ]
-    },
-    {
       id: "mar_geoformas", tema: "Conectividad",
       pregunta: "¿Qué coral debe contar como «arrecife» para la conectividad y la protección costera?",
       nota: "La propuesta solo cuenta como arrecife el coral en crestas, pináculos, terraza lagunar, parches y espolones; el resto pasa a «coral disperso», con menos peso en InVEST.",
@@ -321,7 +311,6 @@ window.BLOQUE = {
     {
       id: "providencia", tema: "Referencias y alcance",
       pregunta: "¿Debe Providencia entrar en la priorización de ACI?",
-      nota: "Pendiente de confirmar con los términos de referencia. Providencia perdió en torno al 75 % de su manglar con Iota.",
       opciones: [
         { id: "si", txt: "Sí" },
         { id: "no", txt: "No" },
@@ -334,7 +323,7 @@ window.BLOQUE = {
   // ── Parámetros (opcional) ─────────────────────────────────────────────────
   parametros: [
     { id: "est_ref_ab", nombre: "Área basal de un manglar maduro de referencia", v: 61, unidad: "m²/ha", min: 20, max: 100, paso: 1,
-      desc: "Valor de Smith Channel; puede estar sobreestimado por árboles de DAP mayor de 50 cm." },
+      desc: "Área basal de un bosque maduro, que sirve de referencia para valorar el desarrollo del resto." },
     { id: "geo_umbral_apta", nombre: "Idoneidad mínima para contar como espacio apto", v: 0.9, unidad: "0–1", min: 0.3, max: 1, paso: 0.05,
       desc: "Con 0,4 entraría el depósito de tormenta." },
     { id: "lulc_radio", nombre: "Radio del entorno para la presión por cobertura", v: 250, unidad: "m", min: 100, max: 500, paso: 25,
