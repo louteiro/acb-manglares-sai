@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webinar · Cómo responder la consulta a personas expertas · ACB Manglares San Andrés</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f6f8f7;--ink:#14231f;--muted:#5b6b66;--line:#dfe6e3;--accent:#1f6f5c;--accent-2:#2f8f77;--soft:#e6f2ee;--card:#fff;--warn:#9a6a00;--warn-bg:#fff6df;--d1:#1f6f5c;--d2:#2c7fa8;--d3:#b5762a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1a17;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+#escenario{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.deck{position:relative;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:64px 80px;display:none;flex-direction:column;overflow:hidden}
+.slide.activa{display:flex}
+.eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+h1{font-size:50px;line-height:1.1;margin:0 0 20px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:38px;line-height:1.15;margin:0 0 24px;font-weight:700;letter-spacing:-.01em}
+p{font-size:22px;line-height:1.5;margin:0 0 14px}
+.muted{color:var(--muted)}
+b{font-weight:600}
+.pie{position:absolute;left:80px;right:80px;bottom:28px;display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.franja{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--accent)}
+/* portada */
+.portada{background:linear-gradient(135deg,#123f35 0%,#1f6f5c 60%,#2f8f77 100%);color:#fff;justify-content:center}
+.portada .eyebrow{color:#bfe3d8}
+.portada p{color:#d9efe8;max-width:900px}
+.portada .pie{color:#bfe3d8}
+.raices{position:absolute;right:-40px;bottom:-30px;width:520px;opacity:.16}
+/* flujo */
+.flujo{display:flex;gap:14px;align-items:stretch;margin:18px 0 26px}
+.flujo .paso{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative}
+.flujo .paso b{display:block;font-size:19px;margin-bottom:6px}
+.flujo .paso span{font-size:16px;color:var(--muted);line-height:1.4;display:block}
+.flujo .paso.dest{border:2px solid var(--accent);background:var(--soft)}
+.flujo .flecha{align-self:center;font-size:26px;color:var(--accent);flex:0 0 auto}
+.flujo .paso span.num,.num{display:inline-grid;line-height:1;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:700;margin-bottom:8px;color:#fff}
+.callout{background:var(--card);border-left:6px solid var(--accent);border-radius:8px;padding:16px 22px;font-size:21px;line-height:1.45}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+/* dimensiones */
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+.dim{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:12px;padding:20px 22px}
+.dim .et{font-size:15px;font-weight:700;color:var(--c);letter-spacing:.06em}
+.dim h3{font-size:22px;margin:4px 0 10px;line-height:1.2}
+.dim .q{font-size:18px;font-weight:600;line-height:1.4;margin-bottom:10px}
+.dim .c{font-size:15.5px;color:var(--muted);line-height:1.45}
+/* fórmula */
+.formula{font-size:46px;font-weight:700;text-align:center;margin:20px 0 10px;letter-spacing:.01em}
+.formula .w{color:var(--accent);background:var(--soft);border-radius:8px;padding:0 8px}
+.formula sub{font-size:26px}
+.preg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.preg div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:17px;line-height:1.45}
+/* deslizador de ejemplo */
+.ejpar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin:8px 0 22px}
+.fila{display:grid;grid-template-columns:200px 1fr 200px;gap:20px;align-items:center}
+.lado{font-size:20px;font-weight:600}
+.lado.der{text-align:right}
+.pista{position:relative;height:10px;background:var(--line);border-radius:5px}
+.pista .rel{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--accent-2)}
+.pista .bola{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ticks{display:grid;grid-template-columns:repeat(17,1fr);margin:10px 0 0;font-size:14px;color:var(--muted);text-align:center}
+.lectura{text-align:center;font-size:20px;margin-top:16px}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.escala div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.35}
+.escala b{display:block;font-size:26px;color:var(--accent)}
+/* consistencia */
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:4px}
+.caja{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.caja h3{margin:0 0 10px;font-size:21px}
+.caja li{font-size:18.5px;line-height:1.55}
+.caja ul{margin:0;padding-left:22px}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:16px}
+.chip.ok{background:var(--soft);color:var(--accent)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+/* tabla */
+table{border-collapse:collapse;width:100%;font-size:18.5px;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+td .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;margin-right:10px}
+tr:last-child td{border-bottom:0}
+/* lista con iconos */
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.lista div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:17.5px;line-height:1.45}
+.lista div b{display:block;font-size:19.5px;margin-bottom:4px}
+.divisor{background:var(--accent);color:#fff;justify-content:center}
+.divisor .eyebrow{color:#bfe3d8}
+.divisor p{color:#d9efe8}
+.url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:21px;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:8px;display:inline-block}
+.url.claro{background:var(--soft);color:var(--accent)}
+/* controles y notas */
+.ctrl{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;font:13px Inter,system-ui,sans-serif;color:#cfe;z-index:5}
+.ctrl button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:6px;padding:7px 11px;font:inherit;cursor:pointer}
+.ctrl button:hover{background:rgba(255,255,255,.25)}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#fff;border-top:3px solid var(--accent);padding:14px 22px 52px;font-size:16px;line-height:1.55;display:none;z-index:4}
+#notas.ver{display:block}
+#notas h4{margin:0 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+aside.notas{display:none}
+body.video .ctrl{display:none}
+.ayuda{position:fixed;left:16px;bottom:14px;font:12px Inter,system-ui,sans-serif;color:#8fb3a8;z-index:5}
+body.video .ayuda{display:none}
+</style>
+</head>
+<body>
+<div id="escenario"><div class="deck" id="deck">
+
+<!-- 1 · Portada -->
+<section class="slide portada" data-titulo="Portada">
+  <svg class="raices" viewBox="0 0 200 160" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M100 10v60M100 70c-10 20-30 30-50 70M100 70c-5 25-12 45-15 70M100 70c5 25 12 45 15 70M100 70c10 20 30 30 50 70M100 40c-20-5-40 0-55 15M100 40c20-5 40 0 55 15M100 25c-15-10-35-10-45-2M100 25c15-10 35-10 45-2"/><path d="M10 150c30-8 60-8 90 0s60 8 90 0" stroke-width="2"/></svg>
+  <p class="eyebrow">Consulta a personas expertas · ACB Manglares San Andrés</p>
+  <h1>Cómo responder la encuesta de pesos<br>del análisis multicriterio</h1>
+  <p>Sesión informativa para priorizar las Áreas Críticas de Intervención (ACI) en los manglares del Archipiélago de San Andrés, Providencia y Santa Catalina.</p>
+  <div class="pie"><span>FORLIANCE · Iniciativa Internacional para el Clima (IKI)</span><span>Luis Rodríguez Outeiro, consultor · Diciembre de 2026</span></div>
+  <aside class="notas">Bienvenida. En esta sesión explicamos para qué sirve la consulta, cómo funciona la comparación por pares y hacemos un recorrido por la encuesta. Al final, resolvemos dudas.</aside>
+</section>
+
+<!-- 2 · El proyecto -->
+<section class="slide" data-titulo="El proyecto">
+  <div class="franja"></div>
+  <p class="eyebrow">El proyecto</p>
+  <h2>Un Análisis Costo-Beneficio de la restauración de manglar</h2>
+  <p class="muted">El ACB compara lo que cuesta restaurar o conservar el manglar con lo que se gana al hacerlo. Pero antes hay que decidir <b>dónde</b> intervenir.</p>
+  <div class="flujo">
+    <div class="paso dest"><span class="num">1</span><b>¿Dónde intervenir?</b><span>Selección de las Áreas Críticas de Intervención (ACI). <b style="display:inline;font-size:inherit;color:var(--accent)">Aquí entra esta consulta.</b></span></div>
+    <div class="flecha">→</div>
+    <div class="paso"><span class="num">2</span><b>¿Cuánto cuesta?</b><span>Costos de restaurar y mantener cada ACI.</span></div>
+    <div class="flecha">→</div>
+    <div class="paso"><span class="num">3</span><b>¿Cuánto se gana?</b><span>Daños evitados por inundación y erosión, carbono azul, pesca y otros servicios.</span></div>
+    <div class="flecha">→</div>
+    <div class="paso"><span class="num">4</span><b>Costo-beneficio</b><span>Comparación para orientar la inversión y la gestión pública.</span></div>
+  </div>
+  <div class="pie"><span>ACB de soluciones de Adaptación basada en Ecosistemas (AbE)</span><span>2</span></div>
+  <aside class="notas">El proyecto es un Análisis Costo-Beneficio de soluciones de Adaptación basada en Ecosistemas en los manglares del Archipiélago, financiado por la Iniciativa Internacional para el Clima (IKI). Compara lo que cuesta restaurar o conservar el manglar con lo que se gana. Pero el primer paso es decidir dónde intervenir: las Áreas Críticas de Intervención, o ACI. Esta consulta sirve para eso.</aside>
+</section>
+
+<!-- 3 · Cómo se eligen las ACI -->
+<section class="slide" data-titulo="Cómo se eligen las ACI">
+  <div class="franja"></div>
+  <p class="eyebrow">Cómo se eligen las ACI</p>
+  <h2>Un mapa de prioridades que se contrasta y se valida</h2>
+  <div class="flujo">
+    <div class="paso"><b>Capas de información</b><span>Población, amenazas costeras, estado del manglar, tenencia del suelo… en una rejilla de 10 m.</span></div>
+    <div class="flecha">→</div>
+    <div class="paso dest"><b>Índice multicriterio</b><span>Combina las capas según sus <b style="display:inline;font-size:inherit">pesos</b>. Método AHP-WLC.</span></div>
+    <div class="flecha">→</div>
+    <div class="paso"><b>Lista corta de ACI</b><span>Las zonas con el índice más alto.</span></div>
+    <div class="flecha">→</div>
+    <div class="paso"><b>Contraste</b><span>Prioridades de INVEMAR y modelo de vulnerabilidad costera (InVEST).</span></div>
+    <div class="flecha">→</div>
+    <div class="paso"><b>Taller de validación</b><span>Con actores del Archipiélago, enero de 2027.</span></div>
+  </div>
+  <div class="callout">Los pesos deciden qué zonas quedan arriba. Por eso no los fija solo el equipo consultor: <b>los definen las personas que mejor conocen el territorio</b>, con esta encuesta.</div>
+  <div class="pie"><span>AHP: proceso analítico jerárquico · WLC: combinación lineal ponderada</span><span>3</span></div>
+  <aside class="notas">Para elegir las ACI combinamos muchas capas de información en una rejilla de diez metros: población, amenazas costeras, estado del manglar, tenencia del suelo, entre otras. El índice multicriterio las suma según sus pesos. Las zonas con el índice más alto forman una lista corta, que contrastamos con las prioridades de INVEMAR y con el modelo de vulnerabilidad costera, y que se valida en el taller de enero de 2027. Los pesos deciden qué zonas quedan arriba, así que queremos que los definan quienes mejor conocen el territorio.</aside>
+</section>
+
+<!-- 4 · Tres dimensiones -->
+<section class="slide" data-titulo="Las tres dimensiones">
+  <div class="franja"></div>
+  <p class="eyebrow">Las tres dimensiones</p>
+  <h2>Cada dimensión responde a una pregunta distinta</h2>
+  <div class="dims">
+    <div class="dim" style="--c:var(--d1)"><div class="et">D1</div><h3>Exposición y riesgo socioeconómico</h3><div class="q">¿Dónde la pérdida de manglar causaría más daño a personas, bienes y medios de vida?</div><div class="c">Población, infraestructura, edificaciones, pesca y turismo; inundación y erosión; vulnerabilidad social; daños del huracán Iota.</div></div>
+    <div class="dim" style="--c:var(--d2)"><div class="et">D2</div><h3>Viabilidad y potencial ecológico</h3><div class="q">¿Dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</div><div class="c">Estado del manglar, conectividad con pastos y arrecifes, potencial de recuperación, presión antrópica, áreas protegidas.</div></div>
+    <div class="dim" style="--c:var(--d3)"><div class="et">D3</div><h3>Factibilidad de intervención</h3><div class="q">¿Dónde es realista intervenir?</div><div class="c">Marco normativo (POT y zonificación de manglar), tenencia del suelo, costo relativo del suelo, accesibilidad.</div></div>
+  </div>
+  <div class="pie"><span>Cada dimensión es un índice de 0 a 1</span><span>4</span></div>
+  <aside class="notas">Las capas se agrupan en tres dimensiones. D1, exposición y riesgo socioeconómico: dónde perder el manglar haría más daño a personas, bienes y medios de vida. D2, viabilidad y potencial ecológico: dónde la restauración tiene más probabilidades de funcionar y más aporta al ecosistema. D3, factibilidad de intervención: dónde es realista intervenir, por norma, tenencia, costo del suelo y acceso.</aside>
+</section>
+
+<!-- 5 · Fórmula -->
+<section class="slide" data-titulo="Qué decide usted">
+  <div class="franja"></div>
+  <p class="eyebrow">Qué decide usted</p>
+  <h2>Cuánto pesa cada dimensión en el índice final</h2>
+  <div class="formula">Índice = <span class="w">w<sub>1</sub></span>·D1 + <span class="w">w<sub>2</sub></span>·D2 + <span class="w">w<sub>3</sub></span>·D3</div>
+  <p class="muted" style="text-align:center">Los pesos <b>w</b> suman 100 %. Parten iguales (un tercio cada uno) y usted los ajusta según su criterio.</p>
+  <div class="preg">
+    <div>¿Restaurar donde se protege a mucha gente, aunque el manglar tenga menos probabilidades de prosperar, o donde prospera mejor aunque proteja a menos?</div>
+    <div>¿Un sitio muy necesario pero con la tenencia del suelo complicada debería quedar por debajo de uno menos necesario pero fácil de ejecutar?</div>
+    <div>¿El objetivo principal es reducir el riesgo para las personas, recuperar el ecosistema o lograr resultados rápidos y demostrables?</div>
+  </div>
+  <div class="pie"><span>Es una pregunta de criterio, no técnica: no hay respuestas correctas</span><span>5</span></div>
+  <aside class="notas">En cada celda, el índice final es la suma ponderada de las tres dimensiones. Lo que usted decide son esos pesos. Parten iguales, un tercio cada uno, y no mostramos ninguna propuesta del consultor para no condicionar la respuesta. Es una pregunta de criterio: estas tres preguntas pueden ayudar a pensar el reparto. Dentro de cada dimensión hay además pesos de sus capas, que se preguntan en las pestañas D1, D2 y D3.</aside>
+</section>
+
+<!-- 6 · Comparación por pares -->
+<section class="slide" data-titulo="Comparación por pares">
+  <div class="franja"></div>
+  <p class="eyebrow">El formato de las preguntas</p>
+  <h2>Comparar de dos en dos con un deslizador</h2>
+  <div class="ejpar">
+    <div class="fila">
+      <div class="lado">D1 · Exposición</div>
+      <div><div class="pista"><div class="rel" style="left:38.2%;right:50%"></div><div class="bola" style="left:38.2%"></div></div>
+        <div class="ticks"><span>9</span><span>·</span><span>7</span><span>·</span><span>5</span><span>·</span><span>3</span><span>·</span><span>1</span><span>·</span><span>3</span><span>·</span><span>5</span><span>·</span><span>7</span><span>·</span><span>9</span></div></div>
+      <div class="lado der">D2 · Viabilidad</div>
+    </div>
+    <div class="lectura">«<b>D1</b> es <b>moderadamente más importante</b> que D2» (3)</div>
+  </div>
+  <div class="escala">
+    <div><b>1</b>Igual de importantes</div><div><b>3</b>Moderadamente más importante</div><div><b>5</b>Fuertemente más importante</div><div><b>7</b>Muy fuertemente más importante</div><div><b>9</b>Extremadamente más importante</div>
+  </div>
+  <div class="pie"><span>Escala de Saaty (1980). Los valores pares son intermedios.</span><span>6</span></div>
+  <aside class="notas">Casi todas las preguntas comparan dos elementos. Mueva el deslizador hacia el que considere más importante. En el centro, los dos pesan igual; cuanto más lejos del centro, más importante. Debajo, la página traduce su elección a palabras, por ejemplo: D1 es moderadamente más importante que D2. La escala va de 1, igual de importantes, a 9, extremadamente más importante. A partir de todas sus comparaciones, la página calcula los pesos.</aside>
+</section>
+
+<!-- 7 · Consistencia -->
+<section class="slide" data-titulo="Consistencia">
+  <div class="franja"></div>
+  <p class="eyebrow">Coherencia de las respuestas</p>
+  <h2>La razón de consistencia (RC)</h2>
+  <div class="cons">
+    <div class="caja"><h3>Un ejemplo incoherente</h3><ul>
+      <li>D1 es más importante que D2</li><li>D2 es más importante que D3</li><li>… pero D3 es más importante que D1</li></ul>
+      <p style="font-size:18.5px;margin:14px 0 0" class="muted">Cuando hay tres o más elementos, los juicios deben ser razonablemente coherentes entre sí.</p></div>
+    <div class="caja"><h3>Qué hace la página</h3><ul>
+      <li>Calcula la RC mientras responde.</li>
+      <li><span class="chip ok">RC ≤ 0,10</span> juicios coherentes.</li>
+      <li><span class="chip warn">RC &gt; 0,10</span> señala el par que más se aparta y sugiere un valor.</li>
+      <li>Puede aceptar la sugerencia o mantener su juicio.</li></ul></div>
+  </div>
+  <div class="pie"><span>No es un examen: es una ayuda para revisar</span><span>7</span></div>
+  <aside class="notas">Cuando se comparan tres o más elementos, las respuestas deben ser razonablemente coherentes. Si dice que D1 es más importante que D2 y D2 más que D3, sería raro que D3 fuera más importante que D1. La página calcula la razón de consistencia mientras responde. Hasta 0,10 está bien. Si la supera, la página le señala el par que más se aparta y le sugiere un valor; puede aceptarlo o mantener su juicio.</aside>
+</section>
+
+<!-- 8 · Estructura -->
+<section class="slide" data-titulo="Partes de la encuesta">
+  <div class="franja"></div>
+  <p class="eyebrow">Partes de la encuesta</p>
+  <h2>Cinco pestañas: responda las de su especialidad</h2>
+  <table>
+    <thead><tr><th>Pestaña</th><th>Qué pregunta</th><th>Tiempo</th><th>Quién</th></tr></thead>
+    <tbody>
+      <tr><td><span class="n">1</span><b>Pesos de las dimensiones</b></td><td>Peso de D1, D2 y D3 en el índice final. Aquí se registran sus datos.</td><td>5–10 min</td><td><b>Todas las personas</b></td></tr>
+      <tr><td><span class="n">2</span><b>D1 · Exposición</b></td><td>Pesos de sus capas, puntuaciones y decisiones</td><td>15–20 min</td><td>Riesgo, sociedad, infraestructura</td></tr>
+      <tr><td><span class="n">3</span><b>D2 · Viabilidad ecológica</b></td><td>Pesos de sus capas, puntuaciones y decisiones</td><td>20–25 min</td><td>Ecología del manglar, ecosistemas</td></tr>
+      <tr><td><span class="n">4</span><b>D3 · Factibilidad</b></td><td>Pesos de sus capas, puntuaciones y decisiones</td><td>15–20 min</td><td>Norma, suelo, gestión</td></tr>
+      <tr><td><span class="n">5</span><b>Enviar</b></td><td>Revisa las partes respondidas y las envía juntas</td><td>1 min</td><td>Todas las personas</td></tr>
+    </tbody>
+  </table>
+  <div class="pie"><span>Puede responderlas en el orden que prefiera</span><span>8</span></div>
+  <aside class="notas">La encuesta tiene cinco pestañas. La primera, pesos de las dimensiones, la responden todas las personas y es donde se registran los datos. Después, D1, D2 y D3 preguntan por el detalle de cada dimensión: responda solo las que correspondan a su especialidad. Al final, la pestaña Enviar reúne todo y lo envía con un solo botón.</aside>
+</section>
+
+<!-- 9 · Divisor -->
+<section class="slide divisor" data-titulo="Recorrido">
+  <p class="eyebrow">Recorrido por la encuesta</p>
+  <h1>Veámosla paso a paso</h1>
+  <p><span class="url">louteiro.github.io/acb-manglares-sai/encuesta/</span></p>
+  <div class="pie" style="color:#bfe3d8"><span>Funciona en cualquier navegador; no hay que instalar nada</span><span>9</span></div>
+  <aside class="notas">Ahora vamos a la encuesta real. [En la sesión en directo: abrir el enlace y seguir el recorrido del vídeo: datos, tarjetas, deslizadores, consistencia, una pestaña de dimensión y el envío.]</aside>
+</section>
+
+<!-- 10 · Consejos -->
+<section class="slide" data-titulo="Consejos">
+  <div class="franja"></div>
+  <p class="eyebrow">Consejos prácticos</p>
+  <h2>Antes de empezar</h2>
+  <div class="lista">
+    <div><b>No hay respuestas correctas</b>Nos interesa su criterio, basado en su experiencia en el Archipiélago.</div>
+    <div><b>Se guarda sola</b>El borrador queda en su navegador: puede cerrar y seguir después, en el mismo equipo y navegador.</div>
+    <div><b>«Prefiero no opinar»</b>Márquelo en cualquier grupo que no domine: no cuenta en el promedio.</div>
+    <div><b>Confianza y comentarios</b>Indique su confianza (1–5) y explique sus razones o proponga datos mejores.</div>
+    <div><b>Propuestas precargadas en D1–D3</b>Puede dejarlas o moverlas. En la pestaña de dimensiones se parte de pesos iguales.</div>
+    <div><b>No olvide enviar</b>Al terminar, vaya a la pestaña «Enviar» y envíe las partes respondidas.</div>
+  </div>
+  <div class="pie"><span>Si cambia de dispositivo, tendrá que registrar sus datos de nuevo</span><span>10</span></div>
+  <aside class="notas">Algunos consejos. No hay respuestas correctas. El borrador se guarda solo en su navegador, así que puede retomarlo después en el mismo equipo. Si un grupo de preguntas no es de su especialidad, marque prefiero no opinar. Indique su confianza y deje comentarios: son muy útiles. En D1, D2 y D3 las preguntas vienen con la propuesta del consultor; en la de dimensiones se parte de pesos iguales. Y no olvide enviar al final.</aside>
+</section>
+
+<!-- 11 · Después -->
+<section class="slide" data-titulo="Qué pasa después">
+  <div class="franja"></div>
+  <p class="eyebrow">Qué pasa con sus respuestas</p>
+  <h2>De sus juicios al taller de validación</h2>
+  <div class="flujo">
+    <div class="paso"><span class="num">1</span><b>Se agregan</b><span>Se combinan los juicios de todas las personas expertas (media geométrica). En los informes solo se nombra a las instituciones participantes.</span></div>
+    <div class="flecha">→</div>
+    <div class="paso"><span class="num">2</span><b>Mapa de prioridades</b><span>Con los pesos agregados se calcula el índice y la lista corta de ACI.</span></div>
+    <div class="flecha">→</div>
+    <div class="paso"><span class="num">3</span><b>Contraste</b><span>Con las prioridades de INVEMAR y el modelo de vulnerabilidad costera.</span></div>
+    <div class="flecha">→</div>
+    <div class="paso dest"><span class="num">4</span><b>Taller, enero de 2027</b><span>Presentación y validación de las ACI con actores del Archipiélago.</span></div>
+  </div>
+  <div class="callout">Sus datos personales se tratan conforme a la Ley 1581 de 2012; sus respuestas individuales no se publican con su nombre.</div>
+  <div class="pie"><span>Análisis de sensibilidad con los pesos de cada persona experta</span><span>11</span></div>
+  <aside class="notas">¿Qué pasa con las respuestas? Se agregan las de todas las personas expertas; en los informes solo se nombra a las instituciones. Con los pesos agregados calculamos el mapa de prioridades y la lista corta de ACI, que contrastamos con INVEMAR y con el modelo de vulnerabilidad costera, y que presentaremos en el taller de enero de 2027.</aside>
+</section>
+
+<!-- 12 · Cierre -->
+<section class="slide portada" data-titulo="Gracias">
+  <p class="eyebrow">Muchas gracias</p>
+  <h1>Su experiencia define<br>dónde restaurar el manglar</h1>
+  <p>Encuesta:</p>
+  <p><span class="url">louteiro.github.io/acb-manglares-sai/encuesta/</span></p>
+  <p style="margin-top:14px">Para cualquier duda, escriba al equipo consultor respondiendo al correo de invitación.</p>
+  <div class="pie"><span>FORLIANCE · IKI</span><span>Luis Rodríguez Outeiro, consultor</span></div>
+  <aside class="notas">Muchas gracias por su tiempo. Su experiencia es la que define dónde restaurar. Si tiene dudas, escriba al equipo consultor respondiendo al correo de invitación.</aside>
+</section>
+
+</div></div>
+
+<div id="notas"><h4>Notas del orador</h4><div id="notas-txt"></div></div>
+<div class="ayuda">← → avanzar · N notas · F pantalla completa</div>
+<div class="ctrl"><button id="ant" aria-label="Anterior">←</button><span id="cont">1 / 12</span><button id="sig" aria-label="Siguiente">→</button><button id="bn">Notas</button><button id="bf">⛶</button></div>
+
+<script>
+(function () {
+  var S = [].slice.call(document.querySelectorAll(".slide")), i = 0;
+  var q = new URLSearchParams(location.search);
+  if (q.get("video")) document.body.classList.add("video");
+  var deck = document.getElementById("deck");
+  function ajustar() {
+    var w = window.innerWidth, h = window.innerHeight - (document.getElementById("notas").classList.contains("ver") ? document.getElementById("notas").offsetHeight : 0);
+    var k = Math.min(w / 1280, h / 720);
+    deck.style.transform = "scale(" + k + ")";
+    document.getElementById("escenario").style.bottom = (window.innerHeight - h) + "px";
+  }
+  function ir(n) {
+    i = Math.max(0, Math.min(S.length - 1, n));
+    S.forEach(function (s, k) { s.classList.toggle("activa", k === i); });
+    document.getElementById("cont").textContent = (i + 1) + " / " + S.length;
+    var a = S[i].querySelector("aside.notas");
+    document.getElementById("notas-txt").textContent = a ? a.textContent : "";
+    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); ir(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") ir(i - 1);
+    else if (e.key === "Home") ir(0);
+    else if (e.key === "End") ir(S.length - 1);
+    else if (e.key === "n" || e.key === "N") notas();
+    else if (e.key === "f" || e.key === "F") pantalla();
+  });
+  function notas() { document.getElementById("notas").classList.toggle("ver"); ajustar(); }
+  function pantalla() { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  document.getElementById("ant").onclick = function () { ir(i - 1); };
+  document.getElementById("sig").onclick = function () { ir(i + 1); };
+  document.getElementById("bn").onclick = notas;
+  document.getElementById("bf").onclick = pantalla;
+  window.addEventListener("resize", ajustar);
+  window.irA = ir;
+  ir((parseInt(q.get("s") || location.hash.slice(1), 10) || 1) - 1);
+  ajustar();
+})();
+</script>
+</body>
+</html>

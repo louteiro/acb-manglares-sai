@@ -14,6 +14,10 @@ Encuesta web estática (GitHub Pages) para que los expertos de INVEMAR, CORALINA
 
 Cada experto responde solo los bloques de su especialidad. Los bloques publicados se enlazan entre sí en la cabecera (`BLOQUES` en `config.js`). Los textos que cambian de un bloque a otro (nombres de los pasos, «bloque» o «subcriterio», introducciones de sección) se fijan en `textos` dentro de cada bloque; si se omiten, se usan los de D1.
 
+## Webinar para los participantes
+
+`encuesta/webinar/` (`https://louteiro.github.io/acb-manglares-sai/encuesta/webinar/`): vídeo subtitulado de unos 8 minutos (`webinar_encuesta.mp4`), presentación HTML con notas del orador (`presentacion.html`, teclas ← → N F) y guion para grabar una versión con voz (`guion.md`). El vídeo muestra la encuesta tal como estaba el 15-12-2026: si cambian las preguntas o el envío, conviene regrabarlo.
+
 ## Pesos de las dimensiones en resumen
 
 Pestaña aparte (`bloques/dim.js`) en la que cada experto decide cuánto pesa cada dimensión en el índice final: `Índice = w₁·D1 + w₂·D2 + w₃·D3`. **No se da por supuesto el 45 / 35 / 20 del Plan de Trabajo**: los tres juicios parten de 1 (un tercio cada una) y no se muestra ninguna marca de «propuesta del consultor» (`sin_propuesta: true`), para no anclar la respuesta.
