@@ -100,7 +100,7 @@ Enlace: https://louteiro.github.io/acb-manglares-sai/encuesta/
    Cuando termine las partes que quiera responder, vaya a «Enviar». Verá el estado de cada parte: no empezada, en curso o revisada.
 
 18. *[Bajar hasta el botón «Enviar».]*  
-   Marque las partes respondidas, pulse «Enviar» y siga las indicaciones que aparecen en pantalla. Puede volver a enviar si cambia algo.
+   Marque las partes respondidas y pulse «Enviar»: sus respuestas llegan directamente al equipo consultor. Puede volver a enviar si cambia algo.
 
 ## Diapositiva 10 · Consejos
 
