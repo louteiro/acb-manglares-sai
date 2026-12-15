@@ -24,7 +24,7 @@ window.BLOQUE = {
 
   intro: [
     "D2 es una de las tres dimensiones del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</b> D1 (exposición y riesgo socioeconómico) y D3 (factibilidad de intervención) tienen sus propias pestañas. Cuánto pesa cada dimensión en el índice final lo deciden los expertos en la pestaña «Pesos de las dimensiones».",
-    "D2 combina 10 componentes, agrupados en 5 subcriterios, en un índice de 0 a 1 sobre una rejilla de 10 m. Las capas proceden de SIGMA 2021 (INVEMAR), las parcelas de monitoreo de INVEMAR, CLIMARES (cobertura de 2008 y geomorfología), los hábitats marinos de INVEMAR-SIAM y del Geoportal de San Andrés, y las áreas protegidas y la zonificación de manglar de 2009. Las parcelas de MangRes aún no se han recibido; mientras tanto, la estructura del bosque se estima con las parcelas de INVEMAR.",
+    "D2 combina 10 componentes, agrupados en 5 subcriterios, en un índice de 0 a 1.",
     "Las preguntas ya vienen respondidas con la propuesta del consultor: puede dejarlas como están o moverlas tanto como quiera. No hay respuestas correctas. Algunas decisiones están <b>abiertas</b>: no tienen propuesta porque el consultor quiere conocer primero el criterio de los expertos."
   ],
 
@@ -48,11 +48,11 @@ window.BLOQUE = {
       titulo: "Importancia de los cinco subcriterios de D2",
       pregunta: "Para decidir dónde la restauración de manglar tiene más probabilidad de éxito y más valor ecológico, ¿cuál de los dos subcriterios es más importante, y cuánto más?",
       items: [
-        { id: "estado", nombre: "Estado actual del manglar", desc: "Cuán sano y estructurado está el bosque que queda (parcelas) y el tamaño del parche." },
+        { id: "estado", nombre: "Estado actual del manglar", desc: "Cuán sano y desarrollado está el bosque que queda, y el tamaño del parche." },
         { id: "conectividad", nombre: "Conectividad ecosistémica", desc: "Cercanía a pastos marinos y arrecifes: el continuo manglar–pasto–arrecife." },
-        { id: "potencial", nombre: "Potencial de recuperación", desc: "Espacio geomorfológicamente apto, manglar perdido desde 2008 y pérdida reciente." },
-        { id: "presion", nombre: "Presión antrópica (resta)", desc: "Uso del suelo artificial o agrícola y cercanía a poblados, muelles y zonas de pesca." },
-        { id: "respaldo", nombre: "Respaldo normativo", desc: "Áreas protegidas y zona de recuperación de la zonificación de manglar. Ver la decisión sobre si pertenece a D2 o a D3." }
+        { id: "potencial", nombre: "Potencial de recuperación", desc: "Espacio apto para que el manglar se recupere y zonas donde se ha perdido." },
+        { id: "presion", nombre: "Presión antrópica (resta)", desc: "Usos del suelo y actividades humanas cercanas que presionan el manglar." },
+        { id: "respaldo", nombre: "Respaldo normativo", desc: "Protección ambiental de la zona. Ver la decisión sobre si pertenece a D2 o a D3." }
       ],
       juicios: { "estado|conectividad": 1, "estado|potencial": 1, "estado|presion": 1, "estado|respaldo": 3,
                  "conectividad|potencial": 1, "conectividad|presion": 1, "conectividad|respaldo": 2,
@@ -63,8 +63,8 @@ window.BLOQUE = {
       titulo: "Dentro de Estado actual del manglar",
       pregunta: "Para valorar el estado del manglar, ¿qué indica mejor la viabilidad, y cuánto más?",
       items: [
-        { id: "estructura", nombre: "Estructura del bosque", desc: "Índice de área basal, DAP, altura y árboles vivos de las parcelas de INVEMAR, asignado a cada parche por sector. Cubre el 97 % del manglar de San Andrés y el 98 % del de Providencia." },
-        { id: "parche", nombre: "Tamaño del parche", desc: "Hectáreas del parche continuo (SIGMA 2021), en escala logarítmica. San Andrés: 78 parches, 132 ha; Providencia: 114 parches, 14 ha." }
+        { id: "estructura", nombre: "Estructura del bosque", desc: "Desarrollo del bosque: tamaño y altura de los árboles y proporción de árboles vivos." },
+        { id: "parche", nombre: "Tamaño del parche", desc: "Tamaño del parche continuo de manglar." }
       ],
       juicios: { "estructura|parche": 2 }
     },
@@ -73,8 +73,8 @@ window.BLOQUE = {
       titulo: "Dentro de Conectividad ecosistémica",
       pregunta: "Para la conectividad del manglar con el medio marino, ¿qué hábitat cercano es más importante, y cuánto más?",
       items: [
-        { id: "pasto", nombre: "Pastos marinos", desc: "Cercanía a praderas (INVEMAR DRM 2025, Seaflower 2022, Geoportal). Vale 1 junto a la pradera y 0 a 500 m." },
-        { id: "arrecife", nombre: "Arrecifes", desc: "Cercanía a coral estructural en geoformas someras (INVEMAR, CORALINA). Vale 1 junto al arrecife y 0 a 2 km." }
+        { id: "pasto", nombre: "Pastos marinos", desc: "Cercanía a praderas de pastos marinos." },
+        { id: "arrecife", nombre: "Arrecifes", desc: "Cercanía a arrecifes de coral." }
       ],
       juicios: { "pasto|arrecife": 1 }
     },
@@ -83,9 +83,9 @@ window.BLOQUE = {
       titulo: "Dentro de Potencial de recuperación",
       pregunta: "Para valorar el potencial de recuperación, ¿qué componente es más importante, y cuánto más?",
       items: [
-        { id: "restaurable", nombre: "Espacio restaurable", desc: "Terreno con geomorfología apta (pantano de manglar, laguna costera, playón) sin manglar hoy, junto a los parches. San Andrés: 63 ha; Providencia: 72 ha." },
-        { id: "perdido", nombre: "Manglar perdido 2008→2021", desc: "Manglar en la cobertura CLIMARES 2008 que no está en SIGMA 2021. San Andrés: 45 ha; Providencia: unas 40 ha, sobre todo por Iota." },
-        { id: "reciente", nombre: "Pérdida reciente", desc: "Proximidad a la pérdida que localiza la capa de cambio de cobertura de SIGMA (sin fechas ni método). Su sentido, suma o resta, se pregunta en «Decisiones»." }
+        { id: "restaurable", nombre: "Espacio restaurable", desc: "Terreno apto para el manglar, sin manglar hoy, junto a los parches existentes." },
+        { id: "perdido", nombre: "Manglar perdido 2008→2021", desc: "Zonas que tenían manglar en el pasado y hoy no lo tienen." },
+        { id: "reciente", nombre: "Pérdida reciente", desc: "Cercanía a zonas con pérdida reciente de manglar. Si suma o resta se pregunta en «Decisiones»." }
       ],
       juicios: { "restaurable|perdido": 2, "restaurable|reciente": 2, "perdido|reciente": 1 }
     },
@@ -94,8 +94,8 @@ window.BLOQUE = {
       titulo: "Dentro de Respaldo normativo",
       pregunta: "Para el respaldo normativo, ¿qué es más relevante, y cuánto más?",
       items: [
-        { id: "proteccion", nombre: "Figuras de protección", desc: "Nivel de protección de 0 a 1: PNR Old Point y Johnny Cay, PNN McBean, AMP Seaflower, Reserva de Biósfera. El 95 % del manglar de San Andrés y el 34 % del de Providencia tienen un nivel de 0,7 o más." },
-        { id: "recuperacion", nombre: "Zona de recuperación (2009)", desc: "Zona de recuperación de la zonificación de manglar de CORALINA de 2009. Solo 5 ha del espacio restaurable caen en ella en San Andrés y 4 ha en Providencia." }
+        { id: "proteccion", nombre: "Figuras de protección", desc: "Grado de protección ambiental (parques, áreas marinas protegidas, Reserva de Biósfera)." },
+        { id: "recuperacion", nombre: "Zona de recuperación (2009)", desc: "Zonas destinadas a la recuperación del manglar en la zonificación ambiental." }
       ],
       juicios: { "proteccion|recuperacion": 2 }
     },
@@ -104,7 +104,7 @@ window.BLOQUE = {
       titulo: "Estructura del bosque: variables del índice",
       pregunta: "En el índice estructural de las parcelas, ¿qué variable indica mejor un manglar sano, y cuánto más?",
       items: [
-        { id: "ab", nombre: "Área basal", desc: "m²/ha, frente a 61 m²/ha de un bosque maduro de referencia (Smith Channel)." },
+        { id: "ab", nombre: "Área basal", desc: "Área basal: superficie ocupada por los troncos, comparada con un bosque maduro de referencia." },
         { id: "dap", nombre: "DAP medio", desc: "Diámetro medio de los árboles de 2,5 cm o más." },
         { id: "altura", nombre: "Altura media", desc: "Altura media del dosel en la parcela." },
         { id: "vivos", nombre: "Árboles vivos", desc: "1 − proporción de árboles muertos en pie." }
@@ -116,10 +116,10 @@ window.BLOQUE = {
       titulo: "Presión antrópica (SIGMA): fuentes de presión",
       pregunta: "Si se usa la presión por proximidad de SIGMA, ¿qué fuente presiona más al manglar, y cuánto más?",
       items: [
-        { id: "centros", nombre: "Centros poblados", desc: "Bandas de distancia; llega a 0 a 1 km. En San Andrés casi todo el manglar está a menos de 500 m." },
-        { id: "muelles", nombre: "Muelles", desc: "Llega a 0 a 3 km. Ya cuenta en D1 como medio de vida." },
-        { id: "pesca", nombre: "Zonas de pesca media-alta", desc: "Llega a 0 a 3 km. Ya cuenta en D1 como medio de vida." },
-        { id: "escuelas", nombre: "Escuelas", desc: "Llega a 0 a 1,5 km. INVEMAR la trata como beneficio social, no como presión." }
+        { id: "centros", nombre: "Centros poblados", desc: "Cercanía a centros poblados." },
+        { id: "muelles", nombre: "Muelles", desc: "Cercanía a muelles." },
+        { id: "pesca", nombre: "Zonas de pesca media-alta", desc: "Cercanía a zonas de pesca." },
+        { id: "escuelas", nombre: "Escuelas", desc: "Cercanía a escuelas." }
       ],
       juicios: { "centros|muelles": 1, "centros|pesca": 1, "centros|escuelas": 1, "muelles|pesca": 1, "muelles|escuelas": 1, "pesca|escuelas": 1 }
     }
@@ -134,7 +134,7 @@ window.BLOQUE = {
     { id: "perdido", nombre: "Manglar perdido 2008→2021", bloque: "potencial" },
     { id: "reciente", nombre: "Pérdida reciente", bloque: "potencial" },
     { id: "presion", nombre: "Presión antrópica", bloque: "presion",
-      desc: "Resta. Cobertura artificial y agrícola alrededor (CLIMARES 2008) y/o cercanía a poblados, muelles, zonas de pesca y escuelas (SIGMA)." },
+      desc: "Resta: usos del suelo y actividades humanas cercanas que presionan el manglar." },
     { id: "proteccion", nombre: "Figuras de protección", bloque: "respaldo" },
     { id: "recuperacion", nombre: "Zona de recuperación (2009)", bloque: "respaldo" }
   ],

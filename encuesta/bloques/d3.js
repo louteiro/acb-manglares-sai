@@ -27,8 +27,7 @@ window.BLOQUE = {
 
   intro: [
     "D3 es la tercera dimensión del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde es realista intervenir?</b> No mide dónde hace más falta (eso lo hacen D1, exposición, y D2, viabilidad ecológica), sino qué permite la norma, quién es dueño del suelo, cuánto cuesta ese suelo y si se llega bien al sitio. Cuánto pesa cada dimensión en el índice final lo deciden los expertos en la pestaña «Pesos de las dimensiones».",
-    "D3 combina 5 componentes, agrupados en 4 subcriterios, en un índice de 0 a 1 sobre una rejilla de 10 m, con una rejilla por isla. Las capas proceden del Geoportal de la Gobernación (catastro predial 2025 con matrícula y avalúo, POT 2023, construcciones, vías, playas y borde litoral), de las determinantes ambientales de CORALINA, de la zonificación de manglar de 2009 de INVEMAR-SIGMA y, en Providencia, de OpenStreetMap. Ningún servicio público dice si un predio es raizal, privado o del Estado: la tenencia se deduce del código predial, de la matrícula y de la superposición con playas y borde litoral, que son bienes de uso público (Decreto-Ley 2324 de 1984).",
-    "<b>Providencia tiene menos datos.</b> Su catastro no trae matrícula ni avalúo y no hay capa pública de su EOT: el costo queda fuera y el suelo de protección se sustituye por las determinantes de CORALINA. Cómo tratar esos vacíos se pregunta en «Decisiones».",
+    "D3 combina 5 componentes, agrupados en 4 subcriterios, en un índice de 0 a 1.",
     "Las preguntas ya vienen respondidas con la propuesta del consultor: puede dejarlas como están o moverlas tanto como quiera. No hay respuestas correctas."
   ],
 
@@ -52,10 +51,10 @@ window.BLOQUE = {
       titulo: "Importancia de los cuatro subcriterios de D3",
       pregunta: "Para decidir dónde es realista intervenir en el manglar, ¿cuál de los dos subcriterios es más importante, y cuánto más?",
       items: [
-        { id: "normativo", nombre: "Marco normativo y planificación", desc: "Qué permite la norma en cada sitio: suelo de protección del POT (determinante ambiental adoptado) y zonificación de manglar de 2009, usada como criterio técnico porque no consta adoptada por el Ministerio de Ambiente." },
-        { id: "tenencia", nombre: "Tenencia del suelo", desc: "Quién es el titular y si hay conflicto con bienes de uso público; sin acuerdo con el titular no hay obra. Clases: bien de uso público, titulado, sin matrícula, titulado sobre playa, propiedad horizontal. El 14 % de los predios de San Andrés y el 22 % de los que tocan el manglar no tienen matrícula." },
-        { id: "costo", nombre: "Costo relativo del suelo", desc: "Avalúo catastral por m² (escala logarítmica, invertida: el suelo más barato vale 1), como aproximación al costo de comprar o compensar el suelo. El costo de la obra se calcula aparte, en la Fase 3. Sin dato en Providencia." },
-        { id: "acceso", nombre: "Accesibilidad operativa", desc: "Cercanía a la red vial, para la logística de personal, plántulas y materiales: vale 1 sobre la vía y 0 a 500 m. Vías de la Gobernación en San Andrés y de OpenStreetMap en Providencia." }
+        { id: "normativo", nombre: "Marco normativo y planificación", desc: "Qué permite la normativa ambiental y de ordenamiento en cada sitio." },
+        { id: "tenencia", nombre: "Tenencia del suelo", desc: "Quién es titular del suelo. Sin acuerdo con el titular no hay intervención." },
+        { id: "costo", nombre: "Costo relativo del suelo", desc: "Valor relativo del suelo, como aproximación al costo de adquirirlo o compensarlo." },
+        { id: "acceso", nombre: "Accesibilidad operativa", desc: "Cercanía a la red vial, para la logística de la obra." }
       ],
       juicios: { "normativo|tenencia": 1, "normativo|costo": 2, "normativo|acceso": 2,
                  "tenencia|costo": 2, "tenencia|acceso": 2, "costo|acceso": 1 }
@@ -65,8 +64,8 @@ window.BLOQUE = {
       titulo: "Dentro de Marco normativo y planificación",
       pregunta: "Para valorar si la norma permite intervenir, ¿qué es más determinante, y cuánto más? La propuesta parte de que pesan igual; mueva el deslizador hacia el lado que considere más importante.",
       items: [
-        { id: "zonif", nombre: "Zonificación de manglar (2009)", desc: "Zonas de preservación, recuperación y uso sostenible del estudio de CORALINA-INVEMAR (SIGMA): 202 polígonos en San Andrés y 122 en Providencia. Es un estudio técnico sin acto de adopción del Ministerio de Ambiente identificado (Res. 1263 de 2018, arts. 10, 11 y 20; Ley 2243 de 2022, art. 4): se usa como criterio técnico de priorización, no como restricción normativa. Si se hubiera adoptado, ya habría superado la vigencia máxima de 10 años." },
-        { id: "pot", nombre: "Suelo de protección del POT", desc: "Predios marcados como protección en el POT de San Andrés (2023) y elemento de la ecoestructura que protegen (manglar, humedal, borde litoral…). Es una norma adoptada y determinante ambiental (Ley 2243, art. 4; Res. 1263, art. 9). En Providencia se sustituye por las determinantes de CORALINA." }
+        { id: "zonif", nombre: "Zonificación de manglar (2009)", desc: "Categorías de manejo del manglar (preservación, recuperación, uso sostenible) de la zonificación ambiental." },
+        { id: "pot", nombre: "Suelo de protección del POT", desc: "Suelo de protección del ordenamiento territorial." }
       ],
       juicios: { "zonif|pot": 1 }
     }
@@ -76,11 +75,11 @@ window.BLOQUE = {
     { id: "zonif", nombre: "Zonificación de manglar (2009)", bloque: "normativo" },
     { id: "pot", nombre: "Suelo de protección (POT)", bloque: "normativo" },
     { id: "tenencia", nombre: "Clase de tenencia", bloque: "tenencia",
-      desc: "Bien de uso público, predio titulado, sin matrícula, titulado sobre playa o en propiedad horizontal. El 14 % de los predios de San Andrés y el 22 % de los que tocan el manglar no tienen matrícula." },
+      desc: "Quién es titular del suelo. Sin acuerdo con el titular no hay intervención." },
     { id: "costo", nombre: "Avalúo por m² (invertido)", bloque: "costo",
-      desc: "Logaritmo del avalúo catastral por m², recortado entre los percentiles 5 y 95 e invertido: el suelo más barato vale 1. Fuera de predio vale 1. Sin dato en Providencia." },
+      desc: "Valor relativo del suelo, como aproximación al costo de adquirirlo o compensarlo." },
     { id: "acceso", nombre: "Cercanía a vías", bloque: "acceso",
-      desc: "Vale 1 sobre la vía y llega a 0 a 500 m. Vías de la Gobernación en San Andrés y de OpenStreetMap en Providencia." }
+      desc: "Cercanía a la red vial, para la logística de la obra." }
   ],
   // Propuesta exacta del consultor (subcriterio × reparto interno propuesto)
   pesos_script: { zonif: 0.15, pot: 0.15, tenencia: 0.30, costo: 0.20, acceso: 0.20 },

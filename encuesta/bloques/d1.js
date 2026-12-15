@@ -18,11 +18,10 @@ window.BLOQUE = {
   titulo: "D1 · Exposición y riesgo socioeconómico",
   subtitulo: "Bloque 1 de 3 del análisis multicriterio (AHP-WLC) para seleccionar las Áreas Críticas de Intervención (ACI)",
   minutos: "15–20",
-  mapa: "img/D1_indice_mapa.png",
 
   intro: [
     "D1 es una de las tres dimensiones del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde la pérdida de manglar causaría más daño a las personas, los bienes y los medios de vida?</b> D2 (viabilidad ecológica) y D3 (factibilidad de intervención) tienen sus propias pestañas. Cuánto pesa cada dimensión en el índice final lo deciden los expertos en la pestaña «Pesos de las dimensiones».",
-    "D1 combina 8 capas en un índice de 0 a 1 sobre una rejilla de 10 m. Le pedimos su criterio experto sobre cuánto debe pesar cada capa. Las preguntas ya vienen respondidas con la propuesta del consultor: puede dejarlas como están o moverlas tanto como quiera. No hay respuestas correctas."
+    "D1 combina 8 capas en un índice de 0 a 1. Le pedimos su criterio experto sobre cuánto debe pesar cada capa. Las preguntas ya vienen respondidas con la propuesta del consultor: puede dejarlas como están o moverlas tanto como quiera. No hay respuestas correctas."
   ],
 
   // ── Jerarquía: niveles de comparación por pares ───────────────────────────
@@ -35,7 +34,7 @@ window.BLOQUE = {
         { id: "exposicion", nombre: "Exposición", desc: "Qué hay en juego: personas, infraestructura, edificaciones y medios de vida." },
         { id: "amenaza", nombre: "Amenaza", desc: "Hasta dónde llega el peligro costero: inundación y erosión." },
         { id: "vulnerabilidad", nombre: "Vulnerabilidad", desc: "Cuán afectada se vería la población por sus condiciones sociales y económicas." },
-        { id: "impacto", nombre: "Impacto histórico", desc: "Daño real observado en un evento: el huracán Iota (2020)." }
+        { id: "impacto", nombre: "Impacto histórico", desc: "Daño observado en un evento real: el huracán Iota (2020)." }
       ],
       juicios: { "exposicion|amenaza": 2, "exposicion|vulnerabilidad": 7, "exposicion|impacto": 8,
                  "amenaza|vulnerabilidad": 4, "amenaza|impacto": 5, "vulnerabilidad|impacto": 3 }
@@ -45,10 +44,10 @@ window.BLOQUE = {
       titulo: "Dentro de Exposición",
       pregunta: "Dentro del bloque Exposición, ¿cuál de las dos capas indica mejor lo que se perdería, y cuánto más?",
       items: [
-        { id: "poblacion", nombre: "Población", desc: "Habitantes por manzana (DANE, censo 2018). No incluye la población turística flotante." },
-        { id: "infraestructura", nombre: "Infraestructura crítica", desc: "Aeropuerto, energía, agua, salud, puertos, vías… ponderados por criticidad (OpenStreetMap)." },
-        { id: "edificaciones", nombre: "Edificaciones", desc: "Superficie construida (huellas de edificaciones). Aproxima los bienes expuestos; no hay avalúos." },
-        { id: "medios_vida", nombre: "Medios de vida", desc: "Cercanía a muelles y zonas de pesca, y a alojamientos y playas. Es un proxy espacial: no mide ingresos." }
+        { id: "poblacion", nombre: "Población", desc: "Número de personas que viven en cada zona." },
+        { id: "infraestructura", nombre: "Infraestructura crítica", desc: "Equipamientos y redes esenciales (aeropuerto, energía, agua, salud, puertos, vías), según su importancia para la isla." },
+        { id: "edificaciones", nombre: "Edificaciones", desc: "Superficie construida: aproxima los bienes expuestos." },
+        { id: "medios_vida", nombre: "Medios de vida", desc: "Cercanía a los lugares de los que dependen la pesca y el turismo." }
       ],
       juicios: { "poblacion|infraestructura": 1, "poblacion|edificaciones": 2, "poblacion|medios_vida": 2,
                  "infraestructura|edificaciones": 2, "infraestructura|medios_vida": 2, "edificaciones|medios_vida": 1 }
@@ -58,8 +57,8 @@ window.BLOQUE = {
       titulo: "Dentro de Amenaza",
       pregunta: "Dentro del bloque Amenaza, ¿cuál de los dos peligros es más relevante para priorizar la restauración, y cuánto más?",
       items: [
-        { id: "inundacion", nombre: "Inundación", desc: "Zonas inundables por oleaje extremo, ascenso del nivel del mar, lluvia y humedales (INVEMAR, CLIMARES; actual y 2040)." },
-        { id: "erosion", nombre: "Erosión costera", desc: "Franja de 50 m de tierra junto a tramos con erosión alta, media o baja (INVEMAR, CLIMARES)." }
+        { id: "inundacion", nombre: "Inundación", desc: "Zonas expuestas a inundación costera, por lluvia o por ascenso del nivel del mar." },
+        { id: "erosion", nombre: "Erosión costera", desc: "Franja de costa afectada por erosión." }
       ],
       juicios: { "inundacion|erosion": 2 }
     },
@@ -78,8 +77,8 @@ window.BLOQUE = {
       titulo: "Pesca: muelles frente a zonas de pesca",
       pregunta: "Para la pesca, ¿qué refleja mejor la dependencia de la costa?",
       items: [
-        { id: "muelles", nombre: "Cercanía a muelles", desc: "1 en el muelle y baja linealmente hasta 0 a 3 km (OpenStreetMap)." },
-        { id: "zonas", nombre: "Zonas de pesca media-alta", desc: "Bandas de calificación de INVEMAR (SIGMA Caribe insular)." }
+        { id: "muelles", nombre: "Cercanía a muelles", desc: "Cercanía a los muelles." },
+        { id: "zonas", nombre: "Zonas de pesca media-alta", desc: "Cercanía a las zonas de pesca más importantes." }
       ],
       juicios: { "muelles|zonas": 1 }
     },
@@ -88,8 +87,8 @@ window.BLOQUE = {
       titulo: "Turismo: alojamientos frente a playas",
       pregunta: "Para el turismo, ¿qué refleja mejor lo que se perdería?",
       items: [
-        { id: "alojamientos", nombre: "Alojamientos", desc: "Densidad de hoteles, posadas y hostales en un radio de 300 m." },
-        { id: "playas", nombre: "Cercanía a playas", desc: "1 en la playa y baja hasta 0 a 500 m." }
+        { id: "alojamientos", nombre: "Alojamientos", desc: "Concentración de hoteles, posadas y hostales." },
+        { id: "playas", nombre: "Cercanía a playas", desc: "Cercanía a las playas." }
       ],
       juicios: { "alojamientos|playas": 1 }
     }
@@ -105,9 +104,9 @@ window.BLOQUE = {
     { id: "inundacion", nombre: "Inundación", bloque: "amenaza" },
     { id: "erosion", nombre: "Erosión costera", bloque: "amenaza" },
     { id: "sensibilidad", nombre: "Sensibilidad socioeconómica", bloque: "vulnerabilidad",
-      desc: "Índice de sensibilidad socioeconómica por manzana de INVEMAR (CLIMARES)." },
+      desc: "Condiciones sociales y económicas que hacen a la población más o menos sensible a un evento." },
     { id: "iota", nombre: "Daños del huracán Iota", bloque: "impacto",
-      desc: "Densidad de edificaciones dañadas (UNOSAT). En Providencia el 65 % de la isla quedó sin analizar por nubes." }
+      desc: "Daños en edificaciones registrados tras el huracán Iota (2020)." }
   ],
   // Pesos del script, para mostrar la referencia exacta
   pesos_script: { poblacion: 0.20, infraestructura: 0.15, edificaciones: 0.10, medios_vida: 0.10,

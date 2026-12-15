@@ -18,46 +18,43 @@ window.BLOQUE = {
   pasos: ["inicio", "entre"],
 
   intro: [
-    "Esta consulta ayuda a elegir las <b>Áreas Críticas de Intervención (ACI)</b>: los sitios de San Andrés y Providencia donde restaurar manglar. Para cada uno de esos sitios, el Análisis Costo-Beneficio (ACB) comparará después lo que cuesta restaurar con lo que se gana: daños evitados por inundación y erosión, carbono azul y otros servicios del manglar.",
-    "La priorización combina tres dimensiones, cada una calculada como un índice de 0 a 1 sobre una rejilla de 10 m. Esta pestaña pregunta <b>cuánto debe pesar cada dimensión en la decisión final</b>. Es una pregunta de criterio, no técnica: refleja qué considera usted más importante al elegir dónde invertir en restauración. No hay respuestas correctas.",
-    "Las tres dimensiones parten con el mismo peso (un tercio cada una). Mueva los deslizadores según su criterio. Cada dimensión tiene además su propia pestaña con el detalle de sus capas (D1, D2 y D3, en la cabecera); puede responderlas antes o después de esta, en el orden que prefiera."
+    "Esta consulta ayuda a elegir las <b>Áreas Críticas de Intervención (ACI)</b>: los sitios de San Andrés y Providencia donde se propone restaurar manglar. Esos sitios se evaluarán después en el Análisis Costo-Beneficio (ACB).",
+    "La priorización combina tres dimensiones. Esta pestaña pregunta <b>cuánto debe pesar cada una en la decisión final</b>. Es una pregunta de criterio, no técnica: refleja qué considera usted más importante al elegir dónde restaurar. No hay respuestas correctas.",
+    "Las tres dimensiones parten con el mismo peso (un tercio cada una). Mueva los deslizadores según su criterio. Cada dimensión tiene además su propia pestaña (D1, D2 y D3, en la cabecera); puede responderlas antes o después de esta, en el orden que prefiera."
   ],
 
   tarjetas: [
     {
       titulo: "Cómo se combinan",
-      html: "<p>En cada celda de 10 m, el índice final es la suma ponderada de las tres dimensiones:</p>" +
+      html: "<p>Cada dimensión se expresa como un índice de 0 a 1 en cada punto del territorio. El índice final es su suma ponderada:</p>" +
         "<p style='text-align:center;font-size:17px;margin:14px 0'><b>Índice = w<sub>1</sub>·D1 + w<sub>2</sub>·D2 + w<sub>3</sub>·D3</b>, con w<sub>1</sub> + w<sub>2</sub> + w<sub>3</sub> = 1</p>" +
-        "<p>Los pesos w son los que usted propone aquí. Las zonas con el índice más alto pasan a la lista corta de ACI candidatas, que se contrastan con las prioridades de restauración de INVEMAR, con el modelo de vulnerabilidad costera (InVEST) y con los actores en el taller de validación.</p>" +
+        "<p>Los pesos w son los que usted propone aquí. Las zonas con el índice más alto pasan a una lista de candidatas, que se revisa con los actores antes de elegir las ACI.</p>" +
         "<p class='nota' style='margin:0'>La suma ponderada es compensatoria: un valor alto en una dimensión puede compensar uno bajo en otra.</p>"
     },
     {
       titulo: "D1 · Exposición y riesgo socioeconómico",
-      html: "<p><b>Pregunta: ¿dónde la pérdida de manglar causaría más daño a las personas, los bienes y los medios de vida?</b></p>" +
-        "<p>Combina 8 capas en cuatro bloques: <b>exposición</b> (población, infraestructura crítica, edificaciones, medios de vida de pesca y turismo), <b>amenaza</b> (inundación y erosión costera, INVEMAR), <b>vulnerabilidad</b> (sensibilidad socioeconómica) e <b>impacto histórico</b> (daños del huracán Iota en 2020).</p>" +
-        "<p><b>Relación con el ACB:</b> es la dimensión más ligada al beneficio principal del análisis, los daños evitados. Restaurar frente a zonas densas protege a más gente y más bienes.</p>" +
-        "<p class='nota' style='margin:0'><b>Si le da más peso:</b> se priorizan los manglares junto a barrios, hoteles e infraestructura, aunque el manglar esté más degradado o la intervención sea más difícil.</p>"
+      html: "<p><b>¿Dónde la pérdida de manglar causaría más daño a las personas, los bienes y los medios de vida?</b></p>" +
+        "<p>Tiene en cuenta lo que está expuesto (población, infraestructura, edificaciones y actividades como la pesca y el turismo), la amenaza de inundación y erosión costera, la vulnerabilidad de la población y los daños de eventos pasados.</p>" +
+        "<p class='nota' style='margin:0'><b>Si le da más peso:</b> se priorizan los manglares que protegen a más gente y más bienes, aunque estén más degradados o sea más difícil intervenir.</p>"
     },
     {
       titulo: "D2 · Viabilidad y potencial ecológico",
-      html: "<p><b>Pregunta: ¿dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</b></p>" +
-        "<p>Combina cinco subcriterios: <b>estado actual del manglar</b> (estructura del bosque en las parcelas de INVEMAR y tamaño del parche), <b>conectividad</b> con pastos marinos y arrecifes, <b>potencial de recuperación</b> (espacio geomorfológicamente apto y manglar perdido desde 2008), <b>presión antrópica</b> (resta) y <b>respaldo normativo</b> (áreas protegidas).</p>" +
-        "<p><b>Relación con el ACB:</b> condiciona que la restauración funcione y, por tanto, que los beneficios lleguen: protección costera, carbono azul y hábitat.</p>" +
-        "<p class='nota' style='margin:0'><b>Si le da más peso:</b> se priorizan los sitios donde el manglar tiene más probabilidades de prosperar y conecta mejor con el resto del ecosistema, aunque protejan a menos población.</p>"
+      html: "<p><b>¿Dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</b></p>" +
+        "<p>Tiene en cuenta el estado actual del manglar, su conexión con pastos marinos y arrecifes, el espacio disponible para que se recupere, la presión humana del entorno y la protección ambiental de la zona.</p>" +
+        "<p class='nota' style='margin:0'><b>Si le da más peso:</b> se priorizan los sitios donde el manglar tiene más probabilidades de prosperar, aunque protejan a menos población.</p>"
     },
     {
       titulo: "D3 · Factibilidad de intervención",
-      html: "<p><b>Pregunta: ¿dónde es realista intervenir?</b></p>" +
-        "<p>Combina cuatro subcriterios: <b>marco normativo</b> (suelo de protección del POT y zonificación de manglar de 2009), <b>tenencia del suelo</b> (bien de uso público, titulado, sin matrícula…), <b>costo relativo del suelo</b> (avalúo catastral) y <b>accesibilidad</b> (cercanía a vías).</p>" +
-        "<p><b>Relación con el ACB:</b> se relaciona con los costos y con la posibilidad real de ejecutar la obra. El costo de la restauración en sí se calcula aparte, en la Fase 3.</p>" +
-        "<p class='nota' style='margin:0'><b>Si le da más peso:</b> se priorizan los sitios fáciles de ejecutar (suelo público, norma favorable, buen acceso), aunque no sean los que más hacen falta ni los de mayor potencial ecológico.</p>"
+      html: "<p><b>¿Dónde es realista intervenir?</b></p>" +
+        "<p>Tiene en cuenta lo que permite la normativa, la tenencia del suelo, su costo relativo y la accesibilidad del sitio.</p>" +
+        "<p class='nota' style='margin:0'><b>Si le da más peso:</b> se priorizan los sitios más fáciles de ejecutar, aunque no sean los que más hacen falta ni los de mayor potencial ecológico.</p>"
     },
     {
       titulo: "Para pensar el reparto",
       html: "<ul style='margin:0;padding-left:20px'>" +
         "<li>¿Es preferible restaurar donde se protege a mucha gente aunque el manglar tenga menos probabilidades de prosperar, o donde prospera mejor aunque proteja a menos?</li>" +
-        "<li>¿Un sitio muy necesario pero con la tenencia del suelo complicada debería quedar por debajo de uno menos necesario pero fácil de ejecutar?</li>" +
-        "<li>¿El objetivo principal del proyecto es reducir el riesgo para las personas, recuperar el ecosistema o lograr resultados rápidos y demostrables?</li>" +
+        "<li>¿Un sitio muy necesario pero difícil de ejecutar debería quedar por debajo de uno menos necesario pero fácil?</li>" +
+        "<li>¿El objetivo principal es reducir el riesgo para las personas, recuperar el ecosistema o lograr resultados rápidos y demostrables?</li>" +
         "</ul>"
     }
   ],
