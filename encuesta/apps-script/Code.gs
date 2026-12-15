@@ -9,6 +9,7 @@
  *     Autorice los permisos y copie la URL que termina en /exec.
  *  4. Pegue esa URL en encuesta/config.js (ENDPOINT) y suba el cambio a GitHub.
  *  5. Pruebe abriendo la URL /exec en el navegador: debe responder «ok».
+ *  Con AVISO, cada respuesta envía además un correo a esa dirección.
  *
  * Cada envío añade una fila en la pestaña «respuestas_<bloque>» (p. ej., respuestas_D1) con un resumen en columnas
  * (pesos globales, RC, decisiones…) y la respuesta completa en la columna «json».
@@ -17,6 +18,8 @@
  * implementación (Implementar → Gestionar implementaciones → Editar → Nueva versión).
  */
 var HOJA = "respuestas";
+// Correo que recibe un aviso con cada respuesta (déjelo vacío para no recibir avisos)
+var AVISO = "luis.outeiro.ext@forliance.com";
 var MAX_BYTES = 200000;
 
 function doPost(e) {
@@ -44,6 +47,7 @@ function doPost(e) {
       sh.setFrozenRows(1);
     }
     sh.appendRow(cab.map(function (k) { return fila[k] === undefined ? "" : fila[k]; }));
+    avisar(d, ss, nombre);
     return salida("ok");
   } catch (err) {
     return salida("error: " + err);
@@ -53,6 +57,18 @@ function doPost(e) {
 }
 
 function doGet() { return salida("ok"); }
+
+// Aviso por correo de cada respuesta; si falla, la respuesta ya está guardada igualmente
+function avisar(d, ss, pestana) {
+  if (!AVISO) return;
+  try {
+    var r = d.resumen || {};
+    MailApp.sendEmail(AVISO,
+      "Encuesta AHP · nueva respuesta " + d.bloque + " · " + (r.nombre || "sin nombre"),
+      "Parte: " + d.bloque + "\nNombre: " + (r.nombre || "") + "\nInstitución: " + (r.institucion || "") +
+      "\n\nGuardada en la pestaña «" + pestana + "» de la hoja:\n" + ss.getUrl());
+  } catch (err) { /* sin aviso */ }
+}
 
 // Evita que un texto empiece por =, +, - o @ y se interprete como fórmula
 function limpiar(v) {
