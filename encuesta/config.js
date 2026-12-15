@@ -7,7 +7,7 @@
  */
 window.CONFIG = {
   ENDPOINT: "",
-  CORREO: "",
+  CORREO: "luis.outeiro.ext@forliance.com",
   // Pestaña donde se piden los datos del experto (una sola vez); las demás los toman de ahí
   DATOS_EN: "dim",
   // Pestaña de envío centralizado: todas las partes se envían juntas desde aquí
