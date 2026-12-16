@@ -43,11 +43,11 @@ La pregunta del proyecto es sencilla: ¿compensa invertir en restaurar y conserv
 
 ## Diapositiva 5 · Fases del proyecto
 
-El proyecto tiene seis fases. La primera, el diagnóstico de la situación actual, ya está en marcha. Ahora estamos en la segunda: elegir tres Áreas Críticas de Intervención, o ACI, que son los sitios donde se estudiará en detalle la restauración. Después se calcularán sus costos, se modelará cuánto reducen la inundación y el oleaje, se valorará ese beneficio en dinero y, al final, se hará el análisis costo-beneficio con recomendaciones de inversión. Las ACI se presentarán y validarán en un taller con actores del Archipiélago en enero de 2027. Todo lo que viene después se calcula sobre esas tres áreas, por eso esta elección es tan importante.
+El proyecto tiene seis fases. La primera, el diagnóstico de la situación actual, ya está en marcha. Ahora estamos en la segunda: elegir tres Áreas Críticas de Intervención, o ACI, que son los sitios donde se estudiará en detalle la restauración. Después se calcularán sus costos, se modelará cuánto reducen la inundación y el oleaje, se valorará ese beneficio en dinero y, al final, se hará el análisis costo-beneficio con recomendaciones de inversión. Las ACI se presentarán y validarán en un taller con actores del Archipiélago, que esperamos realizar en febrero de 2027. Todo lo que viene después se calcula sobre esas tres áreas, por eso esta elección es tan importante.
 
 ## Diapositiva 6 · Cómo se eligen las ACI
 
-Para elegir las ACI combinamos muchas capas de información en una rejilla de diez metros: población, amenazas costeras, estado del manglar, tenencia del suelo, entre otras. El índice multicriterio las suma según sus pesos. Las zonas con el índice más alto forman una lista corta, de la que saldrán las tres ACI, que contrastamos con las prioridades de INVEMAR y con el modelo de vulnerabilidad costera, y que se valida en el taller de enero de 2027. Los pesos deciden qué zonas quedan arriba, así que queremos que los definan quienes mejor conocen el territorio. Por eso le escribimos: por su experiencia, su criterio es clave para que la priorización refleje la realidad del Archipiélago.
+Para elegir las ACI combinamos muchas capas de información en una rejilla de diez metros: población, amenazas costeras, estado del manglar, tenencia del suelo, entre otras. El índice multicriterio las suma según sus pesos. Las zonas con el índice más alto forman una lista corta, de la que saldrán las tres ACI, que contrastamos con las prioridades de INVEMAR y con el modelo de vulnerabilidad costera, y que se validará en el taller que esperamos realizar en febrero de 2027. Los pesos deciden qué zonas quedan arriba, así que queremos que los definan quienes mejor conocen el territorio. Por eso le escribimos: por su experiencia, su criterio es clave para que la priorización refleje la realidad del Archipiélago.
 
 ## Diapositiva 7 · Las tres dimensiones
 
@@ -131,7 +131,7 @@ Algunos consejos. No hay respuestas correctas. El borrador se guarda solo en su 
 
 ## Diapositiva 14 · Qué pasa después
 
-¿Qué pasa con las respuestas? Se agregan las de todas las personas expertas; en los informes solo se nombra a las instituciones. Con los pesos agregados calculamos el mapa de prioridades y la lista corta de ACI, que contrastamos con INVEMAR y con el modelo de vulnerabilidad costera, y que presentaremos en el taller de enero de 2027.
+¿Qué pasa con las respuestas? Se agregan las de todas las personas expertas; en los informes solo se nombra a las instituciones. Con los pesos agregados calculamos el mapa de prioridades y la lista corta de ACI, que contrastamos con INVEMAR y con el modelo de vulnerabilidad costera, y que presentaremos en el taller que esperamos realizar en febrero de 2027.
 
 ## Diapositiva 15 · Gracias
 
