@@ -2,7 +2,7 @@
 
 Consulta a personas expertas · ACB Manglares San Andrés (FORLIANCE / IKI)
 
-Duración aproximada: 8 minutos. Texto pensado para leerse en voz alta sobre la presentación (`presentacion.html`) y la encuesta real. El vídeo subtitulado (`webinar_encuesta.mp4`) sigue este mismo guion.
+Duración aproximada: 10 minutos. Texto pensado para leerse en voz alta sobre la presentación (`presentacion.html`) y la encuesta real. El vídeo narrado (`webinar_encuesta.mp4`, voz sintética) sigue este mismo guion.
 
 **Para grabarlo con su voz:** abra `presentacion.html` a pantalla completa (tecla F), pulse N para ver estas notas debajo y grabe la pantalla con OBS, Loom o similar. En la diapositiva 9, cambie a la encuesta y siga el recorrido; después vuelva a la diapositiva 10. Para el recorrido conviene usar una ventana privada, para empezar con la encuesta vacía.
 
@@ -26,7 +26,7 @@ Las capas se agrupan en tres dimensiones. D1, exposición y riesgo socioeconómi
 
 ## Diapositiva 5 · Qué decide usted
 
-En cada celda, el índice final es la suma ponderada de las tres dimensiones. Lo que usted decide son esos pesos. Parten iguales, un tercio cada uno, y no mostramos ninguna propuesta del consultor para no condicionar la respuesta. Es una pregunta de criterio: estas tres preguntas pueden ayudar a pensar el reparto. Dentro de cada dimensión hay además pesos de sus capas, que se preguntan en las pestañas D1, D2 y D3.
+En cada celda, el índice final es la suma ponderada de las tres dimensiones. Lo que usted decide son esos pesos. Parten iguales, un tercio cada uno, y no mostramos ninguna propuesta del consultor para no condicionar la respuesta. Es una pregunta de criterio: estas tres preguntas pueden ayudar a pensar el reparto. Dentro de cada dimensión hay además pesos de sus bloques y capas, que se preguntan en las pestañas D1, D2 y D3.
 
 ## Diapositiva 6 · Comparación por pares
 
@@ -38,7 +38,7 @@ Cuando se comparan tres o más elementos, las respuestas deben ser razonablement
 
 ## Diapositiva 8 · Partes de la encuesta
 
-La encuesta tiene cinco pestañas. La primera, pesos de las dimensiones, la responden todas las personas y es donde se registran los datos. Después, D1, D2 y D3 preguntan por el detalle de cada dimensión: responda solo las que correspondan a su especialidad. Al final, la pestaña Enviar reúne todo y lo envía con un solo botón.
+La encuesta tiene cinco pestañas. La primera, pesos de las dimensiones, la responden todas las personas y es donde se registran los datos. Tiene tres comparaciones. Después, D1, D2 y D3 preguntan por el detalle de cada dimensión: primero el peso de sus bloques y luego el de las capas dentro de cada bloque. Responda solo las que correspondan a su especialidad. Al final, la pestaña Enviar reúne todo y lo envía con un solo botón.
 
 ## Diapositiva 9 · Recorrido
 
@@ -55,7 +55,7 @@ Enlace: https://louteiro.github.io/acb-manglares-sai/encuesta/
    Empiece por sus datos: nombre, institución y la autorización para tratar sus datos. Se piden solo aquí y valen para todas las pestañas.
 
 3. *[Bajar hasta las tarjetas de D1, D2 y D3.]*  
-   Luego, unas tarjetas explican cada dimensión: la pregunta a la que responde, qué capas combina, su relación con el ACB y qué ocurre si le da más peso.
+   Luego, unas tarjetas explican cada dimensión: la pregunta a la que responde, qué capas combina y qué ocurre si le da más peso.
 
 4. *[Bajar hasta «Cómo se responde».]*  
    Al final de la presentación se recuerda cómo se responde: la escala de 1 a 9 y la razón de consistencia.
@@ -72,39 +72,33 @@ Enlace: https://louteiro.github.io/acb-manglares-sai/encuesta/
 8. *[Mover el par D2–D3 hacia D3 hasta que la RC salga en rojo; mostrar la sugerencia y devolverlo.]*  
    Si los juicios se contradicen, la RC supera 0,10. La página señala el par que más se aparta y sugiere un valor: puede aceptarlo o mantener su juicio.
 
-9. *[Elegir la confianza y escribir un comentario.]*  
-   Indique su confianza en estos juicios y, si quiere, explique sus razones. Si el tema no es de su especialidad, marque «Prefiero no opinar».
+9. *[Desplegar «Añadir un comentario» y escribir uno.]*  
+   Si quiere explicar sus razones, despliegue «Añadir un comentario». Y si una comparación no es de su especialidad, marque «Prefiero no opinar».
 
 10. *[Bajar al final de la página.]*  
-   Al final de la página, sus respuestas quedan guardadas en el navegador. Desde aquí puede seguir con D1, D2 o D3, o ir a la pestaña «Enviar».
+   Al terminar, sus respuestas quedan guardadas en el navegador. No hace falta enviarlas ahora: puede seguir con D1, D2 o D3 y enviarlo todo junto al final.
 
 11. *[Abrir la pestaña «D1 · Exposición».]*  
-   En D1, D2 y D3 ya no se piden los datos: la página indica con qué nombre responde. Cada pestaña presenta primero sus capas y el peso propuesto.
+   En D1, D2 y D3 ya no se piden los datos. Cada pestaña empieza explicando su dimensión y los bloques que la forman.
 
 12. *[Pasar a «Entre bloques».]*  
-   Aquí los deslizadores vienen colocados en la propuesta del consultor. Puede dejarlos como están o moverlos.
+   En «Entre bloques» se compara la importancia de los bloques. Aquí los deslizadores vienen colocados en la propuesta del consultor: puede dejarlos como están o moverlos.
 
 13. *[Bajar hasta las barras de pesos.]*  
    En las barras, una marca gris indica la propuesta del consultor, para que vea cuánto se aparta su respuesta.
 
-14. *[Ir a «Dentro de las capas».]*  
-   En «Dentro de las capas» hay también puntuaciones de 0 a 1: por ejemplo, cuánto pesa cada causa de inundación. Se ajustan con un deslizador.
+14. *[Pasar a «Dentro de los bloques».]*  
+   En «Dentro de los bloques» se repite el ejercicio con las capas de cada bloque. Los bloques que tienen una sola capa no necesitan comparación.
 
-15. *[Ir a «Decisiones».]*  
-   En «Decisiones» se eligen opciones metodológicas. La opción marcada como «propuesta» es la del consultor; elija la que considere mejor.
-
-16. *[Ir a «Resumen».]*  
-   El «Resumen» muestra sus pesos finales. Las respuestas se guardan; no hace falta enviarlas parte por parte.
-
-17. *[Abrir la pestaña «Enviar».]*  
+15. *[Abrir la pestaña «Enviar».]*  
    Cuando termine las partes que quiera responder, vaya a «Enviar». Verá el estado de cada parte: no empezada, en curso o revisada.
 
-18. *[Bajar hasta el botón «Enviar».]*  
-   Marque las partes respondidas y pulse «Enviar»: sus respuestas llegan directamente al equipo consultor. Puede volver a enviar si cambia algo.
+16. *[Bajar hasta el botón «Enviar».]*  
+   Marque las partes respondidas y pulse «Enviar»: se envían todas juntas y llegan directamente al equipo consultor. Puede volver a enviar si cambia algo.
 
 ## Diapositiva 10 · Consejos
 
-Algunos consejos. No hay respuestas correctas. El borrador se guarda solo en su navegador, así que puede retomarlo después en el mismo equipo. Si un grupo de preguntas no es de su especialidad, marque prefiero no opinar. Indique su confianza y deje comentarios: son muy útiles. En D1, D2 y D3 las preguntas vienen con la propuesta del consultor; en la de dimensiones se parte de pesos iguales. Y no olvide enviar al final.
+Algunos consejos. No hay respuestas correctas. El borrador se guarda solo en su navegador, así que puede retomarlo después en el mismo equipo. Si una comparación no es de su especialidad, marque prefiero no opinar. Y si quiere explicar sus razones, despliegue el comentario: es opcional, pero muy útil. En D1, D2 y D3 las preguntas vienen con la propuesta del consultor; en la de dimensiones se parte de pesos iguales. Y no olvide enviar al final.
 
 ## Diapositiva 11 · Qué pasa después
 
