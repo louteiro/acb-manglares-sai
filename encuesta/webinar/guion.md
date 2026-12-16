@@ -39,7 +39,7 @@ Gracias por dedicarnos este tiempo. Es posible que sea la primera vez que oye ha
 
 ## Diapositiva 4 · AbE y ACB
 
-La pregunta del proyecto es sencilla: ¿compensa invertir en restaurar y conservar el manglar? Es lo que se llama Adaptación basada en Ecosistemas: usar la naturaleza para reducir los riesgos del cambio climático, en lugar de, o además de, construir obras. Para responder, el Análisis Costo-Beneficio compara dos escenarios, sin intervención y con intervención. En los costos entra restaurar, mantener y vigilar. En los beneficios, los daños por inundación y erosión que se evitan, el carbono azul y la pesca. Todo se calcula a treinta, cincuenta y cien años. El resultado servirá para decidir dónde y cómo invertir, con argumentos económicos además de ecológicos.
+La pregunta del proyecto es sencilla: ¿compensa invertir en restaurar y conservar el manglar? Es lo que se llama Adaptación basada en Ecosistemas: usar la naturaleza para reducir los riesgos del cambio climático, en lugar de, o además de, construir obras. Para responder, el Análisis Costo-Beneficio compara dos escenarios, sin intervención y con intervención. En los costos entra restaurar, mantener y vigilar. En los beneficios, los daños por inundación y erosión que se evitan y el carbono azul. Todo se calcula a treinta, cincuenta y cien años. El resultado servirá para decidir dónde y cómo invertir, con argumentos económicos además de ecológicos.
 
 ## Diapositiva 5 · Fases del proyecto
 
