@@ -19,7 +19,7 @@ Cada experto responde solo los bloques de su especialidad. Los bloques publicado
 
 ## Webinar para los participantes
 
-`encuesta/webinar/` (`https://louteiro.github.io/acb-manglares-sai/encuesta/webinar/`): vídeo narrado (voz sintética) y subtitulado de unos 10 minutos (`webinar_encuesta.mp4`), presentación HTML con notas del orador (`presentacion.html`, teclas ← → N F) y guion para grabar una versión con voz (`guion.md`). El vídeo muestra la encuesta tal como estaba el 16-12-2026 (versión esencial): si cambian las preguntas o el envío, conviene regrabarlo.
+`encuesta/webinar/` (`https://louteiro.github.io/acb-manglares-sai/encuesta/webinar/`): vídeo subtitulado de unos 11 minutos, con introducción al proyecto (`webinar_encuesta.mp4`), presentación HTML con notas del orador (`presentacion.html`, teclas ← → N F) y guion para grabar una versión con voz (`guion.md`). El vídeo muestra la encuesta tal como estaba el 16-12-2026 (versión esencial): si cambian las preguntas o el envío, conviene regrabarlo.
 
 ## Pesos de las dimensiones en resumen
 

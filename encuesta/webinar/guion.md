@@ -2,9 +2,26 @@
 
 Consulta a personas expertas · ACB Manglares San Andrés (FORLIANCE / IKI)
 
-Duración aproximada: 10 minutos. Texto pensado para leerse en voz alta sobre la presentación (`presentacion.html`) y la encuesta real. El vídeo narrado (`webinar_encuesta.mp4`, voz sintética) sigue este mismo guion.
+Duración leída en voz alta: unos 11–12 minutos. Pensado para personas que **no conocen el proyecto**: las diapositivas 2 a 5 lo presentan desde cero antes de explicar la encuesta.
 
-**Para grabarlo con su voz:** abra `presentacion.html` a pantalla completa (tecla F), pulse N para ver estas notas debajo y grabe la pantalla con OBS, Loom o similar. En la diapositiva 9, cambie a la encuesta y siga el recorrido; después vuelva a la diapositiva 10. Para el recorrido conviene usar una ventana privada, para empezar con la encuesta vacía.
+## Cómo grabarlo con su voz
+
+**Opción A · Grabar la pantalla mientras presenta (recomendada).**
+
+1. Instale OBS Studio (gratuito, https://obsproject.com) o use la grabación de Zoom o Teams en una reunión en la que solo esté usted.
+2. Abra `presentacion.html` en el navegador y pulse F para pantalla completa. Abra la encuesta en otra pestaña, en una **ventana privada** para que empiece vacía.
+3. Tenga este guion a la vista en otra pantalla, en el móvil o impreso. (La tecla N muestra las notas debajo de la diapositiva, pero entonces también salen en el vídeo.)
+4. En OBS: *Fuentes → + → Captura de pantalla* (o *Captura de ventana*, eligiendo el navegador). Compruebe que el micrófono se mueve en el *Mezclador de audio*. *Ajustes → Salida*: formato MP4. Pulse *Iniciar grabación*.
+5. Avance con → y lea el texto de cada diapositiva. En la diapositiva 12 cambie a la pestaña de la encuesta y siga el recorrido de abajo; al terminar, vuelva a la presentación (diapositiva 13).
+6. Si se equivoca, haga una pausa de dos segundos y repita la frase: el corte se puede hacer después.
+
+**Opción B · Poner su voz sobre el vídeo subtitulado.**
+
+1. Reproduzca `webinar_encuesta.mp4` y, mientras lo ve, lea en voz alta cada subtítulo cuando aparezca. Grabe solo el audio con el móvil (Grabadora de voz) o con Audacity.
+2. Dé una palmada o diga «empiezo» justo cuando pulse *play*: sirve para sincronizar.
+3. Envíe el archivo de audio al consultor para montarlo sobre el vídeo. Si algún tramo queda corto o largo, se ajusta la duración de esa imagen.
+
+Consejos para el sonido: habitación sin eco, micrófono de auriculares o del móvil a un palmo de la boca, notificaciones silenciadas.
 
 ---
 
@@ -12,35 +29,47 @@ Duración aproximada: 10 minutos. Texto pensado para leerse en voz alta sobre la
 
 Bienvenida. En esta sesión explicamos para qué sirve la consulta, cómo funciona la comparación por pares y hacemos un recorrido por la encuesta. Al final, resolvemos dudas.
 
-## Diapositiva 2 · El proyecto
+## Diapositiva 2 · Quiénes somos
 
-El proyecto es un Análisis Costo-Beneficio de soluciones de Adaptación basada en Ecosistemas en los manglares del Archipiélago, financiado por la Iniciativa Internacional para el Clima (IKI). Compara lo que cuesta restaurar o conservar el manglar con lo que se gana. Pero el primer paso es decidir dónde intervenir: las Áreas Críticas de Intervención, o ACI. Esta consulta sirve para eso.
+Gracias por dedicarnos este tiempo. Es posible que sea la primera vez que oye hablar de este proyecto, así que empezamos por el principio. Somos el equipo de una consultoría que hace un Análisis Costo-Beneficio, o ACB, de la conservación y la restauración de manglar en tres sitios prioritarios del Archipiélago de San Andrés, Providencia y Santa Catalina. El objetivo es reforzar la resiliencia de las islas frente al cambio climático. La consultoría la desarrolla FORLIANCE dentro del proyecto De Raíces a Mareas, financiado por la Iniciativa Internacional para el Clima del Gobierno de Alemania, conocida como IKI. Trabajamos en diálogo con INVEMAR, CORALINA y otras instituciones del Archipiélago, que aportan datos y conocimiento del territorio. La consultoría dura doce meses, de octubre de 2026 a octubre de 2027.
 
-## Diapositiva 3 · Cómo se eligen las ACI
+## Diapositiva 3 · Por qué los manglares
 
-Para elegir las ACI combinamos muchas capas de información en una rejilla de diez metros: población, amenazas costeras, estado del manglar, tenencia del suelo, entre otras. El índice multicriterio las suma según sus pesos. Las zonas con el índice más alto forman una lista corta, que contrastamos con las prioridades de INVEMAR y con el modelo de vulnerabilidad costera, y que se valida en el taller de enero de 2027. Los pesos deciden qué zonas quedan arriba, así que queremos que los definan quienes mejor conocen el territorio.
+¿Por qué los manglares? Porque protegen las islas. Frenan el oleaje y la marea de tormenta y sujetan el suelo frente a la erosión. Además, son criadero de peces, se conectan con los pastos marinos y los arrecifes, y apoyan la pesca y el turismo. Y guardan mucho carbono, sobre todo en sus suelos: es lo que se llama carbono azul. Pero están bajo presión. El huracán Iota, en noviembre de 2020, afectó cerca del setenta por ciento de la cobertura de manglar de Providencia y Santa Catalina. En San Andrés, los rellenos para la expansión urbana y la contaminación los han ido reduciendo durante décadas.
 
-## Diapositiva 4 · Las tres dimensiones
+## Diapositiva 4 · AbE y ACB
+
+La pregunta del proyecto es sencilla: ¿compensa invertir en restaurar y conservar el manglar? Es lo que se llama Adaptación basada en Ecosistemas: usar la naturaleza para reducir los riesgos del cambio climático, en lugar de, o además de, construir obras. Para responder, el Análisis Costo-Beneficio compara dos escenarios, sin intervención y con intervención. En los costos entra restaurar, mantener y vigilar. En los beneficios, los daños por inundación y erosión que se evitan, el carbono azul y la pesca. Todo se calcula a treinta, cincuenta y cien años. El resultado servirá para decidir dónde y cómo invertir, con argumentos económicos además de ecológicos.
+
+## Diapositiva 5 · Fases del proyecto
+
+El proyecto tiene seis fases. La primera, el diagnóstico de la situación actual, ya está en marcha. Ahora estamos en la segunda: elegir tres Áreas Críticas de Intervención, o ACI, que son los sitios donde se estudiará en detalle la restauración. Después se calcularán sus costos, se modelará cuánto reducen la inundación y el oleaje, se valorará ese beneficio en dinero y, al final, se hará el análisis costo-beneficio con recomendaciones de inversión. Las ACI se presentarán y validarán en un taller con actores del Archipiélago en enero de 2027. Todo lo que viene después se calcula sobre esas tres áreas, por eso esta elección es tan importante.
+
+## Diapositiva 6 · Cómo se eligen las ACI
+
+Para elegir las ACI combinamos muchas capas de información en una rejilla de diez metros: población, amenazas costeras, estado del manglar, tenencia del suelo, entre otras. El índice multicriterio las suma según sus pesos. Las zonas con el índice más alto forman una lista corta, de la que saldrán las tres ACI, que contrastamos con las prioridades de INVEMAR y con el modelo de vulnerabilidad costera, y que se valida en el taller de enero de 2027. Los pesos deciden qué zonas quedan arriba, así que queremos que los definan quienes mejor conocen el territorio. Por eso le escribimos: por su experiencia, su criterio es clave para que la priorización refleje la realidad del Archipiélago.
+
+## Diapositiva 7 · Las tres dimensiones
 
 Las capas se agrupan en tres dimensiones. D1, exposición y riesgo socioeconómico: dónde perder el manglar haría más daño a personas, bienes y medios de vida. D2, viabilidad y potencial ecológico: dónde la restauración tiene más probabilidades de funcionar y más aporta al ecosistema. D3, factibilidad de intervención: dónde es realista intervenir, por norma, tenencia, costo del suelo y acceso.
 
-## Diapositiva 5 · Qué decide usted
+## Diapositiva 8 · Qué decide usted
 
 En cada celda, el índice final es la suma ponderada de las tres dimensiones. Lo que usted decide son esos pesos. Parten iguales, un tercio cada uno, y no mostramos ninguna propuesta del consultor para no condicionar la respuesta. Es una pregunta de criterio: estas tres preguntas pueden ayudar a pensar el reparto. Dentro de cada dimensión hay además pesos de sus bloques y capas, que se preguntan en las pestañas D1, D2 y D3.
 
-## Diapositiva 6 · Comparación por pares
+## Diapositiva 9 · Comparación por pares
 
 Casi todas las preguntas comparan dos elementos. Mueva el deslizador hacia el que considere más importante. En el centro, los dos pesan igual; cuanto más lejos del centro, más importante. Debajo, la página traduce su elección a palabras, por ejemplo: D1 es moderadamente más importante que D2. La escala va de 1, igual de importantes, a 9, extremadamente más importante. A partir de todas sus comparaciones, la página calcula los pesos.
 
-## Diapositiva 7 · Consistencia
+## Diapositiva 10 · Consistencia
 
 Cuando se comparan tres o más elementos, las respuestas deben ser razonablemente coherentes. Si dice que D1 es más importante que D2 y D2 más que D3, sería raro que D3 fuera más importante que D1. La página calcula la razón de consistencia mientras responde. Hasta 0,10 está bien. Si la supera, la página le señala el par que más se aparta y le sugiere un valor; puede aceptarlo o mantener su juicio.
 
-## Diapositiva 8 · Partes de la encuesta
+## Diapositiva 11 · Partes de la encuesta
 
 La encuesta tiene cinco pestañas. La primera, pesos de las dimensiones, la responden todas las personas y es donde se registran los datos. Tiene tres comparaciones. Después, D1, D2 y D3 preguntan por el detalle de cada dimensión: primero el peso de sus bloques y luego el de las capas dentro de cada bloque. Responda solo las que correspondan a su especialidad. Al final, la pestaña Enviar reúne todo y lo envía con un solo botón.
 
-## Diapositiva 9 · Recorrido
+## Diapositiva 12 · Recorrido
 
 Ahora vamos a la encuesta real. [En la sesión en directo: abrir el enlace y seguir el recorrido del vídeo: datos, tarjetas, deslizadores, consistencia, una pestaña de dimensión y el envío.]
 
@@ -96,14 +125,14 @@ Enlace: https://louteiro.github.io/acb-manglares-sai/encuesta/
 16. *[Bajar hasta el botón «Enviar».]*  
    Marque las partes respondidas y pulse «Enviar»: se envían todas juntas y llegan directamente al equipo consultor. Puede volver a enviar si cambia algo.
 
-## Diapositiva 10 · Consejos
+## Diapositiva 13 · Consejos
 
 Algunos consejos. No hay respuestas correctas. El borrador se guarda solo en su navegador, así que puede retomarlo después en el mismo equipo. Si una comparación no es de su especialidad, marque prefiero no opinar. Y si quiere explicar sus razones, despliegue el comentario: es opcional, pero muy útil. En D1, D2 y D3 las preguntas vienen con la propuesta del consultor; en la de dimensiones se parte de pesos iguales. Y no olvide enviar al final.
 
-## Diapositiva 11 · Qué pasa después
+## Diapositiva 14 · Qué pasa después
 
 ¿Qué pasa con las respuestas? Se agregan las de todas las personas expertas; en los informes solo se nombra a las instituciones. Con los pesos agregados calculamos el mapa de prioridades y la lista corta de ACI, que contrastamos con INVEMAR y con el modelo de vulnerabilidad costera, y que presentaremos en el taller de enero de 2027.
 
-## Diapositiva 12 · Gracias
+## Diapositiva 15 · Gracias
 
 Muchas gracias por su tiempo. Su experiencia es la que define dónde restaurar. Si tiene dudas, escriba al equipo consultor respondiendo al correo de invitación.
