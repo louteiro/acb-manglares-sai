@@ -14,6 +14,9 @@ Encuesta web estática (GitHub Pages) para que los expertos de INVEMAR, CORALINA
 
 Cada experto responde solo los bloques de su especialidad. Los bloques publicados se enlazan entre sí en la cabecera (`BLOQUES` en `config.js`). Los textos que cambian de un bloque a otro (nombres de los pasos, «bloque» o «subcriterio», introducciones de sección) se fijan en `textos` dentro de cada bloque; si se omiten, se usan los de D1.
 
+
+> **Versión esencial (16 dic 2026).** Para que la encuesta sea más corta, D1, D2 y D3 solo preguntan los pesos entre y dentro de sus bloques o subcriterios (13, 16 y 7 comparaciones; con la pestaña de dimensiones, 39 en total), en tres pasos por pestaña y sin la pregunta de confianza (`SIN_CONFIANZA: true`; el comentario queda plegado). Las comparaciones internas de las capas, las puntuaciones de clase, las decisiones y los parámetros **se asumen con la propuesta del consultor**. Siguen definidos en cada `bloques/dX.js` y los desactiva el bloque «Versión esencial» al final del archivo: para volver a preguntarlos, quite ese bloque o amplíe su lista `NIVELES`. Las secciones siguientes describen la versión completa. En D2 la decisión abierta sobre el sentido de la pérdida reciente se asume como **suma** (margen de mejora), y las demás decisiones abiertas de D2 quedan para el consultor.
+
 ## Webinar para los participantes
 
 `encuesta/webinar/` (`https://louteiro.github.io/acb-manglares-sai/encuesta/webinar/`): vídeo subtitulado de unos 8 minutos (`webinar_encuesta.mp4`), presentación HTML con notas del orador (`presentacion.html`, teclas ← → N F) y guion para grabar una versión con voz (`guion.md`). El vídeo muestra la encuesta tal como estaba el 15-12-2026: si cambian las preguntas o el envío, conviene regrabarlo.

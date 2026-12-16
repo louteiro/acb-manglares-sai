@@ -11,6 +11,8 @@ window.CONFIG = {
   // true: «Enviar» manda todas las partes en una sola petición (un solo correo de aviso).
   // Requiere la versión de apps-script/Code.gs que acepta { respuestas: [...] } publicada como nueva versión.
   ENVIO_UNICO: true,
+  // true: sin la pregunta de confianza en cada grupo; el comentario queda plegado (versión esencial)
+  SIN_CONFIANZA: true,
   // Pestaña donde se piden los datos del experto (una sola vez); las demás los toman de ahí
   DATOS_EN: "dim",
   // Pestaña de envío centralizado: todas las partes se envían juntas desde aquí

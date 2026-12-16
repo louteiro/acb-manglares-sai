@@ -23,7 +23,7 @@ window.BLOQUE = {
   version: "2026-12-04b",
   titulo: "D3 · Factibilidad de intervención",
   subtitulo: "Bloque 3 de 3 del análisis multicriterio (AHP-WLC) para seleccionar las Áreas Críticas de Intervención (ACI)",
-  minutos: "15–20",
+  minutos: "3–5",
 
   intro: [
     "D3 es la tercera dimensión del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde es realista intervenir?</b> No mide dónde hace más falta (eso lo hacen D1, exposición, y D2, viabilidad ecológica), sino qué permite la norma, quién es dueño del suelo, cuánto cuesta ese suelo y si se llega bien al sitio. Cuánto pesa cada dimensión en el índice final lo deciden los expertos en la pestaña «Pesos de las dimensiones».",
@@ -254,3 +254,18 @@ window.BLOQUE = {
   instituciones: ["INVEMAR", "CORALINA", "Gobernación de San Andrés", "FORLIANCE", "DIMAR / CIOH",
                   "Universidad (indique cuál)", "Organización comunitaria / raizal", "Sector turístico", "Sector pesquero", "Otra"]
 };
+
+/* ── Versión esencial (16 dic 2026) ─────────────────────────────────────────
+ * Para que la encuesta sea más corta, solo se preguntan los pesos entre y dentro de los
+ * subcriterios. Todo lo demás (comparaciones internas de las capas, puntuaciones de clase,
+ * decisiones y parámetros) se asume con la propuesta del consultor y sigue definido arriba:
+ * para volver a preguntarlo, quite este bloque o amplíe las listas.
+ */
+(function (B) {
+  var NIVELES = ["bloques", "normativo"];
+  B.niveles = B.niveles.filter(function (n) { return NIVELES.indexOf(n.id) >= 0; });
+  B.puntuaciones = [];
+  B.decisiones = [];
+  B.parametros = [];
+  B.pasos = ["inicio", "entre", "dentro"];
+})(window.BLOQUE);

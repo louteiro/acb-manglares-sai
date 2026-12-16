@@ -244,8 +244,10 @@
       "<div class='pares" + (st.sin_opinion ? " desactivado" : "") + "'>" + filas + "</div>" +
       "<div class='res'><div><div class='barras'></div>" + LEYENDA + "</div>" +
       (n.items.length > 2 ? "<div class='cr'></div>" : "<div></div>") + "</div>" +
-      "<div class='extra'><label class='campo'>Su confianza en estos juicios<select data-conf='" + n.id + "'>" + conf + "</select></label>" +
-      "<label class='campo'>Comentario <span class='opc'>(opcional: razones, matices, fuentes)</span><textarea data-com='" + n.id + "'>" + esc(st.comentario) + "</textarea></label></div>" +
+      (C.SIN_CONFIANZA
+        ? "<details class='coment'" + (st.comentario ? " open" : "") + "><summary>Añadir un comentario (opcional)</summary><textarea data-com='" + n.id + "' aria-label='Comentario'>" + esc(st.comentario) + "</textarea></details>"
+        : "<div class='extra'><label class='campo'>Su confianza en estos juicios<select data-conf='" + n.id + "'>" + conf + "</select></label>" +
+          "<label class='campo'>Comentario <span class='opc'>(opcional: razones, matices, fuentes)</span><textarea data-com='" + n.id + "'>" + esc(st.comentario) + "</textarea></label></div>") +
       "<label class='check'><input type='checkbox' data-sinop='" + n.id + "'" + (st.sin_opinion ? " checked" : "") + "><span>Prefiero no opinar sobre esta comparación (no se tendrá en cuenta en el promedio).</span></label></div>";
   }
 
@@ -505,6 +507,11 @@
     var res = { niveles: {}, globales: pesosGlobales(false) };
     B.niveles.forEach(function (n) { var r = evaluar(n, E.niveles[n.id].juicios); res.niveles[n.id] = { pesos: r.pesos, cr: r.cr }; });
     var p = clon(E); delete p.paso;
+    function solo(obj, ids) { var o = {}; ids.forEach(function (k) { if (obj && k in obj) o[k] = obj[k]; }); return o; }
+    p.niveles = solo(p.niveles, B.niveles.map(function (n) { return n.id; }));
+    p.puntuaciones = solo(p.puntuaciones, B.puntuaciones.map(function (x) { return x.id; }));
+    p.decisiones = solo(p.decisiones, B.decisiones.map(function (x) { return x.id; }));
+    p.parametros = solo(p.parametros, B.parametros.map(function (x) { return x.id; }));
     p.bloque = B.id; p.version = B.version; p.enviado_en = new Date().toISOString();
     p.navegador = navigator.userAgent; p.resultados = res;
     // Estructura del bloque, para que el agregador no dependa de leer bloques/<id>.js

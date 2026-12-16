@@ -191,3 +191,8 @@ h3.tema{margin:28px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:up
 .tag-ambar{background:var(--warn-bg);color:var(--warn)}
 .tag-verde{background:var(--accent-soft);color:var(--accent)}
 @media (max-width:640px){.parte{flex-direction:column;align-items:stretch}.parte-ir{text-align:center}}
+
+/* Comentario plegado por grupo */
+details.coment{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+details.coment summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:500}
+details.coment textarea{margin-top:8px}

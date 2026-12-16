@@ -20,12 +20,12 @@ window.BLOQUE = {
   version: "2026-12-01",
   titulo: "D2 · Viabilidad y potencial ecológico",
   subtitulo: "Bloque 2 de 3 del análisis multicriterio (AHP-WLC) para seleccionar las Áreas Críticas de Intervención (ACI)",
-  minutos: "20–25",
+  minutos: "6–10",
 
   intro: [
     "D2 es una de las tres dimensiones del análisis multicriterio con el que se priorizan las zonas donde restaurar manglar en San Andrés y Providencia. Responde a una pregunta: <b>¿dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</b> D1 (exposición y riesgo socioeconómico) y D3 (factibilidad de intervención) tienen sus propias pestañas. Cuánto pesa cada dimensión en el índice final lo deciden los expertos en la pestaña «Pesos de las dimensiones».",
     "D2 combina 10 componentes, agrupados en 5 subcriterios, en un índice de 0 a 1.",
-    "Las preguntas ya vienen respondidas con la propuesta del consultor: puede dejarlas como están o moverlas tanto como quiera. No hay respuestas correctas. Algunas decisiones están <b>abiertas</b>: no tienen propuesta porque el consultor quiere conocer primero el criterio de los expertos."
+    "Las preguntas ya vienen respondidas con la propuesta del consultor: puede dejarlas como están o moverlas tanto como quiera. No hay respuestas correctas."
   ],
 
   textos: {
@@ -37,7 +37,7 @@ window.BLOQUE = {
     titulo_entre: "Importancia de los subcriterios",
     lead_entre: "Primero, el peso relativo de los cinco subcriterios que forman D2. Hay 10 comparaciones; la posición inicial de cada deslizador es la propuesta del consultor. <b>Presión antrópica resta</b>: más presión significa menos viabilidad. Aquí se pregunta cuánto debe pesar ese efecto, no si es bueno o malo.",
     titulo_dentro: "Dentro de los subcriterios",
-    lead_dentro: "Ahora, el peso de cada componente dentro de su subcriterio. Presión antrópica tiene un solo componente: qué fuente usar se pregunta en «Decisiones».",
+    lead_dentro: "Ahora, el peso de cada componente dentro de su subcriterio. Presión antrópica tiene un solo componente y no requiere comparación.",
     lead_decisiones: "Las decisiones abiertas de D2, ordenadas por tema. La opción marcada como «propuesta» es la del consultor; las marcadas como «abierta» no tienen propuesta. Elija la que considere mejor o «No sé»."
   },
 
@@ -52,7 +52,7 @@ window.BLOQUE = {
         { id: "conectividad", nombre: "Conectividad ecosistémica", desc: "Cercanía a pastos marinos y arrecifes: el continuo manglar–pasto–arrecife." },
         { id: "potencial", nombre: "Potencial de recuperación", desc: "Espacio apto para que el manglar se recupere y zonas donde se ha perdido." },
         { id: "presion", nombre: "Presión antrópica (resta)", desc: "Usos del suelo y actividades humanas cercanas que presionan el manglar." },
-        { id: "respaldo", nombre: "Respaldo normativo", desc: "Protección ambiental de la zona. Ver la decisión sobre si pertenece a D2 o a D3." }
+        { id: "respaldo", nombre: "Respaldo normativo", desc: "Protección ambiental de la zona." }
       ],
       juicios: { "estado|conectividad": 1, "estado|potencial": 1, "estado|presion": 1, "estado|respaldo": 3,
                  "conectividad|potencial": 1, "conectividad|presion": 1, "conectividad|respaldo": 2,
@@ -85,7 +85,7 @@ window.BLOQUE = {
       items: [
         { id: "restaurable", nombre: "Espacio restaurable", desc: "Terreno apto para el manglar, sin manglar hoy, junto a los parches existentes." },
         { id: "perdido", nombre: "Manglar perdido 2008→2021", desc: "Zonas que tenían manglar en el pasado y hoy no lo tienen." },
-        { id: "reciente", nombre: "Pérdida reciente", desc: "Cercanía a zonas con pérdida reciente de manglar. Si suma o resta se pregunta en «Decisiones»." }
+        { id: "reciente", nombre: "Pérdida reciente", desc: "Cercanía a zonas con pérdida reciente de manglar." }
       ],
       juicios: { "restaurable|perdido": 2, "restaurable|reciente": 2, "perdido|reciente": 1 }
     },
@@ -349,3 +349,18 @@ window.BLOQUE = {
   instituciones: ["INVEMAR", "CORALINA", "Gobernación de San Andrés", "FORLIANCE", "DIMAR / CIOH",
                   "Universidad (indique cuál)", "Organización comunitaria / raizal", "Sector turístico", "Sector pesquero", "Otra"]
 };
+
+/* ── Versión esencial (16 dic 2026) ─────────────────────────────────────────
+ * Para que la encuesta sea más corta, solo se preguntan los pesos entre y dentro de los
+ * subcriterios. Todo lo demás (comparaciones internas de las capas, puntuaciones de clase,
+ * decisiones y parámetros) se asume con la propuesta del consultor y sigue definido arriba:
+ * para volver a preguntarlo, quite este bloque o amplíe las listas.
+ */
+(function (B) {
+  var NIVELES = ["bloques", "estado", "conectividad", "potencial", "respaldo"];
+  B.niveles = B.niveles.filter(function (n) { return NIVELES.indexOf(n.id) >= 0; });
+  B.puntuaciones = [];
+  B.decisiones = [];
+  B.parametros = [];
+  B.pasos = ["inicio", "entre", "dentro"];
+})(window.BLOQUE);
