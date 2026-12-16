@@ -10,7 +10,7 @@ window.CONFIG = {
   CORREO: "luis.outeiro.ext@forliance.com",
   // true: «Enviar» manda todas las partes en una sola petición (un solo correo de aviso).
   // Requiere la versión de apps-script/Code.gs que acepta { respuestas: [...] } publicada como nueva versión.
-  ENVIO_UNICO: false,
+  ENVIO_UNICO: true,
   // Pestaña donde se piden los datos del experto (una sola vez); las demás los toman de ahí
   DATOS_EN: "dim",
   // Pestaña de envío centralizado: todas las partes se envían juntas desde aquí
