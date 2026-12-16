@@ -8,6 +8,9 @@
 window.CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbxHbmTLctdNgD5YJXSRmr21FkQybxAmC_c2Ei5LPrDgPHo-G00DyS2dO2xpO6LFC4836w/exec",
   CORREO: "luis.outeiro.ext@forliance.com",
+  // true: «Enviar» manda todas las partes en una sola petición (un solo correo de aviso).
+  // Requiere la versión de apps-script/Code.gs que acepta { respuestas: [...] } publicada como nueva versión.
+  ENVIO_UNICO: false,
   // Pestaña donde se piden los datos del experto (una sola vez); las demás los toman de ahí
   DATOS_EN: "dim",
   // Pestaña de envío centralizado: todas las partes se envían juntas desde aquí

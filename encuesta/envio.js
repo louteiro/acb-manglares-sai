@@ -146,11 +146,14 @@
     }
     var btn = $("#btn-enviar"); btn.disabled = true; btn.textContent = "Enviando…";
     // Una petición por parte, en serie (Apps Script escribe cada una en su pestaña). text/plain + no-cors: sin consulta previa CORS.
-    lista.reduce(function (pr, c) {
-      return pr.then(function () {
-        return fetch(C.ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(c) });
-      });
-    }, Promise.resolve())
+    function post(obj) {
+      return fetch(C.ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(obj) });
+    }
+    // ENVIO_UNICO: todas las partes en una sola petición (el Apps Script las reparte por pestañas y manda un solo aviso).
+    // Si no, una petición por parte, en serie (Apps Script anterior).
+    (C.ENVIO_UNICO
+      ? post({ envio_id: lista[0].envio_id, experto_id: lista[0].experto_id, enviado_en: lista[0].enviado_en, respuestas: lista })
+      : lista.reduce(function (pr, c) { return pr.then(function () { return post(c); }); }, Promise.resolve()))
       .then(function () {
         marcarEnviadas(lista);
         render("<div class='aviso ok'>Respuestas enviadas (" + esc(nombres) + "). Muchas gracias por su tiempo. Puede descargar una copia para sus archivos.</div>");
