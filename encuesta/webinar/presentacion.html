@@ -100,6 +100,12 @@ aside.notas{display:none}
 body.video .ctrl{display:none}
 .ayuda{position:fixed;left:16px;bottom:14px;font:12px Inter,system-ui,sans-serif;color:#8fb3a8;z-index:5}
 body.video .ayuda{display:none}
+a.ir{display:inline-block;margin-top:12px;font-size:15px;font-weight:600;color:var(--accent);text-decoration:none;border:1.5px solid var(--accent);border-radius:999px;padding:5px 14px}
+a.ir:hover{background:var(--accent);color:#fff}
+a.url{color:inherit;text-decoration:none}a.url:hover{text-decoration:underline}
+td a.tab{color:inherit;text-decoration:none;border-bottom:1.5px dotted var(--accent)}td a.tab:hover{color:var(--accent)}
+td a.ir{margin:0 0 0 8px;padding:2px 10px;font-size:13px}
+.ctrl a{background:var(--accent);color:#fff;border-radius:6px;padding:7px 11px;text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
@@ -199,7 +205,7 @@ body.video .ayuda{display:none}
     <div class="flecha">→</div>
     <div class="paso"><b>Taller de validación</b><span>Con actores del Archipiélago, previsto para febrero de 2027.</span></div>
   </div>
-  <div class="callout">Los pesos deciden qué zonas quedan arriba. Por eso no los fija solo el equipo consultor: <b>los definen las personas que mejor conocen el territorio</b>, con esta encuesta.</div>
+  <div class="callout">Los pesos deciden qué zonas quedan arriba. Por eso no los fija solo el equipo consultor: <b>los definen las personas que mejor conocen el territorio</b>, con <a href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">esta encuesta ↗</a>.</div>
   <div class="pie"><span>AHP: proceso analítico jerárquico · WLC: combinación lineal ponderada</span><span>6</span></div>
   <aside class="notas">Para elegir las ACI combinamos muchas capas de información en una rejilla de diez metros: población, amenazas costeras, estado del manglar, tenencia del suelo, entre otras. El índice multicriterio las suma según sus pesos. Las zonas con el índice más alto forman una lista corta, de la que saldrán las tres ACI, que contrastamos con las prioridades de INVEMAR y con el modelo de vulnerabilidad costera, y que se validará en el taller que esperamos realizar en febrero de 2027. Los pesos deciden qué zonas quedan arriba, así que queremos que los definan quienes mejor conocen el territorio. Por eso le escribimos: por su experiencia, su criterio es clave para que la priorización refleje la realidad del Archipiélago.</aside>
 </section>
@@ -210,9 +216,9 @@ body.video .ayuda{display:none}
   <p class="eyebrow">Las tres dimensiones</p>
   <h2>Cada dimensión responde a una pregunta distinta</h2>
   <div class="dims">
-    <div class="dim" style="--c:var(--d1)"><div class="et">D1</div><h3>Exposición y riesgo socioeconómico</h3><div class="q">¿Dónde la pérdida de manglar causaría más daño a personas, bienes y medios de vida?</div><div class="c">Población, infraestructura, edificaciones, pesca y turismo; inundación y erosión; vulnerabilidad social; daños del huracán Iota.</div></div>
-    <div class="dim" style="--c:var(--d2)"><div class="et">D2</div><h3>Viabilidad y potencial ecológico</h3><div class="q">¿Dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</div><div class="c">Estado del manglar, conectividad con pastos y arrecifes, potencial de recuperación, presión antrópica, áreas protegidas.</div></div>
-    <div class="dim" style="--c:var(--d3)"><div class="et">D3</div><h3>Factibilidad de intervención</h3><div class="q">¿Dónde es realista intervenir?</div><div class="c">Marco normativo (POT y zonificación de manglar), tenencia del suelo, costo relativo del suelo, accesibilidad.</div></div>
+    <div class="dim" style="--c:var(--d1)"><div class="et">D1</div><h3>Exposición y riesgo socioeconómico</h3><div class="q">¿Dónde la pérdida de manglar causaría más daño a personas, bienes y medios de vida?</div><div class="c">Población, infraestructura, edificaciones, pesca y turismo; inundación y erosión; vulnerabilidad social; daños del huracán Iota.</div><a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d1" target="_blank" rel="noopener">Ver D1 en la encuesta ↗</a></div>
+    <div class="dim" style="--c:var(--d2)"><div class="et">D2</div><h3>Viabilidad y potencial ecológico</h3><div class="q">¿Dónde tiene más probabilidad de éxito la restauración y dónde aporta más al ecosistema?</div><div class="c">Estado del manglar, conectividad con pastos y arrecifes, potencial de recuperación, presión antrópica, áreas protegidas.</div><a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2" target="_blank" rel="noopener">Ver D2 en la encuesta ↗</a></div>
+    <div class="dim" style="--c:var(--d3)"><div class="et">D3</div><h3>Factibilidad de intervención</h3><div class="q">¿Dónde es realista intervenir?</div><div class="c">Marco normativo (POT y zonificación de manglar), tenencia del suelo, costo relativo del suelo, accesibilidad.</div><a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d3" target="_blank" rel="noopener">Ver D3 en la encuesta ↗</a></div>
   </div>
   <div class="pie"><span>Cada dimensión es un índice de 0 a 1</span><span>7</span></div>
   <aside class="notas">Las capas se agrupan en tres dimensiones. D1, exposición y riesgo socioeconómico: dónde perder el manglar haría más daño a personas, bienes y medios de vida. D2, viabilidad y potencial ecológico: dónde la restauración tiene más probabilidades de funcionar y más aporta al ecosistema. D3, factibilidad de intervención: dónde es realista intervenir, por norma, tenencia, costo del suelo y acceso.</aside>
@@ -224,7 +230,7 @@ body.video .ayuda{display:none}
   <p class="eyebrow">Qué decide usted</p>
   <h2>Cuánto pesa cada dimensión en el índice final</h2>
   <div class="formula">Índice = <span class="w">w<sub>1</sub></span>·D1 + <span class="w">w<sub>2</sub></span>·D2 + <span class="w">w<sub>3</sub></span>·D3</div>
-  <p class="muted" style="text-align:center">Los pesos <b>w</b> suman 100 %. Parten iguales (un tercio cada uno) y usted los ajusta según su criterio.</p>
+  <p class="muted" style="text-align:center">Los pesos <b>w</b> suman 100 %. Parten iguales (un tercio cada uno) y usted los ajusta según su criterio. <a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">Responder ahora ↗</a></p>
   <div class="preg">
     <div>¿Restaurar donde se protege a mucha gente, aunque el manglar tenga menos probabilidades de prosperar, o donde prospera mejor aunque proteja a menos?</div>
     <div>¿Un sitio muy necesario pero con la tenencia del suelo complicada debería quedar por debajo de uno menos necesario pero fácil de ejecutar?</div>
@@ -282,11 +288,11 @@ body.video .ayuda{display:none}
   <table>
     <thead><tr><th>Pestaña</th><th>Qué pregunta</th><th>Tiempo</th><th>Quién</th></tr></thead>
     <tbody>
-      <tr><td><span class="n">1</span><b>Pesos de las dimensiones</b></td><td>3 comparaciones: peso de D1, D2 y D3. Aquí se registran sus datos.</td><td>5–10 min</td><td><b>Todas las personas</b></td></tr>
-      <tr><td><span class="n">2</span><b>D1 · Exposición</b></td><td>13 comparaciones: entre bloques y dentro de cada bloque</td><td>5–8 min</td><td>Riesgo, sociedad, infraestructura</td></tr>
-      <tr><td><span class="n">3</span><b>D2 · Viabilidad ecológica</b></td><td>16 comparaciones: entre bloques y dentro de cada bloque</td><td>6–10 min</td><td>Ecología del manglar, ecosistemas</td></tr>
-      <tr><td><span class="n">4</span><b>D3 · Factibilidad</b></td><td>7 comparaciones: entre bloques y dentro de cada bloque</td><td>3–5 min</td><td>Norma, suelo, gestión</td></tr>
-      <tr><td><span class="n">5</span><b>Enviar</b></td><td>Reúne las partes respondidas y las envía juntas</td><td>1 min</td><td>Todas las personas</td></tr>
+      <tr><td><span class="n">1</span><b><a class="tab" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">Pesos de las dimensiones</a></b><a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">Abrir ↗</a></td><td>3 comparaciones: peso de D1, D2 y D3. Aquí se registran sus datos.</td><td>5–10 min</td><td><b>Todas las personas</b></td></tr>
+      <tr><td><span class="n">2</span><b><a class="tab" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d1" target="_blank" rel="noopener">D1 · Exposición</a></b><a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d1" target="_blank" rel="noopener">Abrir ↗</a></td><td>13 comparaciones: entre bloques y dentro de cada bloque</td><td>5–8 min</td><td>Riesgo, sociedad, infraestructura</td></tr>
+      <tr><td><span class="n">3</span><b><a class="tab" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2" target="_blank" rel="noopener">D2 · Viabilidad ecológica</a></b><a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d2" target="_blank" rel="noopener">Abrir ↗</a></td><td>16 comparaciones: entre bloques y dentro de cada bloque</td><td>6–10 min</td><td>Ecología del manglar, ecosistemas</td></tr>
+      <tr><td><span class="n">4</span><b><a class="tab" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d3" target="_blank" rel="noopener">D3 · Factibilidad</a></b><a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d3" target="_blank" rel="noopener">Abrir ↗</a></td><td>7 comparaciones: entre bloques y dentro de cada bloque</td><td>3–5 min</td><td>Norma, suelo, gestión</td></tr>
+      <tr><td><span class="n">5</span><b><a class="tab" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=envio" target="_blank" rel="noopener">Enviar</a></b><a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=envio" target="_blank" rel="noopener">Abrir ↗</a></td><td>Reúne las partes respondidas y las envía juntas</td><td>1 min</td><td>Todas las personas</td></tr>
     </tbody>
   </table>
   <div class="pie"><span>39 comparaciones en total · puede responderlas en el orden que prefiera</span><span>11</span></div>
@@ -297,7 +303,7 @@ body.video .ayuda{display:none}
 <section class="slide divisor" data-titulo="Recorrido">
   <p class="eyebrow">Recorrido por la encuesta</p>
   <h1>Veámosla paso a paso</h1>
-  <p><span class="url">louteiro.github.io/acb-manglares-sai/encuesta/</span></p>
+  <p><a class="url" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">louteiro.github.io/acb-manglares-sai/encuesta/ ↗</a></p>
   <div class="pie" style="color:#bfe3d8"><span>Funciona en cualquier navegador; no hay que instalar nada</span><span>12</span></div>
   <aside class="notas">Ahora vamos a la encuesta real. [En la sesión en directo: abrir el enlace y seguir el recorrido del vídeo: datos, tarjetas, deslizadores, consistencia, una pestaña de dimensión y el envío.]</aside>
 </section>
@@ -313,7 +319,7 @@ body.video .ayuda{display:none}
     <div><b>«Prefiero no opinar»</b>Márquelo en cualquier comparación que no domine: no cuenta en el promedio.</div>
     <div><b>Comentarios</b>Despliegue «Añadir un comentario» para explicar sus razones o proponer datos mejores. Son opcionales, pero muy útiles.</div>
     <div><b>Propuestas precargadas en D1–D3</b>Los deslizadores parten de la propuesta del consultor: puede dejarlos o moverlos. En la pestaña de dimensiones se parte de pesos iguales.</div>
-    <div><b>No olvide enviar</b>Al terminar, vaya a la pestaña «Enviar» y envíe las partes respondidas.</div>
+    <div><b>No olvide enviar</b>Al terminar, vaya a la pestaña «Enviar» y envíe las partes respondidas. <a class="ir" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=envio" target="_blank" rel="noopener">Ir a «Enviar» ↗</a></div>
   </div>
   <div class="pie"><span>Si cambia de dispositivo, tendrá que registrar sus datos de nuevo</span><span>13</span></div>
   <aside class="notas">Algunos consejos. No hay respuestas correctas. El borrador se guarda solo en su navegador, así que puede retomarlo después en el mismo equipo. Si una comparación no es de su especialidad, marque prefiero no opinar. Y si quiere explicar sus razones, despliegue el comentario: es opcional, pero muy útil. En D1, D2 y D3 las preguntas vienen con la propuesta del consultor; en la de dimensiones se parte de pesos iguales. Y no olvide enviar al final.</aside>
@@ -343,7 +349,7 @@ body.video .ayuda{display:none}
   <p class="eyebrow">Muchas gracias</p>
   <h1>Su experiencia define<br>dónde restaurar el manglar</h1>
   <p>Encuesta:</p>
-  <p><span class="url">louteiro.github.io/acb-manglares-sai/encuesta/</span></p>
+  <p><a class="url" href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">louteiro.github.io/acb-manglares-sai/encuesta/ ↗</a></p>
   <p style="margin-top:14px">Para cualquier duda, escriba al equipo consultor respondiendo al correo de invitación.</p>
   <div class="pie"><span>FORLIANCE · IKI</span><span>Luis Rodríguez Outeiro, consultor</span></div>
   <aside class="notas">Muchas gracias por su tiempo. Su experiencia es la que define dónde restaurar. Si tiene dudas, escriba al equipo consultor respondiendo al correo de invitación.</aside>
@@ -353,7 +359,7 @@ body.video .ayuda{display:none}
 
 <div id="notas"><h4>Notas del orador</h4><div id="notas-txt"></div></div>
 <div class="ayuda">← → avanzar · N notas · F pantalla completa</div>
-<div class="ctrl"><button id="ant" aria-label="Anterior">←</button><span id="cont">1 / 15</span><button id="sig" aria-label="Siguiente">→</button><button id="bn">Notas</button><button id="bf">⛶</button></div>
+<div class="ctrl"><a href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">Abrir la encuesta ↗</a><button id="ant" aria-label="Anterior">←</button><span id="cont">1 / 15</span><button id="sig" aria-label="Siguiente">→</button><button id="bn">Notas</button><button id="bf">⛶</button></div>
 
 <script>
 (function () {

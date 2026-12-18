@@ -28,6 +28,13 @@
   ol{margin:0;padding-left:22px}
   li{margin:4px 0}
   footer{margin-top:44px;font-size:13px;color:var(--muted)}
+  .capitulos{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 34px;padding:0;list-style:none}
+  .capitulos li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0}
+  .capitulos button{font:600 13px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--accent);background:var(--soft);border:0;border-radius:6px;padding:5px 9px;cursor:pointer;min-width:58px}
+  .capitulos button:hover{background:var(--accent);color:#fff}
+  .capitulos span{flex:1;font-size:15px}
+  .capitulos a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+  .capitulos a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -41,6 +48,21 @@
     Su navegador no puede reproducir el vídeo. <a href="webinar_encuesta.mp4">Descárguelo aquí</a>.
   </video>
   <p class="nota">Si el vídeo no carga, <a href="webinar_encuesta.mp4" download>descárguelo (MP4, 89 MB)</a>. ¿Conexión lenta? <a href="webinar_subtitulado.mp4">Versión ligera, solo con subtítulos (11 min, 10 MB)</a>.</p>
+
+  <h2>Capítulos</h2>
+  <ul class="capitulos">
+    <li><button data-t="0">0:00</button><span>Bienvenida</span></li>
+    <li><button data-t="14">0:14</button><span>El proyecto: quiénes somos, por qué los manglares, qué es un ACB</span></li>
+    <li><button data-t="166">2:46</button><span>Fases del proyecto y cómo se eligen las Áreas Críticas de Intervención</span></li>
+    <li><button data-t="267">4:27</button><span>Las tres dimensiones del análisis</span></li>
+    <li><button data-t="338">5:38</button><span>Qué decide usted: los pesos de las dimensiones</span><a href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">Responder esta parte ↗</a></li>
+    <li><button data-t="367">6:07</button><span>Cómo se responde: comparación por pares y consistencia</span></li>
+    <li><button data-t="488">8:08</button><span>Las cinco partes de la encuesta</span><a href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">Abrir la encuesta ↗</a></li>
+    <li><button data-t="519">8:39</button><span>Recorrido: sus datos y pesos de las dimensiones</span><a href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=dim" target="_blank" rel="noopener">Ir a esta parte ↗</a></li>
+    <li><button data-t="687">11:27</button><span>Recorrido: D1, D2 y D3 (entre bloques y dentro de los bloques)</span><a href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=d1" target="_blank" rel="noopener">Ir a D1 ↗</a></li>
+    <li><button data-t="726">12:06</button><span>Recorrido: enviar las respuestas</span><a href="https://louteiro.github.io/acb-manglares-sai/encuesta/?b=envio" target="_blank" rel="noopener">Ir a «Enviar» ↗</a></li>
+    <li><button data-t="746">12:26</button><span>Consejos, qué pasa con sus respuestas y cierre</span></li>
+  </ul>
 
   <div class="acciones">
     <a class="card dest" href="../?b=dim"><b>Abrir la encuesta →</b><span>Empiece por «Pesos de las dimensiones»</span></a>
@@ -59,5 +81,8 @@
 
   <footer>Análisis Costo-Beneficio de la restauración de manglares en el Archipiélago de San Andrés, Providencia y Santa Catalina (FORLIANCE / IKI) · Consultor: Luis Rodríguez Outeiro</footer>
 </main>
+<script>
+document.querySelectorAll('.capitulos button').forEach(function(b){b.addEventListener('click',function(){var v=document.querySelector('video');v.currentTime=+b.dataset.t;v.play();v.scrollIntoView({behavior:'smooth',block:'center'});});});
+</script>
 </body>
 </html>
